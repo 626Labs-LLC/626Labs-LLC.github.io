@@ -809,43 +809,67 @@
       ]
     },
     "estevanhernandez-stack-ed/ROROROblox": {
-      "total": 530688,
-      "installers": 1149,
-      "updates": 730,
-      "polling": 528752,
-      "other": 57,
+      "total": 545671,
+      "installers": 1186,
+      "updates": 745,
+      "polling": 543681,
+      "other": 59,
       "releases": [
+        {
+          "tag": "v1.41.0.0",
+          "published": "2026-11-29",
+          "total": 2096,
+          "installer": 8,
+          "update": 7,
+          "polling": 2080,
+          "other": 1,
+          "assets": {
+            "dev-cert.cer": 1,
+            "known-issues.json": 750,
+            "known-issues.json.sig": 743,
+            "plugins-catalog.json": 4,
+            "RELEASES": 2,
+            "releases.win.json": 6,
+            "roblox-compat.json": 294,
+            "roblox-compat.json.sig": 281,
+            "RORORO-1.41.0-delta.nupkg": 5,
+            "RORORO-1.41.0-full.nupkg": 2,
+            "RORORO-Sideload-x64-1.41.0.0.msix": 2,
+            "RORORO-win-Portable.zip": 2,
+            "RORORO-win-Setup.exe": 4
+          }
+        },
         {
           "tag": "v1.40.0.0",
           "published": "2026-11-18",
-          "total": 110279,
-          "installer": 209,
-          "update": 65,
-          "polling": 110002,
-          "other": 3,
+          "total": 122843,
+          "installer": 238,
+          "update": 68,
+          "polling": 122533,
+          "other": 4,
           "assets": {
-            "dev-cert.cer": 3,
-            "known-issues.json": 40868,
-            "known-issues.json.sig": 40543,
-            "plugins-catalog.json": 98,
-            "RELEASES": 3,
-            "releases.win.json": 349,
-            "roblox-compat.json": 14300,
-            "roblox-compat.json.sig": 13841,
-            "RORORO-1.40.0-delta.nupkg": 57,
-            "RORORO-1.40.0-full.nupkg": 8,
+            "dev-cert.cer": 4,
+            "known-issues.json": 45563,
+            "known-issues.json.sig": 45211,
+            "plugins-catalog.json": 112,
+            "RELEASES": 4,
+            "releases.win.json": 385,
+            "roblox-compat.json": 15877,
+            "roblox-compat.json.sig": 15381,
+            "RORORO-1.40.0-delta.nupkg": 59,
+            "RORORO-1.40.0-full.nupkg": 9,
             "RORORO-Sideload-x64-1.40.0.0.msix": 2,
-            "RORORO-win-Portable.zip": 4,
-            "RORORO-win-Setup.exe": 203
+            "RORORO-win-Portable.zip": 6,
+            "RORORO-win-Setup.exe": 230
           }
         },
         {
           "tag": "v1.39.0.0",
           "published": "2026-11-16",
-          "total": 22867,
+          "total": 22905,
           "installer": 37,
-          "update": 59,
-          "polling": 22769,
+          "update": 61,
+          "polling": 22805,
           "other": 2,
           "assets": {
             "dev-cert.cer": 2,
@@ -853,10 +877,10 @@
             "known-issues.json.sig": 8263,
             "plugins-catalog.json": 22,
             "RELEASES": 5,
-            "releases.win.json": 398,
+            "releases.win.json": 434,
             "roblox-compat.json": 2931,
             "roblox-compat.json.sig": 2831,
-            "RORORO-1.39.0-delta.nupkg": 52,
+            "RORORO-1.39.0-delta.nupkg": 54,
             "RORORO-1.39.0-full.nupkg": 7,
             "RORORO-Sideload-x64-1.39.0.0.msix": 2,
             "RORORO-win-Portable.zip": 2,
@@ -866,10 +890,10 @@
         {
           "tag": "v1.38.0.0",
           "published": "2026-11-16",
-          "total": 9299,
+          "total": 9337,
           "installer": 20,
-          "update": 55,
-          "polling": 9222,
+          "update": 57,
+          "polling": 9258,
           "other": 2,
           "assets": {
             "dev-cert.cer": 2,
@@ -877,10 +901,10 @@
             "known-issues.json.sig": 3251,
             "plugins-catalog.json": 11,
             "RELEASES": 2,
-            "releases.win.json": 423,
+            "releases.win.json": 459,
             "roblox-compat.json": 1153,
             "roblox-compat.json.sig": 1110,
-            "RORORO-1.38.0-delta.nupkg": 50,
+            "RORORO-1.38.0-delta.nupkg": 52,
             "RORORO-1.38.0-full.nupkg": 5,
             "RORORO-Sideload-x64-1.38.0.0.msix": 2,
             "RORORO-win-Portable.zip": 3,
@@ -890,10 +914,10 @@
         {
           "tag": "v1.37.0.0",
           "published": "2026-11-12",
-          "total": 43378,
+          "total": 43415,
           "installer": 87,
-          "update": 54,
-          "polling": 43235,
+          "update": 55,
+          "polling": 43271,
           "other": 2,
           "assets": {
             "dev-cert.cer": 2,
@@ -901,10 +925,10 @@
             "known-issues.json.sig": 15472,
             "plugins-catalog.json": 56,
             "RELEASES": 5,
-            "releases.win.json": 529,
+            "releases.win.json": 565,
             "roblox-compat.json": 5906,
             "roblox-compat.json.sig": 5693,
-            "RORORO-1.37.0-delta.nupkg": 47,
+            "RORORO-1.37.0-delta.nupkg": 48,
             "RORORO-1.37.0-full.nupkg": 7,
             "RORORO-Sideload-x64-1.37.0.0.msix": 3,
             "RORORO-win-Portable.zip": 6,
@@ -914,10 +938,10 @@
         {
           "tag": "v1.36.0.0",
           "published": "2026-11-06",
-          "total": 58518,
+          "total": 58554,
           "installer": 45,
           "update": 58,
-          "polling": 58411,
+          "polling": 58447,
           "other": 4,
           "assets": {
             "dev-cert.cer": 4,
@@ -925,7 +949,7 @@
             "known-issues.json.sig": 21057,
             "plugins-catalog.json": 64,
             "RELEASES": 6,
-            "releases.win.json": 624,
+            "releases.win.json": 660,
             "roblox-compat.json": 7747,
             "roblox-compat.json.sig": 7433,
             "RORORO-1.36.0-delta.nupkg": 50,
@@ -938,10 +962,10 @@
         {
           "tag": "v1.35.0.0",
           "published": "2026-10-26",
-          "total": 92796,
+          "total": 92832,
           "installer": 74,
           "update": 58,
-          "polling": 92656,
+          "polling": 92692,
           "other": 8,
           "assets": {
             "dev-cert.cer": 8,
@@ -949,7 +973,7 @@
             "known-issues.json.sig": 33036,
             "plugins-catalog.json": 127,
             "RELEASES": 13,
-            "releases.win.json": 791,
+            "releases.win.json": 827,
             "roblox-compat.json": 12896,
             "roblox-compat.json.sig": 12469,
             "RORORO-1.35.0-delta.nupkg": 46,
@@ -962,10 +986,10 @@
         {
           "tag": "v1.34.0.0",
           "published": "2026-10-23",
-          "total": 23464,
+          "total": 23500,
           "installer": 33,
           "update": 43,
-          "polling": 23386,
+          "polling": 23422,
           "other": 2,
           "assets": {
             "dev-cert.cer": 2,
@@ -973,7 +997,7 @@
             "known-issues.json.sig": 8039,
             "plugins-catalog.json": 33,
             "RELEASES": 2,
-            "releases.win.json": 833,
+            "releases.win.json": 869,
             "roblox-compat.json": 3263,
             "roblox-compat.json.sig": 3134,
             "RORORO-1.34.0-delta.nupkg": 37,
@@ -986,10 +1010,10 @@
         {
           "tag": "v1.33.0.0",
           "published": "2026-10-08",
-          "total": 83811,
+          "total": 83847,
           "installer": 90,
           "update": 49,
-          "polling": 83668,
+          "polling": 83704,
           "other": 4,
           "assets": {
             "dev-cert.cer": 4,
@@ -997,7 +1021,7 @@
             "known-issues.json.sig": 29734,
             "plugins-catalog.json": 103,
             "RELEASES": 6,
-            "releases.win.json": 1008,
+            "releases.win.json": 1044,
             "roblox-compat.json": 11686,
             "roblox-compat.json.sig": 11282,
             "RORORO-1.33.0-delta.nupkg": 31,
@@ -1010,10 +1034,10 @@
         {
           "tag": "v1.32.1.0",
           "published": "2026-10-06",
-          "total": 5896,
+          "total": 5931,
           "installer": 7,
           "update": 37,
-          "polling": 5850,
+          "polling": 5885,
           "other": 2,
           "assets": {
             "dev-cert.cer": 2,
@@ -1021,7 +1045,7 @@
             "known-issues.json.sig": 1699,
             "plugins-catalog.json": 8,
             "RELEASES": 2,
-            "releases.win.json": 1010,
+            "releases.win.json": 1045,
             "roblox-compat.json": 721,
             "roblox-compat.json.sig": 705,
             "RORORO-1.32.1-delta.nupkg": 32,
@@ -1034,10 +1058,10 @@
         {
           "tag": "v1.32.0.0",
           "published": "2026-09-30",
-          "total": 22994,
+          "total": 23025,
           "installer": 22,
           "update": 28,
-          "polling": 22942,
+          "polling": 22973,
           "other": 2,
           "assets": {
             "dev-cert.cer": 2,
@@ -1045,7 +1069,7 @@
             "known-issues.json.sig": 7526,
             "plugins-catalog.json": 5,
             "RELEASES": 3,
-            "releases.win.json": 1060,
+            "releases.win.json": 1091,
             "roblox-compat.json": 3455,
             "roblox-compat.json.sig": 3323,
             "RORORO-1.32.0-delta.nupkg": 23,
@@ -1763,8 +1787,8 @@
       ]
     },
     "estevanhernandez-stack-ed/Sanduhr_f-r_Claude": {
-      "total": 644,
-      "installers": 362,
+      "total": 645,
+      "installers": 363,
       "updates": 98,
       "polling": 143,
       "other": 41,
@@ -1772,13 +1796,13 @@
         {
           "tag": "v2.48.0-mac",
           "published": "2026-11-24",
-          "total": 5,
-          "installer": 5,
+          "total": 6,
+          "installer": 6,
           "update": 0,
           "polling": 0,
           "other": 0,
           "assets": {
-            "Sanduhr-2.48.0.dmg": 5
+            "Sanduhr-2.48.0.dmg": 6
           }
         },
         {
@@ -3157,24 +3181,24 @@
       ]
     },
     "estevanhernandez-stack-ed/Ur-OCR": {
-      "total": 240,
-      "installers": 82,
+      "total": 247,
+      "installers": 83,
       "updates": 0,
       "polling": 0,
-      "other": 158,
+      "other": 164,
       "releases": [
         {
           "tag": "v0.4.0",
           "published": "2026-07-03",
-          "total": 176,
-          "installer": 58,
+          "total": 183,
+          "installer": 59,
           "update": 0,
           "polling": 0,
-          "other": 118,
+          "other": 124,
           "assets": {
-            "manifest.json": 69,
-            "manifest.sha256": 49,
-            "plugin.zip": 58
+            "manifest.json": 74,
+            "manifest.sha256": 50,
+            "plugin.zip": 59
           }
         },
         {
@@ -3325,23 +3349,23 @@
       ]
     },
     "estevanhernandez-stack-ed/Ur-Score": {
-      "total": 159,
+      "total": 163,
       "installers": 44,
       "updates": 0,
       "polling": 0,
-      "other": 115,
+      "other": 119,
       "releases": [
         {
           "tag": "v0.7.0",
           "published": "2026-10-06",
-          "total": 43,
+          "total": 47,
           "installer": 9,
           "update": 0,
           "polling": 0,
-          "other": 34,
+          "other": 38,
           "assets": {
             "install.ps1": 0,
-            "manifest.json": 25,
+            "manifest.json": 29,
             "manifest.sha256": 9,
             "pet-sim-99-clan-battle.recipe.json": 0,
             "pet-sim-99-profile.recipe.json": 0,
@@ -3880,8 +3904,8 @@
       ]
     },
     "estevanhernandez-stack-ed/rororo-mac": {
-      "total": 778,
-      "installers": 778,
+      "total": 779,
+      "installers": 779,
       "updates": 0,
       "polling": 0,
       "other": 0,
@@ -3889,13 +3913,13 @@
         {
           "tag": "v0.8.2",
           "published": "2026-11-21",
-          "total": 57,
-          "installer": 57,
+          "total": 58,
+          "installer": 58,
           "update": 0,
           "polling": 0,
           "other": 0,
           "assets": {
-            "RORORO.pkg": 57
+            "RORORO.pkg": 58
           }
         },
         {
@@ -4165,24 +4189,24 @@
       ]
     },
     "estevanhernandez-stack-ed/rororo-ur-afk": {
-      "total": 1031,
-      "installers": 344,
+      "total": 1065,
+      "installers": 354,
       "updates": 0,
       "polling": 0,
-      "other": 687,
+      "other": 711,
       "releases": [
         {
           "tag": "v0.5.2",
           "published": "2026-07-07",
-          "total": 970,
-          "installer": 326,
+          "total": 1004,
+          "installer": 336,
           "update": 0,
           "polling": 0,
-          "other": 644,
+          "other": 668,
           "assets": {
-            "manifest.json": 331,
-            "manifest.sha256": 313,
-            "plugin.zip": 326
+            "manifest.json": 345,
+            "manifest.sha256": 323,
+            "plugin.zip": 336
           }
         },
         {
@@ -4300,22 +4324,22 @@
       ]
     },
     "estevanhernandez-stack-ed/rororo-ur-mcp": {
-      "total": 132,
+      "total": 136,
       "installers": 40,
       "updates": 0,
       "polling": 0,
-      "other": 92,
+      "other": 96,
       "releases": [
         {
           "tag": "v0.5.0",
           "published": "2026-10-26",
-          "total": 62,
+          "total": 66,
           "installer": 16,
           "update": 0,
           "polling": 0,
-          "other": 46,
+          "other": 50,
           "assets": {
-            "manifest.json": 30,
+            "manifest.json": 34,
             "manifest.sha256": 16,
             "plugin.zip": 16
           }
@@ -4393,24 +4417,24 @@
       ]
     },
     "estevanhernandez-stack-ed/rororo-ur-task": {
-      "total": 1027,
-      "installers": 363,
+      "total": 1051,
+      "installers": 370,
       "updates": 0,
       "polling": 0,
-      "other": 664,
+      "other": 681,
       "releases": [
         {
           "tag": "v0.13.1",
           "published": "2026-11-26",
-          "total": 15,
-          "installer": 5,
+          "total": 39,
+          "installer": 12,
           "update": 0,
           "polling": 0,
-          "other": 10,
+          "other": 27,
           "assets": {
-            "manifest.json": 6,
-            "manifest.sha256": 4,
-            "plugin.zip": 5
+            "manifest.json": 17,
+            "manifest.sha256": 10,
+            "plugin.zip": 12
           }
         },
         {
