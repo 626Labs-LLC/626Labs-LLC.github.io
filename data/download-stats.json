@@ -28,36 +28,36 @@
       ]
     },
     "estevanhernandez-stack-ed/626-mod-launcher": {
-      "total": 735,
-      "installers": 112,
-      "updates": 114,
-      "polling": 509,
+      "total": 760,
+      "installers": 118,
+      "updates": 115,
+      "polling": 527,
       "other": 0,
       "releases": [
         {
           "tag": "v0.28.1",
           "published": "2026-11-12",
-          "total": 17,
-          "installer": 7,
-          "update": 3,
-          "polling": 7,
+          "total": 27,
+          "installer": 13,
+          "update": 4,
+          "polling": 10,
           "other": 0,
           "assets": {
             "626ModLauncher-0.28.1-delta.nupkg": 1,
-            "626ModLauncher-0.28.1-full.nupkg": 2,
+            "626ModLauncher-0.28.1-full.nupkg": 3,
             "626ModLauncher-win-Portable.zip": 3,
-            "626ModLauncher-win-Setup.exe": 4,
+            "626ModLauncher-win-Setup.exe": 10,
             "RELEASES": 1,
-            "releases.win.json": 6
+            "releases.win.json": 9
           }
         },
         {
           "tag": "v0.27.0",
           "published": "2026-11-10",
-          "total": 15,
+          "total": 18,
           "installer": 3,
           "update": 3,
-          "polling": 9,
+          "polling": 12,
           "other": 0,
           "assets": {
             "626ModLauncher-0.27.0-delta.nupkg": 1,
@@ -65,16 +65,16 @@
             "626ModLauncher-win-Portable.zip": 2,
             "626ModLauncher-win-Setup.exe": 1,
             "RELEASES": 1,
-            "releases.win.json": 8
+            "releases.win.json": 11
           }
         },
         {
           "tag": "v0.26.0",
           "published": "2026-11-07",
-          "total": 14,
+          "total": 16,
           "installer": 3,
           "update": 2,
-          "polling": 9,
+          "polling": 11,
           "other": 0,
           "assets": {
             "626ModLauncher-0.26.0-delta.nupkg": 1,
@@ -82,16 +82,16 @@
             "626ModLauncher-win-Portable.zip": 2,
             "626ModLauncher-win-Setup.exe": 1,
             "RELEASES": 1,
-            "releases.win.json": 8
+            "releases.win.json": 10
           }
         },
         {
           "tag": "v0.25.0",
           "published": "2026-10-16",
-          "total": 28,
+          "total": 30,
           "installer": 7,
           "update": 5,
-          "polling": 16,
+          "polling": 18,
           "other": 0,
           "assets": {
             "626ModLauncher-0.25.0-delta.nupkg": 3,
@@ -99,16 +99,16 @@
             "626ModLauncher-win-Portable.zip": 3,
             "626ModLauncher-win-Setup.exe": 4,
             "RELEASES": 3,
-            "releases.win.json": 13
+            "releases.win.json": 15
           }
         },
         {
           "tag": "v0.24.0",
           "published": "2026-10-16",
-          "total": 17,
+          "total": 19,
           "installer": 2,
           "update": 3,
-          "polling": 12,
+          "polling": 14,
           "other": 0,
           "assets": {
             "626ModLauncher-0.24.0-delta.nupkg": 1,
@@ -116,16 +116,16 @@
             "626ModLauncher-win-Portable.zip": 1,
             "626ModLauncher-win-Setup.exe": 1,
             "RELEASES": 1,
-            "releases.win.json": 11
+            "releases.win.json": 13
           }
         },
         {
           "tag": "v0.23.0",
           "published": "2026-09-15",
-          "total": 27,
+          "total": 29,
           "installer": 6,
           "update": 4,
-          "polling": 17,
+          "polling": 19,
           "other": 0,
           "assets": {
             "626ModLauncher-0.23.0-delta.nupkg": 2,
@@ -133,16 +133,16 @@
             "626ModLauncher-win-Portable.zip": 3,
             "626ModLauncher-win-Setup.exe": 3,
             "RELEASES": 1,
-            "releases.win.json": 16
+            "releases.win.json": 18
           }
         },
         {
           "tag": "v0.20.0",
           "published": "2026-08-30",
-          "total": 26,
+          "total": 27,
           "installer": 2,
           "update": 4,
-          "polling": 20,
+          "polling": 21,
           "other": 0,
           "assets": {
             "626ModLauncher-0.20.0-delta.nupkg": 1,
@@ -150,16 +150,16 @@
             "626ModLauncher-win-Portable.zip": 1,
             "626ModLauncher-win-Setup.exe": 1,
             "RELEASES": 1,
-            "releases.win.json": 19
+            "releases.win.json": 20
           }
         },
         {
           "tag": "v0.19.0",
           "published": "2026-08-19",
-          "total": 25,
+          "total": 26,
           "installer": 2,
           "update": 3,
-          "polling": 20,
+          "polling": 21,
           "other": 0,
           "assets": {
             "626ModLauncher-0.19.0-delta.nupkg": 1,
@@ -167,28 +167,11 @@
             "626ModLauncher-win-Portable.zip": 1,
             "626ModLauncher-win-Setup.exe": 1,
             "RELEASES": 1,
-            "releases.win.json": 19
+            "releases.win.json": 20
           }
         },
         {
           "tag": "v0.18.1",
-          "published": "2026-08-17",
-          "total": 25,
-          "installer": 3,
-          "update": 3,
-          "polling": 19,
-          "other": 0,
-          "assets": {
-            "626ModLauncher-0.18.1-delta.nupkg": 1,
-            "626ModLauncher-0.18.1-full.nupkg": 2,
-            "626ModLauncher-win-Portable.zip": 1,
-            "626ModLauncher-win-Setup.exe": 2,
-            "RELEASES": 1,
-            "releases.win.json": 18
-          }
-        },
-        {
-          "tag": "v0.18.0",
           "published": "2026-08-17",
           "total": 26,
           "installer": 3,
@@ -196,12 +179,29 @@
           "polling": 20,
           "other": 0,
           "assets": {
+            "626ModLauncher-0.18.1-delta.nupkg": 1,
+            "626ModLauncher-0.18.1-full.nupkg": 2,
+            "626ModLauncher-win-Portable.zip": 1,
+            "626ModLauncher-win-Setup.exe": 2,
+            "RELEASES": 1,
+            "releases.win.json": 19
+          }
+        },
+        {
+          "tag": "v0.18.0",
+          "published": "2026-08-17",
+          "total": 27,
+          "installer": 3,
+          "update": 3,
+          "polling": 21,
+          "other": 0,
+          "assets": {
             "626ModLauncher-0.18.0-delta.nupkg": 1,
             "626ModLauncher-0.18.0-full.nupkg": 2,
             "626ModLauncher-win-Portable.zip": 1,
             "626ModLauncher-win-Setup.exe": 2,
             "RELEASES": 1,
-            "releases.win.json": 19
+            "releases.win.json": 20
           }
         },
         {
@@ -809,43 +809,43 @@
       ]
     },
     "estevanhernandez-stack-ed/ROROROblox": {
-      "total": 545671,
-      "installers": 1186,
-      "updates": 745,
-      "polling": 543681,
+      "total": 561343,
+      "installers": 1210,
+      "updates": 769,
+      "polling": 559305,
       "other": 59,
       "releases": [
         {
           "tag": "v1.41.0.0",
           "published": "2026-11-29",
-          "total": 2096,
-          "installer": 8,
-          "update": 7,
-          "polling": 2080,
+          "total": 17444,
+          "installer": 32,
+          "update": 31,
+          "polling": 17380,
           "other": 1,
           "assets": {
             "dev-cert.cer": 1,
-            "known-issues.json": 750,
-            "known-issues.json.sig": 743,
-            "plugins-catalog.json": 4,
-            "RELEASES": 2,
-            "releases.win.json": 6,
-            "roblox-compat.json": 294,
-            "roblox-compat.json.sig": 281,
-            "RORORO-1.41.0-delta.nupkg": 5,
-            "RORORO-1.41.0-full.nupkg": 2,
-            "RORORO-Sideload-x64-1.41.0.0.msix": 2,
-            "RORORO-win-Portable.zip": 2,
-            "RORORO-win-Setup.exe": 4
+            "known-issues.json": 6571,
+            "known-issues.json.sig": 6532,
+            "plugins-catalog.json": 16,
+            "RELEASES": 4,
+            "releases.win.json": 42,
+            "roblox-compat.json": 2138,
+            "roblox-compat.json.sig": 2077,
+            "RORORO-1.41.0-delta.nupkg": 28,
+            "RORORO-1.41.0-full.nupkg": 3,
+            "RORORO-Sideload-x64-1.41.0.0.msix": 3,
+            "RORORO-win-Portable.zip": 3,
+            "RORORO-win-Setup.exe": 26
           }
         },
         {
           "tag": "v1.40.0.0",
           "published": "2026-11-18",
-          "total": 122843,
+          "total": 122879,
           "installer": 238,
           "update": 68,
-          "polling": 122533,
+          "polling": 122569,
           "other": 4,
           "assets": {
             "dev-cert.cer": 4,
@@ -853,7 +853,7 @@
             "known-issues.json.sig": 45211,
             "plugins-catalog.json": 112,
             "RELEASES": 4,
-            "releases.win.json": 385,
+            "releases.win.json": 421,
             "roblox-compat.json": 15877,
             "roblox-compat.json.sig": 15381,
             "RORORO-1.40.0-delta.nupkg": 59,
@@ -866,10 +866,10 @@
         {
           "tag": "v1.39.0.0",
           "published": "2026-11-16",
-          "total": 22905,
+          "total": 22941,
           "installer": 37,
           "update": 61,
-          "polling": 22805,
+          "polling": 22841,
           "other": 2,
           "assets": {
             "dev-cert.cer": 2,
@@ -877,7 +877,7 @@
             "known-issues.json.sig": 8263,
             "plugins-catalog.json": 22,
             "RELEASES": 5,
-            "releases.win.json": 434,
+            "releases.win.json": 470,
             "roblox-compat.json": 2931,
             "roblox-compat.json.sig": 2831,
             "RORORO-1.39.0-delta.nupkg": 54,
@@ -890,10 +890,10 @@
         {
           "tag": "v1.38.0.0",
           "published": "2026-11-16",
-          "total": 9337,
+          "total": 9373,
           "installer": 20,
           "update": 57,
-          "polling": 9258,
+          "polling": 9294,
           "other": 2,
           "assets": {
             "dev-cert.cer": 2,
@@ -901,7 +901,7 @@
             "known-issues.json.sig": 3251,
             "plugins-catalog.json": 11,
             "RELEASES": 2,
-            "releases.win.json": 459,
+            "releases.win.json": 495,
             "roblox-compat.json": 1153,
             "roblox-compat.json.sig": 1110,
             "RORORO-1.38.0-delta.nupkg": 52,
@@ -914,10 +914,10 @@
         {
           "tag": "v1.37.0.0",
           "published": "2026-11-12",
-          "total": 43415,
+          "total": 43451,
           "installer": 87,
           "update": 55,
-          "polling": 43271,
+          "polling": 43307,
           "other": 2,
           "assets": {
             "dev-cert.cer": 2,
@@ -925,7 +925,7 @@
             "known-issues.json.sig": 15472,
             "plugins-catalog.json": 56,
             "RELEASES": 5,
-            "releases.win.json": 565,
+            "releases.win.json": 601,
             "roblox-compat.json": 5906,
             "roblox-compat.json.sig": 5693,
             "RORORO-1.37.0-delta.nupkg": 48,
@@ -938,10 +938,10 @@
         {
           "tag": "v1.36.0.0",
           "published": "2026-11-06",
-          "total": 58554,
+          "total": 58590,
           "installer": 45,
           "update": 58,
-          "polling": 58447,
+          "polling": 58483,
           "other": 4,
           "assets": {
             "dev-cert.cer": 4,
@@ -949,7 +949,7 @@
             "known-issues.json.sig": 21057,
             "plugins-catalog.json": 64,
             "RELEASES": 6,
-            "releases.win.json": 660,
+            "releases.win.json": 696,
             "roblox-compat.json": 7747,
             "roblox-compat.json.sig": 7433,
             "RORORO-1.36.0-delta.nupkg": 50,
@@ -962,10 +962,10 @@
         {
           "tag": "v1.35.0.0",
           "published": "2026-10-26",
-          "total": 92832,
+          "total": 92868,
           "installer": 74,
           "update": 58,
-          "polling": 92692,
+          "polling": 92728,
           "other": 8,
           "assets": {
             "dev-cert.cer": 8,
@@ -973,7 +973,7 @@
             "known-issues.json.sig": 33036,
             "plugins-catalog.json": 127,
             "RELEASES": 13,
-            "releases.win.json": 827,
+            "releases.win.json": 863,
             "roblox-compat.json": 12896,
             "roblox-compat.json.sig": 12469,
             "RORORO-1.35.0-delta.nupkg": 46,
@@ -986,10 +986,10 @@
         {
           "tag": "v1.34.0.0",
           "published": "2026-10-23",
-          "total": 23500,
+          "total": 23536,
           "installer": 33,
           "update": 43,
-          "polling": 23422,
+          "polling": 23458,
           "other": 2,
           "assets": {
             "dev-cert.cer": 2,
@@ -997,7 +997,7 @@
             "known-issues.json.sig": 8039,
             "plugins-catalog.json": 33,
             "RELEASES": 2,
-            "releases.win.json": 869,
+            "releases.win.json": 905,
             "roblox-compat.json": 3263,
             "roblox-compat.json.sig": 3134,
             "RORORO-1.34.0-delta.nupkg": 37,
@@ -1010,10 +1010,10 @@
         {
           "tag": "v1.33.0.0",
           "published": "2026-10-08",
-          "total": 83847,
+          "total": 83883,
           "installer": 90,
           "update": 49,
-          "polling": 83704,
+          "polling": 83740,
           "other": 4,
           "assets": {
             "dev-cert.cer": 4,
@@ -1021,7 +1021,7 @@
             "known-issues.json.sig": 29734,
             "plugins-catalog.json": 103,
             "RELEASES": 6,
-            "releases.win.json": 1044,
+            "releases.win.json": 1080,
             "roblox-compat.json": 11686,
             "roblox-compat.json.sig": 11282,
             "RORORO-1.33.0-delta.nupkg": 31,
@@ -1034,10 +1034,10 @@
         {
           "tag": "v1.32.1.0",
           "published": "2026-10-06",
-          "total": 5931,
+          "total": 5967,
           "installer": 7,
           "update": 37,
-          "polling": 5885,
+          "polling": 5921,
           "other": 2,
           "assets": {
             "dev-cert.cer": 2,
@@ -1045,7 +1045,7 @@
             "known-issues.json.sig": 1699,
             "plugins-catalog.json": 8,
             "RELEASES": 2,
-            "releases.win.json": 1045,
+            "releases.win.json": 1081,
             "roblox-compat.json": 721,
             "roblox-compat.json.sig": 705,
             "RORORO-1.32.1-delta.nupkg": 32,
@@ -1787,8 +1787,8 @@
       ]
     },
     "estevanhernandez-stack-ed/Sanduhr_f-r_Claude": {
-      "total": 645,
-      "installers": 363,
+      "total": 646,
+      "installers": 364,
       "updates": 98,
       "polling": 143,
       "other": 41,
@@ -1796,13 +1796,13 @@
         {
           "tag": "v2.48.0-mac",
           "published": "2026-11-24",
-          "total": 6,
-          "installer": 6,
+          "total": 7,
+          "installer": 7,
           "update": 0,
           "polling": 0,
           "other": 0,
           "assets": {
-            "Sanduhr-2.48.0.dmg": 6
+            "Sanduhr-2.48.0.dmg": 7
           }
         },
         {
@@ -3904,8 +3904,8 @@
       ]
     },
     "estevanhernandez-stack-ed/rororo-mac": {
-      "total": 779,
-      "installers": 779,
+      "total": 788,
+      "installers": 788,
       "updates": 0,
       "polling": 0,
       "other": 0,
@@ -3913,13 +3913,13 @@
         {
           "tag": "v0.8.2",
           "published": "2026-11-21",
-          "total": 58,
-          "installer": 58,
+          "total": 67,
+          "installer": 67,
           "update": 0,
           "polling": 0,
           "other": 0,
           "assets": {
-            "RORORO.pkg": 58
+            "RORORO.pkg": 67
           }
         },
         {
@@ -4189,24 +4189,24 @@
       ]
     },
     "estevanhernandez-stack-ed/rororo-ur-afk": {
-      "total": 1065,
-      "installers": 354,
+      "total": 1074,
+      "installers": 357,
       "updates": 0,
       "polling": 0,
-      "other": 711,
+      "other": 717,
       "releases": [
         {
           "tag": "v0.5.2",
           "published": "2026-07-07",
-          "total": 1004,
-          "installer": 336,
+          "total": 1013,
+          "installer": 339,
           "update": 0,
           "polling": 0,
-          "other": 668,
+          "other": 674,
           "assets": {
-            "manifest.json": 345,
-            "manifest.sha256": 323,
-            "plugin.zip": 336
+            "manifest.json": 348,
+            "manifest.sha256": 326,
+            "plugin.zip": 339
           }
         },
         {
@@ -4417,24 +4417,24 @@
       ]
     },
     "estevanhernandez-stack-ed/rororo-ur-task": {
-      "total": 1051,
-      "installers": 370,
+      "total": 1058,
+      "installers": 373,
       "updates": 0,
       "polling": 0,
-      "other": 681,
+      "other": 685,
       "releases": [
         {
           "tag": "v0.13.1",
           "published": "2026-11-26",
-          "total": 39,
-          "installer": 12,
+          "total": 45,
+          "installer": 14,
           "update": 0,
           "polling": 0,
-          "other": 27,
+          "other": 31,
           "assets": {
-            "manifest.json": 17,
-            "manifest.sha256": 10,
-            "plugin.zip": 12
+            "manifest.json": 19,
+            "manifest.sha256": 12,
+            "plugin.zip": 14
           }
         },
         {
@@ -5070,15 +5070,15 @@
           "tag": "v0.2.0-rc11",
           "published": "2026-05-12",
           "prerelease": true,
-          "total": 12,
-          "installer": 9,
+          "total": 13,
+          "installer": 10,
           "update": 0,
           "polling": 0,
           "other": 3,
           "assets": {
             "manifest.json": 1,
             "manifest.sha256": 2,
-            "plugin.zip": 9
+            "plugin.zip": 10
           }
         },
         {
