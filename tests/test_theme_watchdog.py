@@ -1,0 +1,46 @@
+"""Pins the two fixes from the missed 2026-12-01 rotation.
+
+1. rotate-theme.yml's archive month must not depend on the day the job runs.
+   `date -d yesterday` froze Cyan Fade as 2026-12 when a late dispatch ran on
+   the 2nd; a write-once archive month would then have failed January too.
+2. theme-watchdog.yml must fire AFTER the 1st, re-dispatch the rotation, and
+   never commit.
+"""
+from pathlib import Path
+
+import yaml
+
+WF = Path(__file__).resolve().parent.parent / ".github" / "workflows"
+
+
+def _load(name):
+    text = (WF / name).read_text(encoding="utf-8")
+    # PyYAML reads the bare `on:` key as boolean True.
+    data = yaml.safe_load(text)
+    return text, data, data.get("on", data.get(True))
+
+
+def test_archive_month_is_not_computed_from_yesterday():
+    text, data, _ = _load("rotate-theme.yml")
+    steps = data["jobs"]["rotate"]["steps"]
+    month_step = next(s for s in steps if s.get("name") == "Compute rotation month")
+    code = "\n".join(
+        line for line in month_step["run"].splitlines() if not line.strip().startswith("#")
+    )
+    assert "archive_month=" in code
+    assert "yesterday" not in code
+    assert "+%Y-%m-01" in code
+
+
+def test_watchdog_runs_after_the_first_and_can_dispatch():
+    text, data, on = _load("theme-watchdog.yml")
+    crons = [c["cron"] for c in on["schedule"]]
+    assert crons, "watchdog needs a schedule"
+    for cron in crons:
+        day = cron.split()[2]
+        assert day not in ("1", "*"), f"{cron} would fire before the rotation is due"
+    assert "workflow_dispatch" in on
+    assert data["permissions"].get("actions") == "write"
+    assert data["permissions"].get("contents") in (None, "read")
+    assert "gh workflow run rotate-theme.yml" in text
+    assert "git push" not in text

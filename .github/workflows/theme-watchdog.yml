@@ -1,0 +1,71 @@
+name: Theme rotation watchdog
+
+# rotate-theme.yml runs on the 1st from a cron, and GitHub drops scheduled runs
+# without a word: on 2026-12-01 the rotation never started, and nothing noticed
+# until a person did. A failed rotation files its own issue; a rotation that
+# never STARTS files nothing. This job covers that case, and only that case.
+#
+# On the 2nd and 3rd it asks one question: has rotate-theme.yml run at all
+# since 00:00 UTC on the 1st? Any run counts, whatever its result or trigger:
+#   - success: rotated (or found an empty queue and filed that issue itself)
+#   - failure: the rotation already opened an issue with the run link
+#   - queued / in progress: leave it alone
+# Only when there is NO run does it act: dispatch the rotation once and open an
+# issue saying so. Re-dispatching is safe because every rotate-theme gate runs
+# before anything commits, and its archive month no longer depends on the day
+# it runs (see its "Compute rotation month" step).
+#
+# Two crons because this job is scheduled too, and can be dropped the same way.
+# The second firing finds the first one's dispatch and stands down. Never
+# commits to this repo.
+
+on:
+  schedule:
+    - cron: '0 14 2 * *'
+    - cron: '0 14 3 * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  issues: write
+
+concurrency:
+  group: theme-watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Has the rotation run this month?
+        id: runs
+        run: |
+          set -euo pipefail
+          since="$(date -u +%Y-%m-01)T00:00:00Z"
+          count=$(gh api -X GET "repos/$GH_REPO/actions/workflows/rotate-theme.yml/runs" \
+            -f per_page=100 -f created=">=$since" --jq '.total_count')
+          echo "rotate-theme runs since $since: $count"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "since=$since" >> "$GITHUB_OUTPUT"
+
+      - name: Dispatch the missed rotation and file an issue
+        if: steps.runs.outputs.count == '0'
+        run: |
+          set -euo pipefail
+          gh workflow run rotate-theme.yml --ref main
+          month="$(date -u +'%B %Y')"
+          title="Theme rotation did not start on the 1st ($month)"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            echo "Issue #$existing already open; dispatched again without a new issue."
+            exit 0
+          fi
+          body="rotate-theme.yml had no run since ${{ steps.runs.outputs.since }}, so its scheduled cron was dropped.
+
+          The watchdog dispatched it at $(date -u +'%F %H:%M') UTC. Check that run on the Actions tab: on success the new theme is live and this issue can be closed; on failure the rotation opens its own issue with the details.
+
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          gh issue create --title "$title" --body "$body"
