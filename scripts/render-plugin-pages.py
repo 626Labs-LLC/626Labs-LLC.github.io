@@ -321,8 +321,7 @@ def render_nav(p):
     <div class="container row">
       <div class="brand-row">
         <a href="/" class="brand">
-          <img src="/assets/brand/icon-transparent-256.png" alt="626Labs" />
-          <span>626Labs</span>
+          <span class="sig-wordmark" role="img" aria-label="626Labs"></span>
         </a>
         <span class="brand-sep" aria-hidden="true">/</span>
         <span class="brand-current">
@@ -708,8 +707,7 @@ def render_index(data):
   <nav class="top">
     <div class="container row">
       <a href="/" class="brand">
-        <img src="/assets/brand/icon-transparent-256.png" alt="626Labs" />
-        <span>626Labs</span>
+        <span class="sig-wordmark" role="img" aria-label="626Labs"></span>
       </a>
       <a href="https://github.com/estevanhernandez-stack-ed/vibe-plugins" class="btn btn-ghost">Marketplace</a>
     </div>

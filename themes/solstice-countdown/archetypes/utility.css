@@ -311,6 +311,8 @@ nav.nav::after { content: none; }
 }
 .nav-brand .brand-626 { font-weight: inherit; color: var(--sc-ink); }
 .nav-brand .brand-labs { font-weight: inherit; color: var(--sc-ink); margin-left: 0.24em; }
+.nav-brand .sig-wordmark { --sig-h: 32px; align-self: center; }
+.nav-brand:hover .sig-wordmark, .nav-brand:focus-visible .sig-wordmark { color: var(--cyan); }
 .nav-links {
   display: flex;
   flex-wrap: wrap;

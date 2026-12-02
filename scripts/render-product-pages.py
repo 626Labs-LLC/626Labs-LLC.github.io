@@ -300,7 +300,7 @@ def render_nav(spec: dict, product: dict | None = None) -> str:
         '<div class="grid-bg" aria-hidden="true"></div>\n\n'
         '<nav class="topnav">\n'
         '  <div class="topnav-inner">\n'
-        '    <a class="brand" href="/"><span class="mark"></span>626 Labs</a>\n'
+        '    <a class="brand" href="/"><span class="sig-wordmark" role="img" aria-label="626Labs"></span></a>\n'
         '    <div class="links">\n'
         + "\n".join(links) + "\n"
         "    </div>\n"
