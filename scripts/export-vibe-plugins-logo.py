@@ -1,10 +1,10 @@
-"""Export a Vibe Plugins co-brand logo — 626 Labs × Claude Code — in the
+"""Export a Vibe Plugins co-brand logo — 626Labs × Claude Code — in the
 ACTIVE theme's raster treatment.
 
-The plugin family belongs to 626 Labs but lives inside Claude Code, so
+The plugin family belongs to 626Labs but lives inside Claude Code, so
 the mark needs both identities legible at a glance:
 
-  - 626 Labs hex / brain / circuit icon on the left (the lab)
+  - 626Labs hex / brain / circuit icon on the left (the lab)
   - "Vibe Plugins" wordmark, cyan + ink, dominant
   - Cyan → magenta hairline divider (the brand swoosh)
   - "for Claude Code" subtitle in mono
@@ -116,7 +116,7 @@ def build_banner(size: tuple[int, int], icon: Image.Image, out_path: Path, raste
         (0.86, 0.78, MAGENTA, 76, 0.55),
     ))
 
-    # 626 Labs hex on the left.
+    # 626Labs hex on the left.
     icon_target_h = int(H * 0.66)
     scale = icon_target_h / icon.height
     icon_w = int(icon.width * scale)
@@ -157,10 +157,10 @@ def build_banner(size: tuple[int, int], icon: Image.Image, out_path: Path, raste
     bbox_white = draw.textbbox((0, 0), white_part, font=sg_bold)
     word_w = cyan_w + (bbox_white[2] - bbox_white[0])
 
-    # Subtitle "for Claude Code · 626 Labs" in mono.
+    # Subtitle "for Claude Code · 626Labs" in mono.
     sub_size = max(13, int(word_size * 0.24))
     jb_mono = mono(sub_size)
-    subtitle = "for Claude Code  ·  626 Labs"
+    subtitle = "for Claude Code  ·  626Labs"
 
     line_h_div = max(2, int(word_size * 0.025))
     pad_to_div = int(word_size * 0.18)
@@ -196,7 +196,7 @@ def build_square(size: int, icon: Image.Image, out_path: Path, raster: rt.Raster
         (0.82, 0.82, MAGENTA, 84, 0.60),
     ))
 
-    # 626 Labs icon centered horizontally, upper third.
+    # 626Labs icon centered horizontally, upper third.
     icon_h = int(H * 0.44)
     scale = icon_h / icon.height
     icon_w = int(icon.width * scale)
@@ -245,7 +245,7 @@ def build_square(size: int, icon: Image.Image, out_path: Path, raster: rt.Raster
     # Subtitle, centered.
     sub_size = max(14, int(word_size * 0.30))
     jb_mono = mono(sub_size)
-    subtitle = "for Claude Code  ·  626 Labs"
+    subtitle = "for Claude Code  ·  626Labs"
     sbbox = draw.textbbox((0, 0), subtitle, font=jb_mono)
     sub_x = (W - (sbbox[2] - sbbox[0])) // 2
     sub_y = div_y + div_h + int(word_size * 0.20)

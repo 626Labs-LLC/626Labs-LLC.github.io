@@ -39,7 +39,7 @@ def _minimal(**over):
                      "ogDescription": "d", "ogImage": "/assets/brand/banner-1200x630.png"},
             "nav": [{"label": "Home", "href": "/"}],
             "sections": [{"type": "hero", "title": "Demo", "dek": "A demo."}],
-            "footer": {"label": "626 Labs · Demo"},
+            "footer": {"label": "626Labs · Demo"},
         },
     }
     p.update(over)

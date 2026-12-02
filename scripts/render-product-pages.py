@@ -319,7 +319,7 @@ def render_footer(spec: dict) -> str:
     links = "".join(f' · <a href="{e(l["href"])}">{e(l["label"])}</a>' for l in foot.get("links") or [])
     return (
         "<footer>\n"
-        f"  <span>{e(foot.get('label', '626 Labs'))}</span>\n"
+        f"  <span>{e(foot.get('label', '626Labs'))}</span>\n"
         f"{axiom}"
         f"{disclaimer}"
         f'  <span><a href="/">626labs.dev</a> · Imagine Something Else.{links}</span>\n'

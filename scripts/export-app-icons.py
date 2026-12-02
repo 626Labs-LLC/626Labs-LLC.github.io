@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export per-app banners + squares for 626 Labs native apps.
+"""Export per-app banners + squares for 626Labs native apps.
 
 Sibling to scripts/export-plugin-icons.py — same banner shape (glyph card
 on left, spaced-caps name + tagline center, Claude sparkle + lockup
@@ -12,7 +12,7 @@ icons: Sanduhr (hourglass with cyan/magenta sand), RTClickPng (PNG
 document with magenta corner fold + cursor). Both render at the icon
 size with no extra glyph styling needed.
 
-For apps without a good icon (RBX15), we fall back to the 626 Labs
+For apps without a good icon (RBX15), we fall back to the 626Labs
 transparent hex from assets/brand/icon-transparent-1024.png.
 
 Outputs (under assets/brand/apps/):
@@ -69,7 +69,7 @@ APPS = [
     },
     {
         "id": "rbx15-shirt-pants",
-        "icon_path": BRAND / "icon-transparent-1024.png",  # fallback to 626 Labs hex
+        "icon_path": BRAND / "icon-transparent-1024.png",  # fallback to 626Labs hex
         "name": "RBX15 MAKER",
         "tagline": "Roblox shirt and pants editor",
         "primary": MAGENTA,
@@ -98,7 +98,7 @@ def load_app_icon(path: Path, target_size: int) -> Image.Image:
     Preserves the icon's existing transparency / background. Apps that
     ship their icon with the navy backdrop baked in (Sanduhr, RTClickPng)
     will render that baked-in card-style. Apps with transparent PNGs
-    (the 626 Labs hex fallback for RBX15) will render glyph-only on
+    (the 626Labs hex fallback for RBX15) will render glyph-only on
     the banner's navy.
     """
     img = Image.open(path).convert("RGBA")
@@ -174,7 +174,7 @@ def build_banner(app, out_path, size=(1500, 500)):
     draw.text((text_x, block_top), spaced, font=name_font, fill=app["primary"] + (255,))
     draw.text((text_x, block_top + name_h + gap), app["tagline"], font=tag_font, fill=DIM + (255,))
 
-    # 626 Labs lockup top-right (tiny mono)
+    # 626Labs lockup top-right (tiny mono)
     sub_font = ImageFont.truetype(str(FONTS / "JetBrainsMono-Regular.ttf"), max(11, int(H * 0.026)))
     lockup = "626 LABS  ·  native"
     lk_bbox = draw.textbbox((0, 0), lockup, font=sub_font)
@@ -184,7 +184,7 @@ def build_banner(app, out_path, size=(1500, 500)):
     # Claude sparkle bottom-right (small attribution — applies to Sanduhr +
     # any app that uses Claude. RBX15 + RTClickPng could go either way; we
     # include it on all for visual consistency since they all live under
-    # 626 Labs's "Claude-adjacent" umbrella.)
+    # 626Labs's "Claude-adjacent" umbrella.)
     spk = load_claude_sparkle(sparkle_target_h)
     if spk is not None:
         canvas.alpha_composite(spk, dest=(W - spk.width - int(W * 0.04), H - spk.height - int(H * 0.10)))

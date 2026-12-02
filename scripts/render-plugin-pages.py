@@ -259,7 +259,7 @@ def software_jsonld(p) -> str:
         "author": {
             "@type": "Organization",
             "@id": "https://626labs.dev/#org",
-            "name": "626 Labs",
+            "name": "626Labs",
             "url": "https://626labs.dev/",
         },
     }
@@ -300,7 +300,7 @@ def render_head(p):
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{og}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="626 Labs" />
+  <meta property="og:site_name" content="626Labs" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{e(p['ogTitle'])}" />
   <meta name="twitter:description" content="{desc}" />
@@ -694,7 +694,7 @@ def render_index(data):
   <meta property="og:url" content="https://626labs.dev/plugins/" />
   <meta property="og:image" content="{og}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="626 Labs" />
+  <meta property="og:site_name" content="626Labs" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="{og}" />
   <style>{STYLE}  </style>

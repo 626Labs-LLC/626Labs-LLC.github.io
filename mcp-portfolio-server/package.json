@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Local stdio MCP server exposing 626 Labs portfolio content (resume, projects, Field Notes) to AI assistants. Integrated with the live site: projects are content/site.json products, blog posts are content/stories; mutations go through the guarded site CLI.",
+  "description": "Local stdio MCP server exposing 626Labs portfolio content (resume, projects, Field Notes) to AI assistants. Integrated with the live site: projects are content/site.json products, blog posts are content/stories; mutations go through the guarded site CLI.",
   "bin": {
     "mcp-portfolio-server": "dist/index.js"
   },

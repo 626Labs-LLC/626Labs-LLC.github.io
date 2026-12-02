@@ -1,4 +1,4 @@
-"""Export 626 Labs brand assets — transparent icon + banners, in the ACTIVE
+"""Export 626Labs brand assets — transparent icon + banners, in the ACTIVE
 theme's raster treatment.
 
 Inputs:

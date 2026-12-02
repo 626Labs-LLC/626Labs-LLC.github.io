@@ -60,7 +60,7 @@ def main():
     footer = ImageFont.truetype(str(MONO), 18)
     draw.text((80, H - 62), "626labs.dev/vibe-iterate", font=footer, fill=INK_300)
 
-    # 626 Labs logo, top-right (transparent variant — no box behind it)
+    # 626Labs logo, top-right (transparent variant — no box behind it)
     logo_path = ROOT / "assets" / "brand" / "icon-transparent-256.png"
     if logo_path.exists():
         logo = Image.open(logo_path).convert("RGBA")

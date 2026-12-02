@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * mcp-portfolio-server — a local stdio MCP server exposing 626 Labs portfolio
+ * mcp-portfolio-server — a local stdio MCP server exposing 626Labs portfolio
  * content (resume, projects, Field Notes) to AI assistants.
  *
  * Integrated, not standalone. In this repo:

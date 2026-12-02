@@ -2,7 +2,7 @@
 
 Voice follows the CODER VOICE SYNTHESIS block in `~/.claude-personal/CLAUDE.md`
 (the personal seat — `~/.claude` is the walled Marcus work seat and is not the
-source for 626 Labs voice): punchline-first, specific over generic, em-dashes
+source for 626Labs voice): punchline-first, specific over generic, em-dashes
 minimal with commas, periods, and colons by default, zero corporate speak,
 no hedging.
 
@@ -15,7 +15,7 @@ no hedging.
 
 ## Emoji policy (launch caveat to the brand rule)
 
-The 626 Labs brand rule is "no emoji in UI copy or marketing surfaces."
+The 626Labs brand rule is "no emoji in UI copy or marketing surfaces."
 Launch announcements carry a documented caveat:
 
 | Channel | Emoji |

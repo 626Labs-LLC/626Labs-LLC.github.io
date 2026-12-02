@@ -842,7 +842,7 @@ def build_banner(plugin, out_path, size=(1500, 500), look=None):
     draw.text((text_x, block_top), spaced, font=name_font, fill=look.name(plugin) + (255,))
     draw.text((text_x, block_top + name_h + gap), tagline, font=tag_font, fill=look.tag + (255,))
 
-    # 626 Labs lockup top-right (tiny)
+    # 626Labs lockup top-right (tiny)
     sub_font = ImageFont.truetype(str(FONTS / "JetBrainsMono-Variable.ttf"), max(11, int(H * 0.026)))
     lockup = "626 LABS  ·  for Claude Code"
     lk_bbox = draw.textbbox((0, 0), lockup, font=sub_font)

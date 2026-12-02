@@ -1,6 +1,6 @@
 # Estevan Hernandez
 
-Builder. Founder of 626 Labs. Fort Worth, TX.
+Builder. Founder of 626Labs. Fort Worth, TX.
 
 > Scaffolded by the portfolio MCP server. Fill in the bracketed sections — this
 > file is served verbatim at `portfolio://about/resume`.
@@ -13,7 +13,7 @@ plugins, native apps, and web."]
 
 ## Selected work
 
-- **626 Labs** — [the portfolio: Vibe Plugins family for Claude Code, native
+- **626Labs** — [the portfolio: Vibe Plugins family for Claude Code, native
   Windows/macOS apps, Celestia 3, and the dashboard.]
 - **Vibe Plugins** — [Cartographer, Iterate, Keystone, Doc, Test, Thesis,
   Engine, Taker — a plugin family for spec-first, persona-aware vibe coding.]

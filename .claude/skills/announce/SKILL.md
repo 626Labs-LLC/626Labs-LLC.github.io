@@ -1,9 +1,9 @@
 ---
 name: announce
-description: Draft launch announcements for a 626 Labs product across three targets — a site Field Note (written to content/stories/), an X/Twitter draft, and a Discord draft. Use when the user says "/announce", "announce <product>", "launch post for X", "write the launch copy", or wants go-to-market copy for a shipped product. Reads content/site.json + the product's latest GitHub release. Repo-local to 626labs-hub.
+description: Draft launch announcements for a 626Labs product across three targets — a site Field Note (written to content/stories/), an X/Twitter draft, and a Discord draft. Use when the user says "/announce", "announce <product>", "launch post for X", "write the launch copy", or wants go-to-market copy for a shipped product. Reads content/site.json + the product's latest GitHub release. Repo-local to 626labs-hub.
 ---
 
-# Announce — launch copy for a 626 Labs product
+# Announce — launch copy for a 626Labs product
 
 Turn a shipped product into go-to-market copy in one move. Given a product,
 draft a site Field Note (written into the repo), plus X and Discord drafts
