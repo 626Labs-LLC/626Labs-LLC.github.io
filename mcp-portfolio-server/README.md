@@ -1,6 +1,6 @@
 # mcp-portfolio-server
 
-A local **stdio** MCP server that exposes 626 Labs portfolio content to AI
+A local **stdio** MCP server that exposes 626Labs portfolio content to AI
 assistants (Claude Desktop, Cursor, Claude Code, etc.).
 
 It is **integrated with the live site**, not a standalone content store:

@@ -1,4 +1,4 @@
-// 626 Labs admin — Direction A (Control Room), full build.
+// 626Labs admin — Direction A (Control Room), full build.
 // Dark agent-OS palette, operable forms, live state, Cmd-K palette, unsaved guard,
 // drag-drop + paste screenshots with crop affordance, full-screen preview, shortcut help.
 
@@ -967,9 +967,9 @@ function AboutView({ about, onChange }) {
 
   return (
     <div>
-      <PanelHeader title="About" subtitle="Manifesto — who 626 Labs is and the principles behind the work"/>
+      <PanelHeader title="About" subtitle="Manifesto — who 626Labs is and the principles behind the work"/>
       <div style={{ padding: "18px 26px", maxWidth: 820 }}>
-        <Field label="Eyebrow" hint="e.g. '06 · About 626 Labs'"><Input value={about.eyebrow||""} onChange={v=>u({eyebrow:v})}/></Field>
+        <Field label="Eyebrow" hint="e.g. '06 · About 626Labs'"><Input value={about.eyebrow||""} onChange={v=>u({eyebrow:v})}/></Field>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18 }}>
           <Field label="Headline"><Input value={about.headline||""} onChange={v=>u({headline:v})}/></Field>
           <Field label="Headline accent" hint="rendered in <em>"><Input value={about.headlineAccent||""} onChange={v=>u({headlineAccent:v})}/></Field>
@@ -1647,7 +1647,7 @@ function SectionsView({ sections, onChange }) {
     { key: "labRuns", label: "How the lab runs", desc: "Private Agent OS dashboard screenshots + caption" },
     { key: "lab", label: "Also from the lab", desc: "JS-shuffled shelf of 8 other projects" },
     { key: "play", label: "Play", desc: "Embedded games — Birthday Bacon Trail widget" },
-    { key: "about", label: "About 626 Labs", desc: "Manifesto — paragraphs + 3 guiding principles" },
+    { key: "about", label: "About 626Labs", desc: "Manifesto — paragraphs + 3 guiding principles" },
     { key: "support", label: "Keep the lab running", desc: "GitHub Sponsors CTA block" },
     { key: "contact", label: "Contact", desc: "Email + GitHub + support rows" },
   ];
@@ -2761,7 +2761,7 @@ function SitePreview({ content }) {
         {/* nav */}
         <div style={{ display: "flex", alignItems: "center", gap: 20, padding: "14px 0" }}>
           <div style={{ width: 28, height: 28, borderRadius: 6, background: "linear-gradient(135deg,#17d4fa,#ff5aa3)", fontFamily: "JetBrains Mono, monospace", fontSize: 11, fontWeight: 700, color: A.bg, display: "grid", placeItems: "center" }}>626</div>
-          <div style={{ fontSize: 13, fontWeight: 600 }}>626 Labs</div>
+          <div style={{ fontSize: 13, fontWeight: 600 }}>626Labs</div>
           <div style={{ flex: 1 }}/>
           {["Work", "Lab", "About", "Sponsor"].map(x => <span key={x} style={{ fontSize: 12.5, color: A.dim }}>{x}</span>)}
         </div>

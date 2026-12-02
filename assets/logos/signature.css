@@ -22,3 +22,18 @@
 }
 .site-signature:hover, .site-signature:focus-visible { opacity: 1; }
 .site-signature:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+
+/* The same hand as a header wordmark. Every header that names the company
+   uses this instead of typing it, so the name is always 626Labs, closed,
+   and always Este's hand. Painted in the header's own text color; set
+   --sig-h per header (24px minimum, assets/logos/README.md). */
+.sig-wordmark {
+  display: inline-block;
+  flex: none;
+  height: var(--sig-h, 28px);
+  aspect-ratio: 346.9 / 69.3;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask: url('/assets/logos/626labs-signature-bold-dark.svg') left center / contain no-repeat;
+          mask: url('/assets/logos/626labs-signature-bold-dark.svg') left center / contain no-repeat;
+}

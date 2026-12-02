@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://626labs.dev/vibe-walk/" />
   <meta property="og:image" content="https://626labs.dev/assets/brand/plugins/vibe-walk-banner-1280x640.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="626 Labs" />
+  <meta property="og:site_name" content="626Labs" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="vibe-walk · Tours your users actually finish." />
   <meta name="twitter:description" content="Claude Code plugin that reads your app, names the aha moment, and builds a spotlight tour you own — Driver.js, anchor codemod, six analytics events. Honest about fit when a tour won&#x27;t help. By 626Labs." />
@@ -42,7 +42,7 @@
   "author": {
     "@type": "Organization",
     "@id": "https://626labs.dev/#org",
-    "name": "626 Labs",
+    "name": "626Labs",
     "url": "https://626labs.dev/"
   },
   "softwareVersion": "0.3.0",
@@ -280,6 +280,8 @@
     /* The mark is a raster: it sits on a screen, never on the cyan, where
        its own cyan would vanish into the field. */
     nav.top .brand img { height: 30px; width: 30px; padding: 4px; background: var(--sc-screen); display: block; }
+    nav.top .brand .sig-wordmark { --sig-h: 32px; }
+    nav.top .brand:hover .sig-wordmark { color: var(--cyan); }
     nav.top .brand-sep { color: var(--sc-ink-2); font-family: var(--sc-face); font-size: 20px; font-weight: 400; }
     nav.top .brand-current {
       display: inline-flex; align-items: center; gap: 10px; min-width: 0;
@@ -955,8 +957,7 @@
     <div class="container row">
       <div class="brand-row">
         <a href="/" class="brand">
-          <img src="/assets/brand/icon-transparent-256.png" alt="626Labs" />
-          <span>626Labs</span>
+          <span class="sig-wordmark" role="img" aria-label="626Labs"></span>
         </a>
         <span class="brand-sep" aria-hidden="true">/</span>
         <span class="brand-current">

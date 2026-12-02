@@ -50,7 +50,7 @@
    the gallery in prose and cannot carry a link: these pages own their
    footer markup and a theme cannot add an anchor to them.
    ============================================================ */
-/* 626 Labs Design System — see ~/.claude-personal/skills/626labs-design + /Design */
+/* 626Labs Design System — see ~/.claude-personal/skills/626labs-design + /Design */
 @import url('/fonts/fonts.css');
 
 :root {
@@ -311,6 +311,8 @@ nav.nav::after { content: none; }
 }
 .nav-brand .brand-626 { font-weight: inherit; color: var(--sc-ink); }
 .nav-brand .brand-labs { font-weight: inherit; color: var(--sc-ink); margin-left: 0.24em; }
+.nav-brand .sig-wordmark { --sig-h: 32px; align-self: center; }
+.nav-brand:hover .sig-wordmark, .nav-brand:focus-visible .sig-wordmark { color: var(--cyan); }
 .nav-links {
   display: flex;
   flex-wrap: wrap;

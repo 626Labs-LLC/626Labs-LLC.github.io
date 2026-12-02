@@ -1,5 +1,5 @@
 /* =========================================================================
-   626 Labs — Editorial Layer
+   626Labs — Editorial Layer
    Extends colors_and_type.css for longform reading: theses + Field Notes.
    Light surface, serif body, restrained accent use.
    ========================================================================= */
@@ -112,6 +112,7 @@
 }
 .ed-lockup .slash { color: var(--ed-ink-muted); font-weight: 300; }
 .ed-lockup .label { font-style: italic; color: var(--ed-link); }
+.ed-lockup .sig-wordmark { --sig-h: 24px; align-self: center; }
 .ed-nav-links {
   display: flex; gap: 28px;
   font-family: 'Inter', sans-serif;

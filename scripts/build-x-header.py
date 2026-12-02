@@ -2,7 +2,7 @@
 
 For X Articles / social covers that want a 5:2 aspect ratio (X's article header,
 LinkedIn covers, etc.). Same brand signature as the OG card (navy field +
-cyan/magenta glow, the 626 Labs lockup, a hero line, a cyan->magenta hairline,
+cyan/magenta glow, the 626Labs lockup, a hero line, a cyan->magenta hairline,
 a dek, and a footer) retuned for the wide 5:2 format.
 
 NOT wired into CI. Outputs under assets/social/, which CI never regenerates —
@@ -106,7 +106,7 @@ def build_header(hero: str, dek: str, published: str, author: str, read_min: int
     canvas.alpha_composite(_radial_glow(0.89, 0.82, MAGENTA, 70, 0.52))
     draw = ImageDraw.Draw(canvas)
 
-    # --- top band: icon + "626 Labs" lockup (left), FIELD NOTE eyebrow (right) ---
+    # --- top band: icon + "626Labs" lockup (left), FIELD NOTE eyebrow (right) ---
     icon = Image.open(ICON).convert("RGBA").resize((50, 50), Image.LANCZOS)
     top_y = MARGIN
     canvas.alpha_composite(icon, dest=(MARGIN, top_y - 2))
@@ -200,7 +200,7 @@ def main(argv: list[str]) -> int:
     hero = a.hero if a.hero is not None else str(s.get("title", "")).strip()
     dek = a.dek if a.dek is not None else str(s.get("tagline") or s.get("subtitle") or "").strip()
     published = str(s.get("published", "")).strip()
-    author = str(s.get("author") or "626 Labs").strip()
+    author = str(s.get("author") or "626Labs").strip()
     read_min = rh._reading_minutes(str(s.get("_body", "")))
 
     img = build_header(hero, dek, published, author, read_min)

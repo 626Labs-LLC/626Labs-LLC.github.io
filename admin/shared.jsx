@@ -45,7 +45,7 @@ const INITIAL_CONTENT = {
     ],
   },
   about: {
-    eyebrow: "06 · About 626 Labs",
+    eyebrow: "06 · About 626Labs",
     headline: "New ideas to",
     headlineAccent: "old logic.",
     stack: ["TypeScript", "Swift", "Python", "Claude Code", "React 19", "Fort Worth, TX"],

@@ -1,4 +1,4 @@
-// 626 Labs admin — GitHub fine-grained PAT gate.
+// 626Labs admin — GitHub fine-grained PAT gate.
 // Admin UI renders nothing until a token with write access to this specific
 // repo is validated. Token lives only in the visitor's localStorage.
 
@@ -236,7 +236,7 @@ function LockScreen({ onUnlock }) {
             fontFamily: "JetBrains Mono, monospace",
           }}>626</div>
           <div>
-            <div style={{ fontSize: 15, fontWeight: 600, letterSpacing: "-0.01em" }}>626 Labs · Admin</div>
+            <div style={{ fontSize: 15, fontWeight: 600, letterSpacing: "-0.01em" }}>626Labs · Admin</div>
             <div style={{ fontSize: 11, color: "#5b6b82", fontFamily: "JetBrains Mono, monospace", letterSpacing: "0.06em" }}>
               {REPO_OWNER}/{REPO_NAME}
             </div>

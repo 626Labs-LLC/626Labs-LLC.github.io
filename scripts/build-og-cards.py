@@ -161,7 +161,7 @@ def build_card(story: dict, rh, raster: rt.Raster | None = None) -> Image.Image:
     title = str(story.get("title", "")).strip()
     dek = str(story.get("subtitle") or story.get("tagline") or "").strip()
     published = str(story.get("published", "")).strip()
-    author = str(story.get("author") or "626 Labs").strip()
+    author = str(story.get("author") or "626Labs").strip()
     read_min = rh._reading_minutes(str(story.get("_body", "")))
     ink = raster.ink + (255,)
     dim = raster.dim + (255,)
@@ -172,7 +172,7 @@ def build_card(story: dict, rh, raster: rt.Raster | None = None) -> Image.Image:
     ))
     draw = ImageDraw.Draw(canvas)
 
-    # --- top band: icon + "626 Labs" lockup (left), FIELD NOTE dateline (right) ---
+    # --- top band: icon + "626Labs" lockup (left), FIELD NOTE dateline (right) ---
     icon = Image.open(ICON).convert("RGBA")
     icon_h = 52
     icon = icon.resize((icon_h, icon_h), Image.LANCZOS)

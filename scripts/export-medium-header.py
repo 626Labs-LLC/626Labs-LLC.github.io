@@ -1,4 +1,4 @@
-"""Export a 626 Labs *Publishing* header for Medium, in the ACTIVE theme's
+"""Export a 626Labs *Publishing* header for Medium, in the ACTIVE theme's
 raster treatment.
 
 Sibling to scripts/export-brand.py — same field primitives (scripts/

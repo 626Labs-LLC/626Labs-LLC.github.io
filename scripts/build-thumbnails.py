@@ -3,7 +3,7 @@
 Three jobs:
   1. Crop white borders (top/bottom) off Beat That Shook.jpg.
   2. Extract first frame of level_3 Este.gif as a static L.A.D.D.E.R. thumbnail.
-  3. Compose a Writer's Studio logo = 626 Labs icon + "Writer's Studio" in cursive.
+  3. Compose a Writer's Studio logo = 626Labs icon + "Writer's Studio" in cursive.
 """
 from PIL import Image, ImageDraw, ImageFont
 import os
@@ -49,7 +49,7 @@ def first_frame(src_path, out_path, max_side=1280):
 
 # ── 3. Writer's Studio logo ───────────────────────────────────────────
 def writer_studio_logo(icon_path, out_path):
-    """16:9 thumbnail: the full 626 Labs logo in a square box + cursive
+    """16:9 thumbnail: the full 626Labs logo in a square box + cursive
     "Writer's Studio" to its right, on navy."""
     W, H = 1280, 720
     canvas = Image.new("RGB", (W, H), (15, 24, 43))  # navy-deep
@@ -91,7 +91,7 @@ def writer_studio_logo(icon_path, out_path):
     sub_font = ImageFont.truetype(r"c:/Windows/Fonts/segoeui.ttf", 24)
     draw.text(
         (W - 220, H - 60),
-        "a 626 Labs studio",
+        "a 626Labs studio",
         fill=(106, 132, 158),
         font=sub_font,
     )

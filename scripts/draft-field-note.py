@@ -217,7 +217,7 @@ def build_prompt(product: dict, release: dict | None) -> tuple[str, str]:
     if not banned:
         print(f"warning: {BANNED} not found; drafting without the banned list", file=sys.stderr)
     system = "\n\n".join([
-        "You write first drafts of Field Notes for 626labs.dev, the site of 626 Labs, "
+        "You write first drafts of Field Notes for 626labs.dev, the site of 626Labs, "
         "an independent software lab. A human edits every draft before it publishes.",
         "## Rules\n"
         "- Builder-to-builder, second person, sentence case. Punchline first: what shipped and why it matters.\n"

@@ -40,4 +40,4 @@ I bring the intent. The system holds the memory (notes, backlog, breadcrumbs) so
 
 Imagine something else.
 
-Este · 626 Labs
+Este · 626Labs

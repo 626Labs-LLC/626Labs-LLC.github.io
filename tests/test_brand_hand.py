@@ -102,3 +102,48 @@ def test_every_public_page_carries_the_signature(page):
     html = (ROOT / page).read_text(encoding="utf-8")
     assert SIGNATURE in html, f"{page}: no footer signature"
     assert "/assets/logos/signature.css" in html, f"{page}: signature.css not loaded"
+
+
+# ---- The header wordmark ----------------------------------------------------
+# Every header that names the company carries the same signature as a mark,
+# never typed text: one class, .sig-wordmark, in /assets/logos/signature.css,
+# outside themes/. The four archetype shells live inside each theme, so a new
+# theme built from scratch would type the name again (or space it) without
+# this. Retired themes keep the header they shipped with.
+WORDMARK = 'class="sig-wordmark"'
+TYPED_NAME = re.compile(r">\s*626\s*Labs\s*<|brand-626|>626 Labs")
+
+
+def _nav_block(html: str) -> str:
+    """From <body> through the first </nav>: the header, wherever a theme
+    puts its brand link (inside the <nav>, or just before it)."""
+    m = re.search(r"<body\b.*?</nav>", html, re.S)
+    assert m, "no <body> ... </nav>"
+    return m.group(0)
+
+
+@pytest.mark.parametrize("slug", _registered_slugs())
+@pytest.mark.parametrize("archetype", ["home", "product", "reading", "utility"])
+def test_theme_headers_carry_the_signature_wordmark(slug, archetype):
+    html = (ROOT / "themes" / slug / "archetypes" / f"{archetype}.html").read_text(encoding="utf-8")
+    nav = _nav_block(html)
+    assert WORDMARK in nav, f"{slug}/{archetype}: the header doesn't carry the signature wordmark"
+    assert not TYPED_NAME.search(nav), f"{slug}/{archetype}: the header types the company name"
+    assert "/assets/logos/signature.css" in html, f"{slug}/{archetype}: signature.css not loaded"
+
+
+@pytest.mark.parametrize("page", ["index.html", "rororo.html", "vibe-doc/index.html",
+                                  "plugins/index.html", "press.html", "privacy.html",
+                                  "themes.html", "thesis.html", "editorial/index.html"])
+def test_rendered_headers_carry_the_signature_wordmark(page):
+    html = (ROOT / page).read_text(encoding="utf-8")
+    nav = _nav_block(html)
+    assert WORDMARK in nav, f"{page}: the header doesn't carry the signature wordmark"
+    assert not TYPED_NAME.search(nav), f"{page}: the header types the company name"
+
+
+def test_the_shared_wordmark_class_paints_the_signature():
+    css = (ROOT / "assets" / "logos" / "signature.css").read_text(encoding="utf-8")
+    body = _rule(css, ".sig-wordmark")
+    assert "626labs-signature-bold-dark.svg" in body
+    assert "currentColor" in body

@@ -1,4 +1,4 @@
-# 626 Labs Portfolio Hub — repo guide
+# 626Labs Portfolio Hub — repo guide
 
 The marketing site at **626labs.dev**, hosted on GitHub Pages. Plus the
 admin dashboard, image pipeline, bot workflows, and side-tools that grew up
@@ -41,7 +41,7 @@ around it.
 ## Design system
 
 The canonical brand spec lives at `~/.claude-personal/skills/626labs-design/`
-(globally available — same skill applies across every 626 Labs repo).
+(globally available — same skill applies across every 626Labs repo).
 Use `colors_and_type.css` as the token source and `ui_kits/` as the
 pattern reference. The local `Design/` folder is for repo-specific
 references and one-off design artifacts.

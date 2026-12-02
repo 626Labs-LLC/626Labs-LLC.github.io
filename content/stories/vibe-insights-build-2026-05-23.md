@@ -66,4 +66,4 @@ The process is the product: spec → subagent-TDD → verify on real data → it
 
 Imagine something else.
 
-Este · 626 Labs
+Este · 626Labs

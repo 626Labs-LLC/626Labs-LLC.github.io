@@ -300,7 +300,7 @@ def render_nav(spec: dict, product: dict | None = None) -> str:
         '<div class="grid-bg" aria-hidden="true"></div>\n\n'
         '<nav class="topnav">\n'
         '  <div class="topnav-inner">\n'
-        '    <a class="brand" href="/"><span class="mark"></span>626 Labs</a>\n'
+        '    <a class="brand" href="/"><span class="sig-wordmark" role="img" aria-label="626Labs"></span></a>\n'
         '    <div class="links">\n'
         + "\n".join(links) + "\n"
         "    </div>\n"
@@ -319,7 +319,7 @@ def render_footer(spec: dict) -> str:
     links = "".join(f' · <a href="{e(l["href"])}">{e(l["label"])}</a>' for l in foot.get("links") or [])
     return (
         "<footer>\n"
-        f"  <span>{e(foot.get('label', '626 Labs'))}</span>\n"
+        f"  <span>{e(foot.get('label', '626Labs'))}</span>\n"
         f"{axiom}"
         f"{disclaimer}"
         f'  <span><a href="/">626labs.dev</a> · Imagine Something Else.{links}</span>\n'

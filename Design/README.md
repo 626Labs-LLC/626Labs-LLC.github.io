@@ -1,8 +1,8 @@
-# 626 Labs Design System
+# 626Labs Design System
 
 > **Imagine Something Else.**
 
-626 Labs LLC is a small-but-ambitious outfit shipping **vibe-coded SaaS** — production software assembled fast, iterated in the open, and launched at enterprise grade. The flagship effort is an **ADO (Application Development Operations) environment** being rolled out via their day-job employer, reaching for enterprise quality through vibe coding. On the side, they ship **fun apps** and **plugin tools for vibe coders** (think: documentation generators, test scaffolders, and other codebase-rounding utilities — particularly for Claude Code).
+626Labs LLC is a small-but-ambitious outfit shipping **vibe-coded SaaS** — production software assembled fast, iterated in the open, and launched at enterprise grade. The flagship effort is an **ADO (Application Development Operations) environment** being rolled out via their day-job employer, reaching for enterprise quality through vibe coding. On the side, they ship **fun apps** and **plugin tools for vibe coders** (think: documentation generators, test scaffolders, and other codebase-rounding utilities — particularly for Claude Code).
 
 The brand's personality is two things at once: **technical and playful**. Neon duotone on deep navy, hexagon + brain + circuit motifs, a swoosh that says "thought becomes code, fast."
 
@@ -66,7 +66,7 @@ The brand's personality is two things at once: **technical and playful**. Neon d
 
 ## Content Fundamentals
 
-The voice of 626 Labs is **builder-to-builder** — it assumes the reader ships code, recognizes the tools, and doesn't need hand-holding. It's confident, a touch irreverent, and refuses corporate stiffness.
+The voice of 626Labs is **builder-to-builder** — it assumes the reader ships code, recognizes the tools, and doesn't need hand-holding. It's confident, a touch irreverent, and refuses corporate stiffness.
 
 ### Voice rules
 
@@ -81,7 +81,7 @@ The voice of 626 Labs is **builder-to-builder** — it assumes the reader ships 
 - **Titles and H1s**: Sentence case. *"Vibe coding, shipped."* Not "Vibe Coding, Shipped."
 - **Buttons**: Sentence case, verb-first. *"Install plugin", "Start building", "Open workspace"*.
 - **UI labels / eyebrows**: UPPERCASE with +0.1em tracking, sparingly — used as a "circuit-trace" accent (see Visual Foundations).
-- **Product names**: Preserve the casing `626Labs` uses internally — the wordmark is `626Labs LLC` with a lowercase `labs`. When written inline, prefer `626 Labs`.
+- **Product names**: Preserve the casing `626Labs` uses internally — the wordmark is `626Labs LLC` with a lowercase `labs`. When written inline, prefer `626Labs`.
 
 ### Pronouns
 
@@ -120,7 +120,7 @@ The voice of 626 Labs is **builder-to-builder** — it assumes the reader ships 
 
 ## Visual Foundations
 
-626 Labs is **dark-mode-first**. Every surface starts from deep navy (`#0f1f31` / `#192e44`) and earns brightness through *signal* — neon cyan for logic and circuitry, magenta for energy and imagination. Bright type is white; everything else rides the ink scale.
+626Labs is **dark-mode-first**. Every surface starts from deep navy (`#0f1f31` / `#192e44`) and earns brightness through *signal* — neon cyan for logic and circuitry, magenta for energy and imagination. Bright type is white; everything else rides the ink scale.
 
 ### Color
 
@@ -134,7 +134,7 @@ The voice of 626 Labs is **builder-to-builder** — it assumes the reader ships 
 
 - **Display / headlines**: **Space Grotesk** — geometric, slightly quirky, feels "engineered but human." `-0.02em` to `-0.03em` tracking on big sizes.
 - **Body / UI**: **Inter**. Workhorse, high legibility at small sizes.
-- **Mono**: **JetBrains Mono** — 626 Labs ships developer tools; code fragments are first-class citizens in the UI.
+- **Mono**: **JetBrains Mono** — 626Labs ships developer tools; code fragments are first-class citizens in the UI.
 - **Scale**: 1.200 ratio, clamped for responsive (`clamp(32px, 4.2vw, 48px)` for h1).
 
 ### Backgrounds
@@ -215,7 +215,7 @@ The voice of 626 Labs is **builder-to-builder** — it assumes the reader ships 
 
 ## Iconography
 
-626 Labs leans on **stroke-style line icons with occasional duotone accents**. Think Lucide (the library 626Labs.dev itself uses visual vocabulary adjacent to), with periodic two-color fills using the brand duo on emphasis icons.
+626Labs leans on **stroke-style line icons with occasional duotone accents**. Think Lucide (the library 626Labs.dev itself uses visual vocabulary adjacent to), with periodic two-color fills using the brand duo on emphasis icons.
 
 - **Primary icon library**: [**Lucide**](https://lucide.dev) — loaded from CDN. 1.75px stroke, round linejoin, round linecap. Matches the "precise but friendly" voice.
 - **Sizing**: 16 / 20 / 24 / 32px. Never mix sizes within a component.
@@ -226,7 +226,7 @@ The voice of 626 Labs is **builder-to-builder** — it assumes the reader ships 
 - **No Unicode dingbats** (`•`, `★`, `→`) as icons — use Lucide equivalents (`dot`, `star`, `arrow-right`).
 - **Custom SVGs**: if Lucide doesn't have it, draft in the same style (1.75px stroke, 24px viewport, round joins) and store under `assets/icons/custom/`.
 
-**Substitution flag:** We link Lucide from CDN because no icon set was shipped with the brand package. If 626 Labs has internal glyphs, drop them in `assets/icons/` and update this section.
+**Substitution flag:** We link Lucide from CDN because no icon set was shipped with the brand package. If 626Labs has internal glyphs, drop them in `assets/icons/` and update this section.
 
 ---
 

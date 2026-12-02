@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Snapshot Microsoft Store analytics for the six 626 Labs Store apps into
+ * Snapshot Microsoft Store analytics for the six 626Labs Store apps into
  * data/store-analytics.json.
  *
  * Reads the legacy Dev Center analytics API (manage.devcenter.microsoft.com) with the

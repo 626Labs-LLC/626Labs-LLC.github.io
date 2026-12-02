@@ -1,4 +1,4 @@
-"""Build a 1280x640 branded GitHub social-preview for any 626 Labs repo.
+"""Build a 1280x640 branded GitHub social-preview for any 626Labs repo.
 
 GitHub's social preview (repo Settings -> Social preview) is 1280x640 and is
 used on every shared repo/release link. The vibe-* plugins already get one from
@@ -7,7 +7,7 @@ that aren't plugins (RORORO, Sanduhr, the mod launcher, games, apps) from
 explicit copy — no per-product icon required.
 
 Brand signature: navy field, cyan (top-left) + magenta (bottom-right) glow, the
-626 Labs lockup, a hero line, a cyan->magenta hairline, a tagline, and a footer
+626Labs lockup, a hero line, a cyan->magenta hairline, a tagline, and a footer
 (626labs.dev + optional right meta).
 
 Not wired into CI. Run by hand:
@@ -98,7 +98,7 @@ def build_preview(name: str, tagline: str, eyebrow: str, foot_right: str) -> Ima
     canvas.alpha_composite(_radial_glow(0.88, 0.84, MAGENTA, 72, 0.54))
     draw = ImageDraw.Draw(canvas)
 
-    # --- top band: icon + "626 Labs" lockup (left), eyebrow (right) ---
+    # --- top band: icon + "626Labs" lockup (left), eyebrow (right) ---
     icon = Image.open(ICON).convert("RGBA").resize((52, 52), Image.LANCZOS)
     top_y = MARGIN
     canvas.alpha_composite(icon, dest=(MARGIN, top_y - 2))
