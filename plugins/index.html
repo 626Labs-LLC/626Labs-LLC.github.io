@@ -17,11 +17,11 @@
   <meta name="twitter:image" content="https://626labs.dev/assets/brand/vibe-plugins-banner-1280x640.png" />
   <style>
     /* ============================================================
-       Theme: cyan-fade — product archetype, ELEMENT DRESS.
+       Theme: solstice-countdown — product archetype, ELEMENT DRESS.
 
        One product per page, on paper, with the brand as the ground at the
        top. The masthead and the hero sit on ONE flat field of the brand
-       cyan (--cf-cyan) that runs full-bleed; the rest of the page reads on
+       cyan (--sc-cyan) that runs full-bleed; the rest of the page reads on
        white. That field is the page's one accent moment. The home shell
        paints the same cyan as a sweep that fades to paper; a product page
        is one screen tall at the top and has no room for the fade, so it
@@ -38,19 +38,19 @@
        no fills on cards, no glow, no texture, no gradient field: the
        printer's color bar, the halftone screen, the pale mat, the grain
        and the reversed folio tabs of the slate dress are all gone. Rows
-       are separated by hairlines (--cf-hair), section labels and the
-       footer sit on the heavy rule (--cf-heavy, 2px ink). Links are ink,
+       are separated by hairlines (--sc-hair), section labels and the
+       footer sit on the heavy rule (--sc-heavy, 2px ink). Links are ink,
        underlined; hover thickens the underline. Every call to action is a
        link in that dress: the gradient-underline door is gone.
 
-       WHERE EACH INK MAY SIT. On the cyan field: --cf-ink and --cf-ink-2
-       only (9.39:1, 6.87:1); --cf-ink-3 is 3.05:1 there and the accent
+       WHERE EACH INK MAY SIT. On the cyan field: --sc-ink and --sc-ink-2
+       only (9.39:1, 6.87:1); --sc-ink-3 is 3.05:1 there and the accent
        inks are worse, so the hero's Validated tag, which slate set in
-       --ok, is --cf-ink here. On the screens (the terminal, the marks, the
-       listing thumbs): --cf-screen-ink, --cf-band-ink-2, --ink-0. On the
+       --ok, is --sc-ink here. On the screens (the terminal, the marks, the
+       listing thumbs): --sc-screen-ink, --sc-band-ink-2, --ink-0. On the
        band (the brain section's callout; the thesis pull quote on
-       /plugins/), the one magenta surface on any page: --cf-band-ink and
-       --cf-band-ink-2. On paper: the whole ramp, plus --ok, --magenta and
+       /plugins/), the one magenta surface on any page: --sc-band-ink and
+       --sc-band-ink-2. On paper: the whole ramp, plus --ok, --magenta and
        --cyan as plain-text status inks.
 
        The dress only. Its token vocabulary lives beside it in
@@ -58,11 +58,11 @@
        concatenates AFTER this file before inlining the pair into the 15
        generated product pages. After, not before, because the @import
        below has to stay the first rule in the combined sheet or the
-       browser drops it and the whole type stack falls back. Every --cf-*,
+       browser drops it and the whole type stack falls back. Every --sc-*,
        --fg-*, --bg-* and --font-* name this file reads resolves inside
-       that {product.css + product-tokens.css} group. --cf-hair and
-       --cf-heavy are BORDER SHORTHANDS, spent on border-* only; the color
-       is --cf-hair-color.
+       that {product.css + product-tokens.css} group. --sc-hair and
+       --sc-heavy are BORDER SHORTHANDS, spent on border-* only; the color
+       is --sc-hair-color.
 
        This file is deliberately NOT what the hand-authored product pages
        (conundrum.html, rororo.html, rororo-plugins.html,
@@ -87,11 +87,11 @@
          every shared name, so these are byte-for-byte the token file's
          values. Everything else the dress reads it reads from the token
          file and does not restate. */
-      --cf-ink:         #0F1F31;
-      --cf-cyan:        #17D4FA;
-      --cf-band:        #C21F6C;
-      --cf-screen:      #0F1F31;
-      --cf-screen-ink:  #17D4FA;
+      --sc-ink:         #F1F5F9;
+      --sc-cyan:        #17D4FA;
+      --sc-band:        #1B1B26;
+      --sc-screen:      #060B16;
+      --sc-screen-ink:  #17D4FA;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -99,8 +99,8 @@
     html, body { margin: 0; padding: 0; }
     body {
       background: var(--bg-0);
-      color: var(--cf-ink);
-      font-family: var(--cf-face);
+      color: var(--sc-ink);
+      font-family: var(--sc-face);
       font-size: 17px;
       line-height: 1.5;
       position: relative;
@@ -113,22 +113,22 @@
     p { margin: 0; }
     img, svg { max-width: 100%; }
     a {
-      color: var(--cf-ink);
+      color: var(--sc-ink);
       text-decoration: underline;
-      text-decoration-thickness: var(--cf-underline);
+      text-decoration-thickness: var(--sc-underline);
       text-underline-offset: .14em;
     }
-    a:hover, a:focus-visible { color: var(--cf-ink); text-decoration-thickness: var(--cf-underline-hover); }
-    a:focus-visible { outline: 2px solid var(--cf-ink); outline-offset: 3px; }
+    a:hover, a:focus-visible { color: var(--sc-ink); text-decoration-thickness: var(--sc-underline-hover); }
+    a:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 3px; }
 
     /* The skip link is a screen: navy, the caption in brand cyan. */
     .skip-link {
       position: absolute; left: -9999px; top: 8px; z-index: 200;
-      background: var(--cf-screen); color: var(--cf-screen-ink);
+      background: var(--sc-screen); color: var(--sc-screen-ink);
       padding: 8px 12px;
-      font-family: var(--cf-face); font-size: 15px; font-weight: 500;
+      font-family: var(--sc-face); font-size: 15px; font-weight: 500;
     }
-    .skip-link:focus { left: 8px; color: var(--cf-screen-ink); outline: 2px solid var(--cf-ink); outline-offset: 2px; }
+    .skip-link:focus { left: 8px; color: var(--sc-screen-ink); outline: 2px solid var(--sc-ink); outline-offset: 2px; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -139,25 +139,25 @@
       }
     }
 
-    .container { max-width: var(--cf-page); margin: 0 auto; padding: 0 var(--cf-gutter); min-width: 0; }
+    .container { max-width: var(--sc-page); margin: 0 auto; padding: 0 var(--sc-gutter); min-width: 0; }
 
     /* Section label: plain text, sentence case, weight 500. Not tracked,
        not uppercase, not mono. */
     .eyebrow {
-      font-family: var(--cf-face);
+      font-family: var(--sc-face);
       font-size: 17px;
       font-weight: 500;
       line-height: 1.35;
-      color: var(--cf-ink-2);
+      color: var(--sc-ink-2);
     }
 
     /* Heads: the expanded black cut. */
     h1, h2, h3 {
       font-family: var(--font-display);
-      font-stretch: var(--cf-display-stretch);
-      font-weight: var(--cf-display-weight);
+      font-stretch: var(--sc-display-stretch);
+      font-weight: var(--sc-display-weight);
       letter-spacing: -0.015em;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
       margin: 0;
     }
     h1 {
@@ -182,14 +182,14 @@
       border: 0;
       border-radius: 0;
       background: transparent;
-      font-family: var(--cf-face);
+      font-family: var(--sc-face);
       font-size: 17px;
       font-weight: 500;
       line-height: 1.4;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
       cursor: pointer;
       text-decoration: underline;
-      text-decoration-thickness: var(--cf-underline);
+      text-decoration-thickness: var(--sc-underline);
       text-underline-offset: .14em;
     }
     .btn-primary,
@@ -198,26 +198,26 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: var(--cf-face);
+      font-family: var(--sc-face);
       font-size: 17px;
       font-weight: 500;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
       background: none;
       text-decoration: underline;
-      text-decoration-thickness: var(--cf-underline);
+      text-decoration-thickness: var(--sc-underline);
       text-underline-offset: .14em;
     }
     .btn-primary:hover,
     section.thesis .thesis-link a:hover,
-    section.thesis .artifact-links a:hover { color: var(--cf-ink); text-decoration-thickness: var(--cf-underline-hover); }
-    .btn-ghost { color: var(--cf-ink); border-bottom: 0; }
-    .btn-ghost:hover { color: var(--cf-ink); text-decoration-thickness: var(--cf-underline-hover); }
+    section.thesis .artifact-links a:hover { color: var(--sc-ink); text-decoration-thickness: var(--sc-underline-hover); }
+    .btn-ghost { color: var(--sc-ink); border-bottom: 0; }
+    .btn-ghost:hover { color: var(--sc-ink); text-decoration-thickness: var(--sc-underline-hover); }
 
     /* ================= MASTHEAD, on the field =================
        The wordmark at left with the plugin's name after it, the Install
        link at right, all on the brand cyan the hero continues. One row,
        no ear, no color bar, no rule: the field is the masthead's edge. */
-    nav.top { position: relative; background: var(--cf-cyan); border-bottom: 0; margin-bottom: 0; }
+    nav.top { position: relative; background: var(--sc-top); border-bottom: 0; margin-bottom: 0; }
     nav.top::after { content: none; }
     nav.top .row {
       display: flex;
@@ -234,27 +234,27 @@
     nav.top .row > .brand { padding: 0; }
     nav.top .brand {
       display: inline-flex; align-items: center; gap: 10px;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
       font-family: var(--font-display);
-      font-stretch: var(--cf-display-stretch);
-      font-weight: var(--cf-display-weight);
+      font-stretch: var(--sc-display-stretch);
+      font-weight: var(--sc-display-weight);
       font-size: 28px; letter-spacing: -0.015em; line-height: 1;
       text-decoration: none;
     }
-    nav.top .brand:hover { color: var(--cf-ink); text-decoration: underline; text-decoration-thickness: var(--cf-underline-hover); }
+    nav.top .brand:hover { color: var(--sc-ink); text-decoration: underline; text-decoration-thickness: var(--sc-underline-hover); }
     /* The mark is a raster: it sits on a screen, never on the cyan, where
        its own cyan would vanish into the field. */
-    nav.top .brand img { height: 30px; width: 30px; padding: 4px; background: var(--cf-screen); display: block; }
-    nav.top .brand-sep { color: var(--cf-ink-2); font-family: var(--cf-face); font-size: 20px; font-weight: 400; }
+    nav.top .brand img { height: 30px; width: 30px; padding: 4px; background: var(--sc-screen); display: block; }
+    nav.top .brand-sep { color: var(--sc-ink-2); font-family: var(--sc-face); font-size: 20px; font-weight: 400; }
     nav.top .brand-current {
       display: inline-flex; align-items: center; gap: 10px; min-width: 0;
-      font-family: var(--cf-face); font-size: 17px; font-weight: 500;
-      color: var(--cf-ink);
+      font-family: var(--sc-face); font-size: 17px; font-weight: 500;
+      color: var(--sc-ink);
     }
     nav.top .brand-current span { min-width: 0; overflow-wrap: anywhere; }
     nav.top .vibe-mark {
       width: 30px; height: 30px; flex-shrink: 0;
-      border: 0; background: var(--cf-screen);
+      border: 0; background: var(--sc-screen);
       display: inline-flex; align-items: center; justify-content: center;
     }
     nav.top .vibe-mark img { width: 20px; height: 20px; display: block; }
@@ -262,15 +262,15 @@
       padding: 0;
       border-left: 0;
       border-bottom: 0;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
     }
-    nav.top .row > .btn:hover { color: var(--cf-ink); }
+    nav.top .row > .btn:hover { color: var(--sc-ink); }
 
     /* ================= HERO: the field continues =================
        Flat brand cyan, full-bleed (the section spans the page; the
-       container holds the measure). Every string on it is --cf-ink or
-       --cf-ink-2. */
-    section.hero { padding: 64px 0 72px; background: var(--cf-cyan); }
+       container holds the measure). Every string on it is --sc-ink or
+       --sc-ink-2. */
+    section.hero { padding: 64px 0 72px; background: var(--sc-field); }
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -280,16 +280,16 @@
     .hero-grid.solo { grid-template-columns: 1fr; max-width: 820px; }
     .hero-left { min-width: 0; padding-right: 0; border-right: 0; }
     .hero-grid.solo .hero-left { padding-right: 0; border-right: 0; }
-    .hero-left .eyebrow { display: block; margin-bottom: 22px; color: var(--cf-ink); }
+    .hero-left .eyebrow { display: block; margin-bottom: 22px; color: var(--sc-ink); }
     .hero-subhead {
       margin: 24px 0 0;
       padding-bottom: 0;
       border-bottom: 0;
-      font-family: var(--cf-face);
+      font-family: var(--sc-face);
       font-style: normal;
       font-size: clamp(19px, 1.6vw, 23px);
       line-height: 1.45;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
       max-width: 30em;
       text-wrap: pretty;
     }
@@ -298,39 +298,39 @@
     .hero-meta {
       display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap;
       padding-top: 12px;
-      border-top: var(--cf-heavy);
-      font-family: var(--cf-face);
+      border-top: var(--sc-heavy);
+      font-family: var(--sc-face);
       font-size: 16px;
       font-weight: 500;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
       font-variant-numeric: tabular-nums;
     }
     /* The FIRST meta span is the version on every page (render_hero()
        overwrites heroMeta[0] with the live tag); it takes the bold weight,
        nothing more. */
     .hero-meta span:first-child { font-weight: 700; }
-    .hero-validated { margin-top: 14px; max-width: 34em; font-size: 16px; line-height: 1.45; color: var(--cf-ink); }
+    .hero-validated { margin-top: 14px; max-width: 34em; font-size: 16px; line-height: 1.45; color: var(--sc-ink); }
     .hero-validated .vtag {
-      font-family: var(--cf-face); font-size: 16px; font-weight: 700;
-      color: var(--cf-ink); margin-right: 8px;
+      font-family: var(--sc-face); font-size: 16px; font-weight: 700;
+      color: var(--sc-ink); margin-right: 8px;
     }
-    .hero-caps { margin-top: 12px; font-family: var(--cf-face); font-size: 16px; line-height: 1.45; color: var(--cf-ink-2); }
-    .hero-caps .captag { font-weight: 700; color: var(--cf-ink); margin-right: 8px; }
+    .hero-caps { margin-top: 12px; font-family: var(--sc-face); font-size: 16px; line-height: 1.45; color: var(--sc-ink-2); }
+    .hero-caps .captag { font-weight: 700; color: var(--sc-ink); margin-right: 8px; }
 
     /* The terminal is a screen: a flat navy block on the field, no mat, no
        border, no shadow. Its caption sits under it on the cyan in
-       --cf-ink-2. */
+       --sc-ink-2. */
     .hero-right { min-width: 0; }
     .hero-right::after {
       content: 'A session in Claude Code.';
       display: block;
       margin-top: 10px;
-      font-family: var(--cf-face);
+      font-family: var(--sc-face);
       font-size: 15px;
       font-weight: 400;
-      color: var(--cf-ink-2);
+      color: var(--sc-ink-2);
     }
-    .term { position: relative; border: 0; background: var(--cf-screen); overflow: hidden; }
+    .term { position: relative; border: 0; background: var(--sc-screen); overflow: hidden; }
     .term::before { content: none; }
     .term-bar, .term-body { position: relative; }
     .term-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--navy-line); }
@@ -338,16 +338,16 @@
     .term-dot.r { background: var(--navy-line); }
     .term-dot.y { background: var(--navy-line); }
     .term-dot.g { background: var(--navy-line); }
-    .term-label { margin-left: 10px; font-family: var(--cf-face); font-size: 14px; font-weight: 500; color: var(--cf-screen-ink); }
-    .term-body { padding: 20px; font-family: var(--cf-mono); font-size: 13px; line-height: 1.65; color: var(--cf-band-ink-2); max-height: 460px; overflow: hidden; }
-    .term-body .prompt, .term-body .agent { color: var(--cf-screen-ink); }
+    .term-label { margin-left: 10px; font-family: var(--sc-face); font-size: 14px; font-weight: 500; color: var(--sc-screen-ink); }
+    .term-body { padding: 20px; font-family: var(--sc-mono); font-size: 13px; line-height: 1.65; color: var(--sc-band-ink-2); max-height: 460px; overflow: hidden; }
+    .term-body .prompt, .term-body .agent { color: var(--sc-screen-ink); }
     .term-body .cmd { color: var(--ink-0); font-weight: 600; }
-    .term-body .path { color: var(--cf-screen-ink); }
+    .term-body .path { color: var(--sc-screen-ink); }
     .term-body .key { color: var(--ink-0); }
-    .term-body .ok { color: var(--cf-screen-ink); }
-    .term-body .muted { color: var(--cf-band-ink-2); opacity: .72; }
+    .term-body .ok { color: var(--sc-screen-ink); }
+    .term-body .muted { color: var(--sc-band-ink-2); opacity: .72; }
     /* The cursor: a flat block, no blink. */
-    .term-cursor { display: inline-block; width: 8px; height: 14px; background: var(--cf-screen-ink); vertical-align: -2px; }
+    .term-cursor { display: inline-block; width: 8px; height: 14px; background: var(--sc-screen-ink); vertical-align: -2px; }
 
     /* /plugins/ only: the family mark, on a screen. */
     .hero-mark { display: block; }
@@ -357,13 +357,13 @@
       height: auto;
       padding: 14%;
       border: 0;
-      background: var(--cf-screen);
+      background: var(--sc-screen);
     }
     .hero-mark::after { content: 'The family mark.'; }
 
     /* ================= SECTIONS, on paper =================
        Every section opens on its label over the heavy rule, then the
-       headline in the expanded black, then the deck in --cf-ink-2. */
+       headline in the expanded black, then the deck in --sc-ink-2. */
     section.work, section.brain, section.install, section.family, section.thesis { padding: 64px 0 24px; }
     main > section + section { border-top: 0; }
     .section-head { margin-bottom: 32px; }
@@ -373,8 +373,8 @@
       gap: 16px;
       margin-bottom: 26px;
       padding-bottom: 10px;
-      border-bottom: var(--cf-heavy);
-      color: var(--cf-ink-2);
+      border-bottom: var(--sc-heavy);
+      color: var(--sc-ink-2);
     }
     .section-head h2 {
       position: relative;
@@ -384,10 +384,10 @@
     }
     .section-head h2::before { content: none; }
     .section-head .lead {
-      font-family: var(--cf-face);
+      font-family: var(--sc-face);
       font-size: 19px;
       line-height: 1.5;
-      color: var(--cf-ink-2);
+      color: var(--sc-ink-2);
       max-width: 38em;
       margin: 14px 0 0;
       text-wrap: pretty;
@@ -398,28 +398,28 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 48px;
-      border-top: var(--cf-hair);
+      border-top: var(--sc-hair);
     }
     .cards-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
     .card {
       padding: 22px 0 24px;
       margin-bottom: 0;
-      border-bottom: var(--cf-hair);
+      border-bottom: var(--sc-hair);
       min-width: 0;
     }
     .cards-grid .card:last-child { margin-bottom: 0; }
     .card .cmd {
       display: block;
       margin-bottom: 10px;
-      font-family: var(--cf-mono);
+      font-family: var(--sc-mono);
       font-size: 13px;
-      color: var(--cf-ink-2);
+      color: var(--sc-ink-2);
       overflow-wrap: anywhere;
     }
     .card h3 { margin: 0 0 10px; font-size: clamp(22px, 2vw, 28px); text-wrap: balance; }
-    .card .desc { font-family: var(--cf-face); font-size: 17px; line-height: 1.5; color: var(--cf-ink-2); margin: 0; text-wrap: pretty; }
-    .card .reach { margin: 12px 0 0; padding-top: 10px; border-top: var(--cf-hair); font-size: 15px; line-height: 1.45; color: var(--cf-ink-3); }
-    .card .reach em { color: var(--cf-ink); }
+    .card .desc { font-family: var(--sc-face); font-size: 17px; line-height: 1.5; color: var(--sc-ink-2); margin: 0; text-wrap: pretty; }
+    .card .reach { margin: 12px 0 0; padding-top: 10px; border-top: var(--sc-hair); font-size: 15px; line-height: 1.45; color: var(--sc-ink-3); }
+    .card .reach em { color: var(--sc-ink); }
 
     /* The sub-head is the section-title row: label left, the hint right,
        the heavy rule under. */
@@ -427,28 +427,28 @@
       margin: 56px 0 0;
       padding: 0 0 10px;
       border-top: 0;
-      border-bottom: var(--cf-heavy);
+      border-bottom: var(--sc-heavy);
       display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px;
     }
     .sub-head h3 {
       margin: 0;
-      font-family: var(--cf-face);
+      font-family: var(--sc-face);
       font-stretch: 100%;
       font-size: 17px;
       font-weight: 500;
       letter-spacing: 0;
       line-height: 1.35;
-      color: var(--cf-ink-2);
+      color: var(--sc-ink-2);
     }
     .sub-head .hint {
-      font-family: var(--cf-face); font-size: 17px; font-weight: 400;
-      color: var(--cf-ink-2);
+      font-family: var(--sc-face); font-size: 17px; font-weight: 400;
+      color: var(--sc-ink-2);
     }
     .mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
-    .mini { padding: 16px 0 18px; margin-bottom: 0; border-bottom: var(--cf-hair); min-width: 0; }
+    .mini { padding: 16px 0 18px; margin-bottom: 0; border-bottom: var(--sc-hair); min-width: 0; }
     .mini-grid .mini:last-child { margin-bottom: 0; }
-    .mini .name { display: block; margin-bottom: 6px; font-family: var(--cf-mono); font-size: 13px; font-weight: 600; color: var(--cf-ink); overflow-wrap: anywhere; }
-    .mini .desc { font-family: var(--cf-face); font-size: 16px; line-height: 1.45; color: var(--cf-ink-2); margin: 0; }
+    .mini .name { display: block; margin-bottom: 6px; font-family: var(--sc-mono); font-size: 13px; font-weight: 600; color: var(--sc-ink); overflow-wrap: anywhere; }
+    .mini .desc { font-family: var(--sc-face); font-size: 16px; line-height: 1.45; color: var(--sc-ink-2); margin: 0; }
 
     /* ================= BRAIN: the read, and the band =================
        The prose runs one column at a reading measure; the callout beside
@@ -464,12 +464,12 @@
     section.brain .section-head + div > div:first-child {
       min-width: 0;
       max-width: 38em;
-      font-family: var(--cf-face);
+      font-family: var(--sc-face);
       font-size: 18px;
       line-height: 1.55;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
     }
-    section.brain .section-head + div > div:first-child p { margin: 0 0 1em; color: var(--cf-ink); text-wrap: pretty; }
+    section.brain .section-head + div > div:first-child p { margin: 0 0 1em; color: var(--sc-ink); text-wrap: pretty; }
     /* No drop cap: one face, one size of body. */
     section.brain .section-head + div > div:first-child p:first-child::first-letter {
       float: none;
@@ -479,20 +479,20 @@
       font-weight: inherit;
       color: inherit;
     }
-    .brain-grid strong { color: var(--cf-ink); font-weight: 700; }
+    .brain-grid strong { color: var(--sc-ink); font-weight: 700; }
     .callout {
       margin: 0;
       padding: 30px 28px 34px;
       border: 0;
-      background: var(--cf-band);
+      background: var(--sc-band);
       font-family: var(--font-display);
-      font-stretch: var(--cf-display-stretch);
-      font-weight: var(--cf-display-weight);
+      font-stretch: var(--sc-display-stretch);
+      font-weight: var(--sc-display-weight);
       font-style: normal;
       font-size: clamp(22px, 2.1vw, 30px);
       line-height: 1.04;
       letter-spacing: -0.015em;
-      color: var(--cf-band-ink);
+      color: var(--sc-band-ink);
       overflow-wrap: break-word;
       text-wrap: pretty;
     }
@@ -500,28 +500,28 @@
     /* ================= INSTALL: the command on a tinted slip ================= */
     .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
     .install-grid.solo { grid-template-columns: 1fr; max-width: 680px; }
-    .card.install-card { border: 0; border-top: var(--cf-hair); padding: 22px 0 0; margin: 0; }
+    .card.install-card { border: 0; border-top: var(--sc-hair); padding: 22px 0 0; margin: 0; }
     .install-card h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 10px; font-size: 28px; }
     /* Status tags: plain text in a paper-safe accent ink, set off by a
        middle dot. Not chips. */
     .install-card .badge {
-      font-family: var(--cf-face); font-stretch: 100%; font-size: 17px; font-weight: 500; letter-spacing: 0;
+      font-family: var(--sc-face); font-stretch: 100%; font-size: 17px; font-weight: 500; letter-spacing: 0;
       line-height: 1.35;
       color: var(--cyan);
     }
-    .install-card .badge::before { content: "·"; margin-right: 10px; color: var(--cf-ink-3); }
+    .install-card .badge::before { content: "·"; margin-right: 10px; color: var(--sc-ink-3); }
     .install-card .badge.magenta { color: var(--magenta); }
-    .install-card .blurb { font-family: var(--cf-face); font-size: 17px; line-height: 1.5; color: var(--cf-ink-2); margin: 0 0 16px; }
+    .install-card .blurb { font-family: var(--sc-face); font-size: 17px; line-height: 1.5; color: var(--sc-ink-2); margin: 0 0 16px; }
     .codeblock {
       position: relative;
       margin: 0;
       padding: 14px 72px 14px 16px;
       background: var(--bg-1);
-      border: var(--cf-hair);
-      font-family: var(--cf-mono);
+      border: var(--sc-hair);
+      font-family: var(--sc-mono);
       font-size: 13px;
       line-height: 1.7;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
       overflow-x: auto;
     }
     .codeblock .copybtn {
@@ -530,19 +530,19 @@
       border: 0;
       padding: 0;
       cursor: pointer;
-      color: var(--cf-ink);
-      font-family: var(--cf-face); font-size: 15px; font-weight: 500;
+      color: var(--sc-ink);
+      font-family: var(--sc-face); font-size: 15px; font-weight: 500;
       text-decoration: underline;
-      text-decoration-thickness: var(--cf-underline);
+      text-decoration-thickness: var(--sc-underline);
       text-underline-offset: .14em;
     }
-    .codeblock .copybtn:hover { color: var(--cf-ink); text-decoration-thickness: var(--cf-underline-hover); }
+    .codeblock .copybtn:hover { color: var(--sc-ink); text-decoration-thickness: var(--sc-underline-hover); }
     .codeblock .copybtn.ok { color: var(--ok); text-decoration: none; }
-    .install-note { margin-top: 24px; font-size: 15px; line-height: 1.45; color: var(--cf-ink-3); }
+    .install-note { margin-top: 24px; font-size: 15px; line-height: 1.45; color: var(--sc-ink-3); }
 
     /* ================= FAMILY: rows, three up ================= */
-    .family-lead { font-family: var(--cf-face); font-size: 19px; line-height: 1.5; color: var(--cf-ink-2); margin: 0 0 28px; max-width: 38em; }
-    .family-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; border-top: var(--cf-hair); }
+    .family-lead { font-family: var(--sc-face); font-size: 19px; line-height: 1.5; color: var(--sc-ink-2); margin: 0 0 28px; max-width: 38em; }
+    .family-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; border-top: var(--sc-hair); }
     /* On a plugin page (the one with a "You are here" row) the strip is
        the rest of the section; on /plugins/ it IS the section and gets no
        label. */
@@ -551,47 +551,47 @@
       grid-column: 1 / -1;
       display: block;
       padding: 14px 0 12px;
-      border-bottom: var(--cf-hair);
-      font-family: var(--cf-face);
+      border-bottom: var(--sc-hair);
+      font-family: var(--sc-face);
       font-size: 17px;
       font-weight: 500;
-      color: var(--cf-ink-2);
+      color: var(--sc-ink-2);
     }
     .family-card {
       display: flex; gap: 16px; align-items: flex-start;
       padding: 18px 0 20px;
-      border-bottom: var(--cf-hair);
-      color: var(--cf-ink);
+      border-bottom: var(--sc-hair);
+      color: var(--sc-ink);
       text-decoration: none;
       min-width: 0;
     }
-    .family-grid .family-card:last-child { border-bottom: var(--cf-hair); }
+    .family-grid .family-card:last-child { border-bottom: var(--sc-hair); }
     .family-card:hover { text-decoration: none; }
-    .family-card:hover .name { color: var(--cf-ink); text-decoration: underline; text-decoration-thickness: var(--cf-underline-hover); text-underline-offset: .14em; }
+    .family-card:hover .name { color: var(--sc-ink); text-decoration: underline; text-decoration-thickness: var(--sc-underline-hover); text-underline-offset: .14em; }
     .family-card > div { min-width: 0; }
     /* The listing thumb: the icon on a flat screen. */
     .family-card .fc-mark {
       width: 44px; height: 44px; flex-shrink: 0;
-      border: 0; background: var(--cf-screen);
+      border: 0; background: var(--sc-screen);
       display: inline-flex; align-items: center; justify-content: center;
     }
     .family-card .fc-mark img { width: 30px; height: 30px; display: block; }
     .family-card .name {
       font-family: var(--font-display);
-      font-stretch: var(--cf-display-stretch);
-      font-weight: var(--cf-display-weight);
+      font-stretch: var(--sc-display-stretch);
+      font-weight: var(--sc-display-weight);
       font-size: 20px; letter-spacing: -0.015em; line-height: 1.02;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
       margin-bottom: 6px;
       overflow-wrap: anywhere;
     }
-    .family-card .role { font-family: var(--cf-face); font-size: 16px; line-height: 1.45; color: var(--cf-ink-2); }
-    .family-card .fc-caps { margin-top: 6px; font-family: var(--cf-face); font-size: 15px; font-weight: 500; color: var(--cf-ink-3); }
-    .family-card .fc-beat { margin-top: 8px; font-family: var(--cf-face); font-size: 16px; line-height: 1.45; color: var(--cf-ink-2); text-wrap: pretty; }
+    .family-card .role { font-family: var(--sc-face); font-size: 16px; line-height: 1.45; color: var(--sc-ink-2); }
+    .family-card .fc-caps { margin-top: 6px; font-family: var(--sc-face); font-size: 15px; font-weight: 500; color: var(--sc-ink-3); }
+    .family-card .fc-beat { margin-top: 8px; font-family: var(--sc-face); font-size: 16px; line-height: 1.45; color: var(--sc-ink-2); text-wrap: pretty; }
     .family-card .you {
       display: inline-block;
       margin-top: 8px;
-      font-family: var(--cf-face); font-size: 16px; font-weight: 500;
+      font-family: var(--sc-face); font-size: 16px; font-weight: 500;
       color: var(--cyan);
     }
 
@@ -600,26 +600,26 @@
       margin: 0 0 36px;
       padding: 34px 32px 38px;
       border: 0;
-      background: var(--cf-band);
+      background: var(--sc-band);
       font-family: var(--font-display);
-      font-stretch: var(--cf-display-stretch);
-      font-weight: var(--cf-display-weight);
+      font-stretch: var(--sc-display-stretch);
+      font-weight: var(--sc-display-weight);
       font-style: normal;
       font-size: clamp(26px, 3.4vw, 50px);
       line-height: 1;
       letter-spacing: -0.015em;
-      color: var(--cf-band-ink);
+      color: var(--sc-band-ink);
       max-width: none;
       overflow-wrap: break-word;
       text-wrap: balance;
     }
-    section.thesis blockquote::before { content: '\201C'; color: var(--cf-band-ink-2); margin-right: 2px; }
-    section.thesis blockquote::after { content: '\201D'; color: var(--cf-band-ink-2); margin-left: 2px; }
+    section.thesis blockquote::before { content: '\201C'; color: var(--sc-band-ink-2); margin-right: 2px; }
+    section.thesis blockquote::after { content: '\201D'; color: var(--sc-band-ink-2); margin-left: 2px; }
     section.thesis .container > p {
-      font-family: var(--cf-face);
+      font-family: var(--sc-face);
       font-size: 18px;
       line-height: 1.55;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
       max-width: 38em;
       margin: 0 0 1em;
       text-wrap: pretty;
@@ -633,13 +633,13 @@
       font-weight: inherit;
       color: inherit;
     }
-    section.thesis strong { color: var(--cf-ink); font-weight: 700; }
+    section.thesis strong { color: var(--sc-ink); font-weight: 700; }
     section.thesis .thesis-link { margin: 10px 0 40px; }
     section.thesis .thesis-link svg, section.thesis .artifact-links svg { width: 16px; height: 16px; }
     section.thesis .thesis-artifacts {
       margin-top: 16px;
       padding-top: 0;
-      border-top: var(--cf-heavy);
+      border-top: var(--sc-heavy);
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 48px;
@@ -647,31 +647,31 @@
     section.thesis .thesis-artifact { max-width: none; }
     section.thesis .artifact-eyebrow {
       margin-bottom: 10px;
-      font-family: var(--cf-face); font-size: 17px; font-weight: 500;
-      color: var(--cf-ink-2);
+      font-family: var(--sc-face); font-size: 17px; font-weight: 500;
+      color: var(--sc-ink-2);
     }
     section.thesis .artifact-title { margin: 0 0 10px; font-size: clamp(22px, 2vw, 28px); }
-    section.thesis .artifact-blurb { font-family: var(--cf-face); font-size: 17px; line-height: 1.5; color: var(--cf-ink-2); margin: 0 0 14px; }
+    section.thesis .artifact-blurb { font-family: var(--sc-face); font-size: 17px; line-height: 1.5; color: var(--sc-ink-2); margin: 0 0 14px; }
     section.thesis .artifact-links { display: flex; gap: 12px 28px; flex-wrap: wrap; }
 
     /* ================= FOOTER: the heavy rule and the imprint =================
        render-plugin-pages.py emits the row (entity, tagline, links) and
        the imprint line (the active theme's name and a real link to
        /themes.html); this dress only sets them. */
-    footer { margin-top: 72px; position: relative; border-top: var(--cf-heavy); }
+    footer { margin-top: 72px; position: relative; border-top: var(--sc-heavy); }
     footer::before { content: none; }
     footer .row {
       display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
       gap: 10px 32px;
       padding: 22px 0 14px;
-      font-family: var(--cf-face);
+      font-family: var(--sc-face);
       font-size: 17px;
-      color: var(--cf-ink);
+      color: var(--sc-ink);
     }
-    footer .tagline { font-family: var(--cf-face); font-style: normal; font-size: 17px; font-weight: 500; color: var(--cf-ink); }
+    footer .tagline { font-family: var(--sc-face); font-style: normal; font-size: 17px; font-weight: 500; color: var(--sc-ink); }
     footer .links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 28px; font-size: 17px; font-weight: 500; }
-    footer .links a { color: var(--cf-ink); }
-    footer .links a:hover { color: var(--cf-ink); }
+    footer .links a { color: var(--sc-ink); }
+    footer .links a:hover { color: var(--sc-ink); }
     footer .links::after { content: none; }
     footer .imprint {
       margin-top: 0;
@@ -679,16 +679,16 @@
       border-top: 0;
     }
     footer .imprint p {
-      font-family: var(--cf-face);
+      font-family: var(--sc-face);
       font-size: 17px;
       line-height: 1.5;
-      color: var(--cf-ink-2);
+      color: var(--sc-ink-2);
     }
     footer .imprint a {
-      color: var(--cf-ink);
+      color: var(--sc-ink);
       white-space: nowrap;
     }
-    footer .imprint a:hover { color: var(--cf-ink); }
+    footer .imprint a:hover { color: var(--sc-ink); }
 
     /* ================= 768 ================= */
     @media (max-width: 960px) {
@@ -720,115 +720,97 @@
       footer .imprint { padding: 0 0 44px; }
     }
 /* ============================================================
-   Theme: cyan-fade — product archetype, TOKEN VOCABULARY.
+   Theme: solstice-countdown — product archetype, TOKEN VOCABULARY.
 
    This file is custom-property definitions and nothing else. No element
    selectors, no class selectors, no media queries, no @import. That is a
    contract, enforced by scripts/theme-doctor.py's
    check_token_css_declares_only_tokens(), not a convention.
 
-   Who reads it: conundrum.html, rororo-plugins.html, rororo.html,
-   mod-launcher-games.html and etsy-mcp.html LINK it for their palette and
-   keep their own layout; scripts/render-plugin-pages.py CONCATENATES it
-   after archetypes/product.css into the 15 generated plugin pages. Names
-   this file shares with product.css's own :root must carry the same
-   values (tests/test_render_plugin_pages.py asserts it on the active
-   theme), so the Cyan Fade dress reads these rather than restating them.
+   Who reads it: the hand-linked product pages for their palette;
+   scripts/render-plugin-pages.py CONCATENATES it after archetypes/product.css
+   into the generated plugin pages; render-product-pages.py links it. Names
+   this file shares with product.css's own :root must carry the same values
+   (tests/test_render_plugin_pages.py asserts it on the active theme).
 
-   COMPLETE against archetypes.REQUIRED_TOKENS (47 names), plus the --cf-*
-   treatment block, both :root blocks copied verbatim from tokens.css. The
-   radius scale is offered at zero and the spacing scale is present and
-   unspent: the theme OFFERS them; the linking pages decline them.
-
-   THE FIRST PAPER THEME. The accent names are ACCENT INKS here, tones
-   that clear AA on paper; --ink-950, the type that sits on an accent
-   fill, is paper. See tokens.css's header for the full re-reading.
+   COMPLETE against archetypes.REQUIRED_TOKENS (47 names), plus the --sc-*
+   treatment block, both :root blocks copied verbatim from tokens.css.
 
    AA CONTRAST, computed with scripts/theme-doctor.py's own WCAG 2.1 math
-   (the numbers the gate will grade). The 4.5:1 body floor applies to every
-   pair, including sizes that would qualify as large text. No texture, no
-   grain: the raw tone is the rendered tone.
+   (the numbers the gate grades). The 4.5:1 floor applies to every pair.
 
-   ink / surface             --bg-0 #FFFFFF  --bg-1 #F4FBFD  --bg-2 #E9F7FB
-   --fg-1 #0F1F31                   16.66:1         15.92:1         15.20:1
-   --fg-2 #2A3649                   12.19:1         11.65:1         11.13:1
-   --fg-3 #5E6B7F                    5.40:1          5.16:1          4.93:1
-   --fg-muted #627089                5.00:1          4.78:1          4.56:1
-   --cyan #087088                    5.70:1          5.45:1          5.20:1
-   --cyan-pale #065A6B               7.83:1          7.48:1          7.14:1
-   --magenta #C21F6C                 5.67:1          5.41:1          5.17:1
-   --magenta-pale #A8195D            7.09:1          6.77:1          6.47:1
-   --ok #107A4E                      5.36:1          5.12:1          4.89:1
-   --warn #8A5200                    6.39:1          6.10:1          5.83:1
+   ink / ground       --bg-0 #0A1426  --bg-1 #0E1A2E  --bg-2 #13223A  --sc-dusk #10263A
+   --fg-1 #F1F5F9          16.80:1         15.90:1         14.55:1         14.09:1
+   --fg-2 #C9D3DE          12.14:1         11.49:1         10.52:1         10.19:1
+   --fg-3 #A3B1C0           8.42:1          7.97:1          7.29:1          7.06:1
+   --fg-muted #97A5B6       7.34:1          6.94:1          6.36:1          6.16:1
+   --cyan #17D4FA          10.37:1          9.81:1          8.98:1          8.70:1
+   --cyan-pale #7FE6FC     12.82:1         12.13:1         11.10:1         10.75:1
+   --magenta #FF6FA8        7.09:1          6.71:1          6.14:1          5.95:1
+   --magenta-pale #FF9CC4   9.47:1          8.96:1          8.20:1          7.94:1
+   --ok #3DDC97            10.41:1          9.85:1          9.02:1          8.73:1
+   --warn #F3C77A          11.62:1         11.00:1         10.06:1          9.75:1
 
-   THE PRODUCT PAGE'S ONE ACCENT FIELD. The 15 generated pages are flat
-   paper with ONE flat field of --cf-cyan (#17D4FA) under the masthead and
-   the hero. On that field the only inks are --cf-ink 9.39:1 and
-   --cf-ink-2 6.87:1. --cf-ink-3 is 3.05:1 there and the accent inks
-   (--cyan, --magenta, --ok) are worse: none of them is spent on the field.
-   The band (--cf-band, the one magenta surface): --cf-band-ink 5.67:1,
-   --cf-band-ink-2 5.28:1. The screens (--cf-screen): --cf-screen-ink, the
-   brand cyan, 9.39:1.
+   The sweep's lightest text grounds: --sc-umber #3B2817 (--sc-ink 12.76,
+   --sc-ink-2 9.23, --sc-ink-3 6.40) and glass over dusk (#273B4C: ink
+   10.55, ink-2 7.63, ink-3 5.29, muted 4.61). The flagship --sc-flag
+   #0F3042: ink 12.60, ink-2 9.11, cyan 7.78, magenta 5.32. Reversed fills:
+   --ink-950 #04060D on --cyan 11.41, on --magenta 7.80. The band #1B1B26:
+   band-ink 15.57, band-ink-2 11.25. The screen #060B16: screen-ink 11.09.
 
-   NEVER TEXT on paper: --cf-cyan 1.84:1, --cf-top 2.94:1, the brand's
-   full magenta 3.79:1; --ink-0 and --ink-950 are fills' type.
-
-   SHORTHANDS: --cf-hair and --cf-heavy are BORDER SHORTHANDS (width +
-   style + color). Spend them on border-* and column-rule only. The bare
-   color is --cf-hair-color, which --border-1 and --border-2 read.
+   NEVER TEXT: --sc-magenta #F22F89 (light only: aurora, bulbs, sparks,
+   rules), and --magenta is never set on glass over the umber ground
+   (4.28:1). --sc-hair and --sc-heavy are BORDER SHORTHANDS.
    ============================================================ */
 :root {
-  /* Brand constants. The navy trio and --ink-0 are the 626 Labs field
-     colors every theme carries; on paper the navy IS the ink, and the
-     brand cyan and magenta are the sweep and the band, never type. */
+  /* Brand constants. The navy trio and --ink-0 are the 626Labs field
+     colors every theme carries. */
   --navy-deep: #0f1f31;
   --navy-mid:  #192e44;
   --navy-hi:   #223a54;
   --navy-line: #2a3a5c;
   --ink-0:     #ffffff;
 
-  /* The accent inks: the contract's accent names as tones that clear AA on
-     paper. --ink-950 is the type that sits on an accent fill: paper. */
-  --cyan:      var(--cf-cyan-ink);
-  --cyan-pale: var(--cf-cyan-ink-hover);
-  --cyan-dim:  var(--cf-cyan-ink-hover);
-  --magenta:   var(--cf-band);
-  --magenta-pale: var(--cf-magenta-ink-hover);
-  --ink-950:   var(--cf-band-ink-2);
-  --ok:        #107a4e;
-  --warn:      #8a5200;
+  /* The accents: on a dark ground the brand cyan is itself a type ink.
+     The magenta a page may set type in is the lifted #FF6FA8; the brand
+     #F22F89 is light only (--sc-magenta). --ink-950 is the type that sits
+     on an accent fill: deep space. */
+  --cyan:      var(--sc-cyan);
+  --cyan-pale: var(--sc-cyan-ink-hover);
+  --cyan-dim:  var(--sc-cyan-ink-hover);
+  --magenta:   var(--sc-magenta-ink);
+  --magenta-pale: var(--sc-magenta-ink-hover);
+  --ink-950:   var(--sc-space-0);
+  --ok:        #3ddc97;
+  --warn:      #f3c77a;
 
-  /* The ink ramp: the editorial inks, on paper. */
-  --text:      #0F1F31;
-  --text-sec:  #2A3649;
-  --text-dim:  #5E6B7F;
-  --text-mute: #627089;
+  /* The ink ramp: starlight, cooling as it steps down. */
+  --text:      #F1F5F9;
+  --text-sec:  #C9D3DE;
+  --text-dim:  #A3B1C0;
+  --text-mute: #97A5B6;
 
-  /* The paper. One ground, two steps of cold tint for mats and rails. */
-  --bg-0: var(--cf-ground);
-  --bg-1: #F4FBFD;
-  --bg-2: #E9F7FB;
+  /* The night ground, and two lifted steps for mats and rails. */
+  --bg-0: var(--sc-ground);
+  --bg-1: #0E1A2E;
+  --bg-2: #13223A;
   --fg-1: var(--text);
   --fg-2: var(--text-sec);
   --fg-3: var(--text-dim);
   --fg-muted: var(--text-mute);
 
-  /* Rules are ink at low alpha: the hairline between rows, and the heavy
-     rule a dress draws in ink itself. A deep-cyan hairline for the accent. */
-  --border-1: var(--cf-hair-color);
-  --border-2: var(--cf-hair-color);
-  --border-strong: rgba(15,31,49,.6);
-  --border-accent: rgba(8,112,136,.45);
+  /* Rules are starlight at low alpha. */
+  --border-1: var(--sc-hair-color);
+  --border-2: var(--sc-card-line);
+  --border-strong: rgba(241,245,249,.5);
+  --border-accent: rgba(23,212,250,.45);
 
-  /* The brand pair as a swatch recipe, in the paper inks, never a text fill. */
-  --brand-gradient: linear-gradient(135deg, var(--cyan) 0%, var(--magenta) 100%);
+  --brand-gradient: linear-gradient(135deg, #17d4fa 0%, #f22f89 100%);
   --brand-gradient-soft: linear-gradient(135deg, rgba(23,212,250,.18) 0%, rgba(242,47,137,.18) 100%);
-  --inner-stroke: inset 0 0 0 1px rgba(15,31,49,.08);
+  --inner-stroke: inset 0 0 0 1px rgba(255,255,255,.08);
 
-  /* Flat drop shadows for anything lifted off the page. No glow tokens:
-     this theme defines none, so a dress cannot spend one by accident. */
-  --shadow-2: 0 4px 16px rgba(15,31,49,.10);
-  --shadow-3: 0 12px 32px rgba(15,31,49,.14);
+  --shadow-2: 0 4px 16px rgba(0,0,0,.35);
+  --shadow-3: 0 12px 32px rgba(0,0,0,.45);
 
   --ease-out: cubic-bezier(.2,.7,.2,1);
   --dur-fast: 120ms;
@@ -837,79 +819,94 @@
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
   --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
 
-  /* No radius anywhere on this theme. The scale is offered at zero so a
-     consumer that reads --r-md gets a square corner, not an unresolved var. */
-  --r-xs: 0; --r-sm: 0; --r-md: 0; --r-lg: 0; --r-xl: 0;
-  --r-pill: 0;
+  /* Soft corners, from the sheet: glass cards round at 14px. */
+  --r-xs: 4px; --r-sm: 8px; --r-md: 14px; --r-lg: 18px; --r-xl: 24px;
+  --r-pill: 999px;
 
   /* One face. Archivo on every head and every line of text; the mono for
-     code only. Archivo is self-hosted in /fonts/fonts.css (roman + italic,
-     wght 100-900, wdth 62-125). */
+     code only. Archivo is self-hosted in /fonts/fonts.css. */
   --font-display: 'Archivo', 'Arial Black', Arial, sans-serif;
   --font-body:    'Archivo', Arial, Helvetica, sans-serif;
   --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
-/* Cyan Fade — treatment layer (--cf-*). Same block as tokens.css. */
+/* ============================================================
+   Solstice Countdown â€” treatment layer (--sc-*).
+   The sky, the horizon, the ground, the glass. Read by the archetype
+   dresses; defined again in each token file so every resolution group
+   resolves on its own.
+   ============================================================ */
 :root {
-  /* The paper and the inks. --cf-ground is the ONLY place the ground is
-     declared; --bg-0 reads it. */
-  --cf-ground:      #FFFFFF;
-  --cf-ink:         #0F1F31;   /* primary ink: heads, body, links, the only ink on the sweep's top */
-  --cf-ink-2:       #2A3649;   /* secondary ink: decks, descriptions, dates */
-  --cf-ink-3:       #5E6B7F;   /* caption ink: 5.40:1 on paper, never on the sweep */
-  --cf-ink-muted:   #627089;   /* the fourth step the contract's --fg-muted needs */
+  /* The night and the inks. --sc-ground is the ONLY place the reading
+     ground is declared; --bg-0 reads it. */
+  --sc-ground:      #0A1426;
+  --sc-ink:         #F1F5F9;   /* primary ink: heads, body, links */
+  --sc-ink-2:       #C9D3DE;   /* secondary ink: decks, descriptions */
+  --sc-ink-3:       #A3B1C0;   /* caption ink */
+  --sc-ink-muted:   #97A5B6;   /* the fourth step --fg-muted needs */
 
-  /* The sweep. --cf-top is bluer than the brand (brand cyan 70 / brand
-     navy 30, in sRGB); --cf-cyan is the brand cyan itself. The home shell
-     paints them as one gradient; no other page paints either. */
-  --cf-top:         #159EBE;
-  --cf-cyan:        #17D4FA;
-  --cf-sweep:       linear-gradient(180deg, var(--cf-top) 0, var(--cf-cyan) 22%, var(--cf-ground) 100%);
-  --cf-sweep-height: 3200px;
+  /* The sweep's stops, top to bottom: deep space, high sky, dusk, the
+     horizon, then the ground. Home paints them as one body gradient over
+     the whole page; the inside pages open on --sc-field. */
+  --sc-space-0:     #04060D;
+  --sc-space-1:     #08101F;
+  --sc-space-2:     #0C1A30;
+  --sc-dusk:        #10263A;
+  --sc-founding:    #1B1B26;
+  --sc-loam:        #2A1C13;
+  --sc-umber:       #3B2817;
+  --sc-deep:        #1D130C;
+  --sc-top:         var(--sc-space-0);
+  --sc-sweep:       linear-gradient(180deg, var(--sc-space-0) 0%, var(--sc-space-1) 14%, var(--sc-space-2) 30%, var(--sc-dusk) 42%, var(--sc-founding) 54%, var(--sc-loam) 66%, var(--sc-umber) 84%, var(--sc-deep) 100%);
+  /* The inside pages' head: space down to dusk, ending on the horizon. */
+  --sc-field:       linear-gradient(180deg, var(--sc-space-0) 0%, var(--sc-space-2) 70%, var(--sc-dusk) 100%);
 
-  /* The accent inks: a deep cyan the pages may set type in, and its
-     hover; the dim magenta and its hover. The contract's --cyan,
-     --cyan-pale, --magenta and --magenta-pale read these. */
-  --cf-cyan-ink:        #087088;   /* 5.70:1 on paper */
-  --cf-cyan-ink-hover:  #065A6B;   /* 7.83:1 on paper */
-  --cf-magenta-ink-hover: #A8195D; /* 7.09:1 on paper */
+  /* The brand pair as light. --sc-cyan doubles as a type ink (it clears
+     AA on every ground here); --sc-magenta is light only, never type. */
+  --sc-cyan:            #17D4FA;
+  --sc-magenta:         #F22F89;
+  --sc-cyan-ink-hover:  #7FE6FC;
+  --sc-magenta-ink:     #FF6FA8;
+  --sc-magenta-ink-hover: #FF9CC4;
+  --sc-gold:            #F3C77A;  /* the one warm accent: dates, the countdown's rule */
+  --sc-horizon-glow:    radial-gradient(60% 100% at 50% 100%, rgba(23,212,250,.62) 0%, rgba(23,212,250,.22) 38%, rgba(242,47,137,.08) 62%, transparent 78%);
+  --sc-horizon-line:    linear-gradient(90deg, transparent, #17D4FA 30%, #FFFFFF 50%, #17D4FA 70%, transparent);
 
-  /* The band: the one magenta surface, and the type that sits on it. */
-  --cf-band:        #C21F6C;   /* the brand's dim magenta; 5.67:1 under white */
-  --cf-band-ink:    #FFFFFF;   /* heads and links on the band */
-  --cf-band-ink-2:  #F5F7FB;   /* body on the band, 5.28:1 */
+  /* Glass: the sheet's cards, starlight over whatever band is behind. */
+  --sc-card:        rgba(255,255,255,.08);
+  --sc-card-line:   rgba(255,255,255,.16);
+  --sc-radius:      14px;
+  --sc-flag:        #0F3042;   /* the flagship's own fill, framed in cyan */
 
-  /* The screens: the dark rasters (thumbs, previews, the star map) and the
-     caption printed inside one. The games are not screens: they read the
-     contract tokens and sit on the paper like the page. */
-  --cf-screen:      #0F1F31;   /* brand navy */
-  --cf-screen-ink:  #17D4FA;   /* the brand cyan, 9.39:1 on the screen */
+  /* The band: a quiet surface for the one set-apart section a page has
+     (the founding on home sits on the horizon instead and paints none). */
+  --sc-band:        #1B1B26;
+  --sc-band-ink:    #F1F5F9;
+  --sc-band-ink-2:  #C9D3DE;
 
-  /* Rule colors: ink at low alpha. Decorative, never text. */
-  --cf-hair-color:  rgba(15,31,49,.28);  /* hairlines between rows */
+  /* The screens: the dark rasters (thumbs, previews, the star map, the
+     terminal) and the caption printed inside one. */
+  --sc-screen:      #060B16;
+  --sc-screen-ink:  #17D4FA;
 
-  /* The two rules, as the sheet declares them: BORDER SHORTHANDS, width +
-     style + color. Spend them on border-* and column-rule ONLY
-     (`border-bottom: var(--cf-hair)`, `border-top: var(--cf-heavy)`);
-     never as a color. For a color, read --cf-hair-color. */
-  --cf-hair:        1px solid var(--cf-hair-color);
-  --cf-heavy:       2px solid var(--cf-ink);
+  /* Rule colors: starlight at low alpha. Decorative, never text. */
+  --sc-hair-color:  rgba(255,255,255,.16);
 
-  /* Links: ink, underlined; hover thickens the underline. Nothing else
-     on the sweep passes as a second color, so the theme has no link color. */
-  --cf-underline:   1.5px;
-  --cf-underline-hover: 3px;
+  /* BORDER SHORTHANDS: spend on border-* and column-rule only. */
+  --sc-hair:        1px solid var(--sc-hair-color);
+  --sc-heavy:       2px solid rgba(241,245,249,.55);
 
-  /* Page measures. */
-  --cf-page:        1240px;
-  --cf-gutter:      32px;
+  /* Links: ink, underlined; hover thickens the underline. */
+  --sc-underline:   1.5px;
+  --sc-underline-hover: 3px;
 
-  /* Role aliases the sheet's rules read. */
-  --cf-face:        var(--font-body);
-  --cf-mono:        var(--font-mono);
-  --cf-display-stretch: 125%;
-  --cf-display-weight:  900;
+  --sc-page:        1240px;
+  --sc-gutter:      32px;
+
+  --sc-face:        var(--font-body);
+  --sc-mono:        var(--font-mono);
+  --sc-display-stretch: 125%;
+  --sc-display-weight:  900;
 }
   </style>
   <link rel="stylesheet" href="/assets/logos/signature.css">
@@ -1160,7 +1157,7 @@
       </div>
     </div>
     <div class="container imprint">
-      <p>Theme: Cyan Fade · this site changes monthly · <a href="/themes.html">see all themes</a></p>
+      <p>Theme: Solstice Countdown · this site changes monthly · <a href="/themes.html">see all themes</a></p>
     </div>
     <a class="site-signature" href="/" aria-label="626Labs, home"></a>
   </footer>

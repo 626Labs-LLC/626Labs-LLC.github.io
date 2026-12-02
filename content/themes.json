@@ -1,7 +1,7 @@
 {
   "$comment": "Presentation state for 626labs.dev. active = live theme; queue = approved themes awaiting rotation (FIFO); archive = frozen past themes. Content lives in site.json and stays theme-agnostic.",
-  "active": "cyan-fade",
-  "queue": ["solstice-countdown"],
+  "active": "solstice-countdown",
+  "queue": [],
   "archive": [
     {
       "slug": "phosphor-blueprint",
@@ -12,6 +12,11 @@
       "slug": "slate-broadsheet",
       "month": "2026-10",
       "url": "/themes/archive/2026-10/"
+    },
+    {
+      "slug": "cyan-fade",
+      "month": "2026-12",
+      "url": "/themes/archive/2026-12/"
     }
   ]
 }
