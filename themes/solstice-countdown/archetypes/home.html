@@ -225,8 +225,24 @@
       gap: 16px var(--sc-gutter);
       flex-wrap: wrap;
     }
-    .wordmark { font-size: 28px; text-decoration: none; color: var(--sc-ink); }
-    .wordmark:hover { text-decoration: underline; text-decoration-thickness: var(--sc-underline-hover); }
+    /* The wordmark is Este's hand, the same 626Labs signature the footer
+       carries (assets/logos/626labs-signature-bold-dark.svg), painted
+       through a mask in the theme's ink so it reads on the night field.
+       "626Labs", closed, no space: never typed as text here. */
+    .wordmark {
+      display: inline-block;
+      height: 34px;
+      aspect-ratio: 346.9 / 69.3;
+      color: var(--sc-ink);
+      background-color: currentColor;
+      -webkit-mask: url('/assets/logos/626labs-signature-bold-dark.svg') left center / contain no-repeat;
+              mask: url('/assets/logos/626labs-signature-bold-dark.svg') left center / contain no-repeat;
+      opacity: .94;
+      transition: opacity var(--dur-fast, .12s) ease;
+    }
+    .wordmark:hover, .wordmark:focus-visible { opacity: 1; color: var(--cyan); }
+    .wordmark:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+    .wordmark .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .nav-links {
       list-style: none;
       margin: 0;
@@ -1206,7 +1222,7 @@
 <header class="masthead" id="top">
   <div class="wrap">
     <div class="top">
-      <a class="wordmark disp" href="#top">626 Labs</a>
+      <a class="wordmark" href="#top"><span class="vh">626Labs</span></a>
       <nav class="nav" aria-label="Sections">
         <ul class="nav-links">
           <li><a href="#work">Work</a></li>
