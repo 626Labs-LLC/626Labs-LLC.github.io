@@ -225,24 +225,15 @@
       gap: 16px var(--sc-gutter);
       flex-wrap: wrap;
     }
-    /* The wordmark is Este's hand, the same 626Labs signature the footer
-       carries (assets/logos/626labs-signature-bold-dark.svg), painted
-       through a mask in the theme's ink so it reads on the night field.
-       "626Labs", closed, no space: never typed as text here. */
-    .wordmark {
-      display: inline-block;
-      height: 34px;
-      aspect-ratio: 346.9 / 69.3;
-      color: var(--sc-ink);
-      background-color: currentColor;
-      -webkit-mask: url('/assets/logos/626labs-signature-bold-dark.svg') left center / contain no-repeat;
-              mask: url('/assets/logos/626labs-signature-bold-dark.svg') left center / contain no-repeat;
-      opacity: .94;
-      transition: opacity var(--dur-fast, .12s) ease;
-    }
-    .wordmark:hover, .wordmark:focus-visible { opacity: 1; color: var(--cyan); }
+    /* The wordmark is Este's hand: the shared .sig-wordmark from
+       /assets/logos/signature.css, the same class every header on the site
+       uses, so a rotation can't drop it (tests/test_brand_hand.py). This
+       rule only sizes it and colors it in the theme's ink. */
+    .wordmark { display: inline-flex; align-items: center; color: var(--sc-ink); text-decoration: none; }
+    .wordmark .sig-wordmark { --sig-h: 34px; opacity: .94; transition: opacity var(--dur-fast, .12s) ease; }
+    .wordmark:hover, .wordmark:focus-visible { color: var(--cyan); }
+    .wordmark:hover .sig-wordmark, .wordmark:focus-visible .sig-wordmark { opacity: 1; }
     .wordmark:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
-    .wordmark .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .nav-links {
       list-style: none;
       margin: 0;
@@ -1222,7 +1213,7 @@
 <header class="masthead" id="top">
   <div class="wrap">
     <div class="top">
-      <a class="wordmark" href="#top"><span class="vh">626Labs</span></a>
+      <a class="wordmark" href="#top"><span class="sig-wordmark" role="img" aria-label="626Labs"></span></a>
       <nav class="nav" aria-label="Sections">
         <ul class="nav-links">
           <li><a href="#work">Work</a></li>
