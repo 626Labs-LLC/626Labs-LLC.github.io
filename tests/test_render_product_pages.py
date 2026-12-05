@@ -607,3 +607,13 @@ def test_every_local_img_on_a_generated_page_carries_its_real_size():
                 assert (int(w.group(1)), int(h.group(1))) == im.size, f"{rel}: {tag}"
             checked += 1
     assert checked > 0
+
+
+# ---- The Discord invite on the RoRoRo page ---------------------------------
+@pytest.mark.parametrize("invite, present", [("", False), ("https://discord.gg/abc", True)])
+def test_rororo_discord_cta_follows_the_invite(invite, present):
+    content = copy.deepcopy(SITE)
+    content.setdefault("community", {})["discordInvite"] = invite
+    html = rpp.render_page({**_product("rororo"), "_content": content, "_root": ROOT}, "slate-broadsheet")
+    assert ('data-track="discord-join"' in html) is present
+    assert ("https://discord.gg/abc" in html) is present

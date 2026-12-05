@@ -1619,15 +1619,32 @@ def render_support(support: dict) -> str:
 
 
 # ─── contact ────────────────────────────────────────────────────────
-def render_contact(contact: dict) -> str:
-    """Render the `.contact` section — primary CTA + info rows."""
+def _site_ref(site: dict | None, value: str) -> str:
+    """`"@a.b"` reads site.json's a.b, the same rule render-product-pages uses,
+    so a fact like the Discord invite lives in one place. Anything else is
+    returned as written; a reference that leads nowhere is ""."""
+    if not value.startswith("@"):
+        return value
+    node = site or {}
+    for key in value[1:].split("."):
+        node = node.get(key) if isinstance(node, dict) else None
+    return node if isinstance(node, str) else ""
+
+
+def render_contact(contact: dict, site: dict | None = None) -> str:
+    """Render the `.contact` section — primary CTA + info rows. A row whose
+    href is an `@` reference that resolves empty is left out."""
     eyebrow = esc(contact.get("eyebrow", ""))
     headline = esc(contact.get("headline", ""))
     lead = esc(contact.get("lead", ""))
     pcta = contact.get("primaryCta") or {}
     pcta_label = esc(pcta.get("label", ""))
     pcta_href = attr(pcta.get("href", "#"))
-    rows = contact.get("rows") or []
+    rows = []
+    for r in contact.get("rows") or []:
+        href = _site_ref(site, r.get("href", "#"))
+        if href:
+            rows.append({**r, "href": href})
 
     arrow_svg = '<svg class="ic arrow ic-lg" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>'
     mail_svg = '<svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 4l8 8 8-8"/></svg>'
@@ -2510,7 +2527,7 @@ def main(argv: list[str]) -> int:
     if "support" in content:
         out = substitute_zone(out, "support", render_support(content["support"]))
     if "contact" in content:
-        out = substitute_zone(out, "contact", render_contact(content["contact"]))
+        out = substitute_zone(out, "contact", render_contact(content["contact"], content))
     out = apply_section_toggles(out, content.get("sections") or {})
 
     # Preview mode (--theme/--out): render the home page plus every

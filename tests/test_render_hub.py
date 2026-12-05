@@ -1317,3 +1317,26 @@ def test_live_stats_script_reads_the_data_file_the_bot_writes():
     js = (ROOT / "assets" / "live-stats.js").read_text(encoding="utf-8")
     assert '"store-dau": "/data/store-analytics.json"' in js
     assert (ROOT / "data" / "store-analytics.json").exists()
+
+
+# ---- Contact rows may reference site.json (the Discord invite) -------------
+def _contact_with_invite_row():
+    return {
+        "eyebrow": "07", "headline": "h", "lead": "l",
+        "primaryCta": {"label": "mail", "href": "mailto:x@y.z"},
+        "rows": [{"label": "community", "value": "626Labs Discord",
+                  "href": "@community.discordInvite"}],
+    }
+
+
+def test_contact_row_resolves_site_reference():
+    site = {"community": {"discordInvite": "https://discord.gg/abc"}}
+    out = render_hub.render_contact(_contact_with_invite_row(), site)
+    assert 'href="https://discord.gg/abc"' in out
+
+
+def test_contact_row_with_empty_reference_is_dropped():
+    site = {"community": {"discordInvite": ""}}
+    out = render_hub.render_contact(_contact_with_invite_row(), site)
+    assert "626Labs Discord" not in out
+    assert 'href=""' not in out
