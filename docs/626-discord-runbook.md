@@ -10,6 +10,8 @@
 
 ## What this is
 
+> **Run it with the skill.** The audit, polish and open checklist is `.claude/skills/discord-server/SKILL.md` (`/discord-server`). Bot API first, the browser only for what the bot can't do to itself.
+
 626 Labs' Discord: a **dedicated server** — release feed + community + answer-once-help-many support — run by **The Architect** bot personality with channel + moderation controls. Plus a lean, installable release-poster sibling for other servers, later.
 
 - **Part A — dedicated server scaffold + The Architect** (ships first; this runbook).
