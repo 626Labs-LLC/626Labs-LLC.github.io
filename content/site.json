@@ -745,6 +745,14 @@
                     "body": "The named-mutex defeat technique originated with <a href=\"https://github.com/Zgoly/MultiBloxy\">MultiBloxy by Zgoly</a>. RoRoRo is a clean C# reimplementation with substantially expanded scope — account management, structured launch flow, a plugin host — not a fork. The credit, the reference binary, and the caveats are all in <a href=\"https://github.com/estevanhernandez-stack-ed/ROROROblox/blob/main/PROVENANCE.txt\">PROVENANCE.txt</a>."
                   }
                 ]
+              },
+              {
+                "type": "cta",
+                "text": "Questions the page doesn't answer? Ask in the 626Labs Discord. Este reads every post in #issues and usually answers the same day.",
+                "label": "Join the Discord",
+                "href": "@community.discordInvite",
+                "external": true,
+                "track": "discord-join"
               }
             ]
           },
@@ -4780,6 +4788,10 @@
       "href": "https://github.com/sponsors/estevanhernandez-stack-ed"
     }
   },
+  "community": {
+    "discordInvite": "https://discord.gg/xe2AFGJQMn",
+    "discordLabel": "626Labs Discord"
+  },
   "contact": {
     "eyebrow": "07 · Contact",
     "headline": "Build something with us.",
@@ -4803,6 +4815,11 @@
         "label": "email",
         "value": "estevan@626labs.dev",
         "href": "mailto:estevan@626labs.dev"
+      },
+      {
+        "label": "community",
+        "value": "626Labs Discord",
+        "href": "@community.discordInvite"
       },
       {
         "label": "support",

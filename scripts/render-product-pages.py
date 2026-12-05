@@ -75,6 +75,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 import site_facts  # noqa: E402  sibling module
+import site_ref  # noqa: E402  sibling module, the "@a.b" reference rule
 import theme_registry  # noqa: E402  sibling module
 
 SITE_JSON = ROOT / "content" / "site.json"
@@ -257,13 +258,9 @@ def render_head(product: dict, spec: dict, rel: str, slug: str, source: str = "p
 def resolve(product: dict, value):
     """`"@a.b"` reads site.json's a.b (the content the page was built from),
     so a fact like the Etsy shop URL lives in one place; anything else is
-    returned as written. A reference that leads nowhere resolves to ""."""
-    if not (isinstance(value, str) and value.startswith("@")):
-        return value
-    node = product.get("_content") or {}
-    for key in value[1:].split("."):
-        node = node.get(key) if isinstance(node, dict) else None
-    return node if node is not None else ""
+    returned as written. A reference that leads nowhere resolves to "".
+    The rule itself lives in `site_ref.py`, shared with render-hub."""
+    return site_ref.resolve_ref(product.get("_content"), value)
 
 
 def link_attrs(product: dict, link: dict) -> str:
