@@ -46,6 +46,7 @@ from pathlib import Path
 import archetypes  # sibling module in scripts/ — page -> archetype mapping
 import markdown  # the one external dep — markdown -> HTML for Field Note pages
 import site_facts  # sibling module in scripts/ (added to sys.path when run as a script)
+import site_ref  # sibling module in scripts/ — the "@a.b" reference rule
 import theme_registry  # sibling module in scripts/ — active theme + shell resolution
 
 # ─── paths ──────────────────────────────────────────────────────────
@@ -1620,14 +1621,10 @@ def render_support(support: dict) -> str:
 
 # ─── contact ────────────────────────────────────────────────────────
 def _site_ref(site: dict | None, value: str) -> str:
-    """`"@a.b"` reads site.json's a.b, the same rule render-product-pages uses,
-    so a fact like the Discord invite lives in one place. Anything else is
-    returned as written; a reference that leads nowhere is ""."""
-    if not value.startswith("@"):
-        return value
-    node = site or {}
-    for key in value[1:].split("."):
-        node = node.get(key) if isinstance(node, dict) else None
+    """An href through the shared "@a.b" rule (`site_ref.py`). An href must be
+    a string, so a reference that resolves to anything else counts as dead
+    and the row is dropped."""
+    node = site_ref.resolve_ref(site, value)
     return node if isinstance(node, str) else ""
 
 

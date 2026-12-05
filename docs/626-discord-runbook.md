@@ -21,10 +21,10 @@
 
 The server went public on 2026-12-05. Run with `/discord-server`; plan `docs/superpowers/plans/2026-12-05-discord-doors-open.md`.
 
-- **Invite:** https://discord.gg/xe2AFGJQMn (permanent, lands in #general). It lives once in `content/site.json` at `community.discordInvite`, linked from the contact zone and the RoRoRo page (`data-track="discord-join"`).
+- **Invite:** https://discord.gg/xe2AFGJQMn (permanent, lands in #general). It lives once in `content/site.json` at `community.discordInvite`, linked from the contact zone and the RoRoRo page. Only the RoRoRo button is click-tracked (`data-track="discord-join"`); the contact row isn't.
 - **One door for help:** the #issues forum (tags rororo / mod-launcher / other / bug / question / solved / needs-este). #support is locked and points there.
 - **Onboarding is on:** nine default channels, and one question, "What brings you here?" (RoRoRo grants the `rororo` role). The welcome screen points at #issues, #releases and #library.
-- **Copy:** pins, description, category and the bot nickname all say `626Labs`. The FAQ names RoRoRo 1.42+. Nothing promises an AI answer yet: Este answers #issues the same day until the support bot ships (spec `docs/superpowers/specs/2026-12-05-discord-support-bot-design.md`).
+- **Copy:** pins, description, category and the bot nickname all say `626Labs`. The FAQ names RoRoRo 1.42+. Nothing promises an AI answer yet: Este reads #issues and usually answers the same day until the support bot ships (spec `docs/superpowers/specs/2026-12-05-discord-support-bot-design.md`).
 - **Bot role now also has:** Send Messages in Threads, Manage Threads, Create Invite. Still no Administrator, Kick or Ban.
 - **#library:** 25 posts (vibe-access, vibe-glow, vibe-runbook and vibe-recall added). Conundrum and POD Pipeline are deliberately absent.
 - **Open:** restart #mod-launcher featured-game posts (they paused with the work).

@@ -46,7 +46,7 @@ Then the stale-copy checks. Each hit is a finding:
 
 - **Spelling:** any `626 Labs` with a space in the description, pins, nickname, topics or #library posts. The brand is `626Labs`.
 - **Versions:** any RoRoRo version older than the current one. Read it from the rororo page's `release-reviewed` marker in `content/site.json`, or the latest GitHub release; never from memory.
-- **Promises:** any promise of live human support. The honest line is "the bot answers first in #issues, Este follows up the same day".
+- **Promises:** any promise of live human support. Until the support bot ships, the honest line is "Este reads every post in #issues and usually answers the same day". Once it ships: "the bot answers first in #issues, Este follows up the same day". Pin and rororo cta change together.
 - **#library:** any product in `site.json` `products[]` with no post, or a post whose copy no longer matches.
 
 Output is a findings list. Log it as one dashboard decision on the hub project (`qNCk86nujUfrHEbRU2jy`).
@@ -71,7 +71,7 @@ The rule: if the bot API can do it, the bot does it. The browser is for what the
 
 ## 4. Open (the site)
 
-- The invite lives once, in `content/site.json` → `community.discordInvite`. Pages reference it as `@community.discordInvite`. `tests/test_community_invite.py` fails on a second literal.
+- The invite lives once, in `content/site.json` → `community.discordInvite`. Pages reference it as `@community.discordInvite`. `tests/test_community_invite.py` fails on a second literal anywhere a person edits: themes (not the frozen archive), hand-authored pages, `assets/*.js`, `admin/`, `content/*.json`.
 - Re-render (`render-product-pages.py`, then `render-hub.py`), run `pytest tests -q` and both `--check`s, then PR. Merge only on Este's "merge".
 
 ## Gotchas
