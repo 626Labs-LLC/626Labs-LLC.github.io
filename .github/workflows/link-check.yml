@@ -35,12 +35,19 @@ jobs:
       - name: Run Lychee
         id: lychee
         uses: lycheeverse/lychee-action@v2
+        # GitHub answers a burst of blob-page requests with 503s: the 2026-11-02
+        # and 2026-12-01 issues were all 503s on links that resolved fine. Fewer
+        # parallel requests and patient retries, not accepting 503, which would
+        # hide a real outage.
         with:
           args: >-
             --cache
             --max-cache-age 1d
             --verbose
             --no-progress
+            --max-concurrency 16
+            --max-retries 5
+            --retry-wait-time 10
             --root-dir ${{ github.workspace }}
             --exclude-path apps/widget-bacon-trail/docs/qa-item7
             --exclude-path scripts/notes

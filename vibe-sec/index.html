@@ -8,7 +8,7 @@
   <title>vibe-sec · Security audit for what your AI shipped · 626Labs</title>
   <meta name="description" content="Claude Code plugin that audits vibe-coded apps for secrets, auth gaps, CVEs, and OWASP Top 10 issues — with fixes scaled to your app type." />
   <link rel="canonical" href="https://626labs.dev/vibe-sec/" />
-  <meta name="release-reviewed" content="estevanhernandez-stack-ed/vibe-sec@vibe-sec-v0.10.1" />
+  <meta name="release-reviewed" content="estevanhernandez-stack-ed/vibe-sec@vibe-sec-v0.10.2" />
   <link rel="icon" type="image/png" href="/favicon-626.png" />
 
   <meta property="og:title" content="vibe-sec · Security audit for vibe-coded apps" />
@@ -999,7 +999,7 @@
               </div>
               <div class="term-body">
                 <div><span class="prompt">&gt;</span> <span class="cmd">/vibe-sec:scan</span></div>
-                <div><span class="agent">vibe-sec v0.9.0</span> · classifying app, then scanning...</div>
+                <div><span class="agent">vibe-sec v0.10.2</span> · classifying app, then scanning...</div>
                 <div>  &rarr; tier: <span class="key">public-facing</span> · 247 files</div>
                 <div>&nbsp;</div>
                 <div>  <span class="key">CRITICAL</span>  OPENAI_API_KEY            <span class="path">src/lib/ai.ts:14</span></div>
@@ -1026,7 +1026,7 @@
           <div class="card">
             <span class="cmd">/vibe-sec:scan</span>
             <h3>Fast secret scan.</h3>
-            <p class="desc">Defers to gitleaks / trufflehog when present, runs an in-house Layer A scanner when not. Classifies the app first so every finding is weighted by deployment tier, not an abstract ideal.</p>
+            <p class="desc">Scans the whole working tree, uncommitted files included, and merges in gitleaks findings when it's installed. Classifies the app first so every finding is weighted by deployment tier, not an abstract ideal.</p>
           </div>
 
           <div class="card">
@@ -1044,13 +1044,13 @@
           <div class="card">
             <span class="cmd">/vibe-sec:fix</span>
             <h3>Confidence-routed remediation.</h3>
-            <p class="desc">Automated for high-confidence hygiene (gitignore entries, security headers, secrets out of source); guided templates for architectural issues. Destructive actions are gated behind explicit overrides.</p>
+            <p class="desc">Shows every change as a diff and applies it only after your yes: gitignore entries, security headers, secrets out of source. Guided templates for architectural issues. A bare run lists what it would change and changes nothing.</p>
           </div>
 
           <div class="card">
             <span class="cmd">/vibe-sec:gate</span>
             <h3>CI pass/fail gate.</h3>
-            <p class="desc">Exit codes 0/1/2 against your app's tier, with GitHub Actions annotations. Drops into a workflow without configuration.</p>
+            <p class="desc">Exit codes 0/1/2 against your app's tier, with GitHub Actions annotations. Reads your last audit: no audit from the past 24 hours, or no tier, is exit 2, never a pass. A Critical secret finding fails every tier.</p>
           </div>
 
           <div class="card">
