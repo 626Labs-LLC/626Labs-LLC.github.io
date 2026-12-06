@@ -27,7 +27,7 @@ The server went public on 2026-12-05. Run with `/discord-server`; plan `docs/sup
 - **Copy:** pins, description, category and the bot nickname all say `626Labs`. The FAQ names RoRoRo 1.42+. Nothing promises an AI answer yet: Este reads #issues and usually answers the same day until the support bot ships (spec `docs/superpowers/specs/2026-12-05-discord-support-bot-design.md`).
 - **Bot role now also has:** Send Messages in Threads, Manage Threads, Create Invite. Still no Administrator, Kick or Ban.
 - **#library:** 25 posts (vibe-access, vibe-glow, vibe-runbook and vibe-recall added). Conundrum and POD Pipeline are deliberately absent.
-- **Open:** restart #mod-launcher featured-game posts (they paused with the work).
+- **#mod-launcher featured games:** restarted 2026-12-05 with #1 in the manifest's `featured` order (Skyrim SE, message `1578932632060825682`, pinned; the July Lethal Company pin, #16, was unpinned as stale). From then on 6deux6's `featured.yml` (6deux6 PR #4) posts weekly, Saturdays 17:07 UTC: the game is weeks since 2026-12-05 through the manifest's `featured` rank (stateless, no commits), so #2 Fallout 4 lands 2026-12-12 and Lethal Company comes up in its turn. It pins the new post and unpins the bot's previous feature. Counts come from `626-game-manifest/supported-games.json` at post time; the download link is the Store (`?cid=discord-featured`). It lives in 6deux6, not the manifest repo, because that repo holds `MANIFEST_SIGNING_KEY`.
 
 ## Status (2026-07-03, history)
 
