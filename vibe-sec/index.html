@@ -1026,7 +1026,7 @@
           <div class="card">
             <span class="cmd">/vibe-sec:scan</span>
             <h3>Fast secret scan.</h3>
-            <p class="desc">Always runs its in-house Layer A scan over the working tree, uncommitted files included, and merges in gitleaks findings when it's installed. Classifies the app first so every finding is weighted by deployment tier, not an abstract ideal.</p>
+            <p class="desc">Scans the whole working tree, uncommitted files included, and merges in gitleaks findings when it's installed. Classifies the app first so every finding is weighted by deployment tier, not an abstract ideal.</p>
           </div>
 
           <div class="card">
@@ -1050,7 +1050,7 @@
           <div class="card">
             <span class="cmd">/vibe-sec:gate</span>
             <h3>CI pass/fail gate.</h3>
-            <p class="desc">Exit codes 0/1/2 against your app's tier, with GitHub Actions annotations. Reads your last audit: no audit from the past 24 hours, or no tier, is exit 2, never a pass. A committed secret fails every tier.</p>
+            <p class="desc">Exit codes 0/1/2 against your app's tier, with GitHub Actions annotations. Reads your last audit: no audit from the past 24 hours, or no tier, is exit 2, never a pass. A Critical secret finding fails every tier.</p>
           </div>
 
           <div class="card">

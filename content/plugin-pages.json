@@ -223,7 +223,7 @@
         "label": "vibe-cartographer ~",
         "lines": [
           "<span class=\"prompt\">&gt;</span> <span class=\"cmd\">/vibe-cartographer:onboard</span>",
-          "<span class=\"agent\">Cart v1.13.2</span>: let's find your direction.",
+          "<span class=\"agent\">Cart v1.13.3</span>: let's find your direction.",
           "  What are you working on?",
           "&nbsp;",
           "<span class=\"prompt\">&gt;</span> A CLI that scrapes structured data from job boards.",
@@ -529,11 +529,11 @@
           "heading": "The predictable fingerprint of an AI-built app — found and fixed.",
           "lead": "When an LLM builds your app, it optimizes for a working demo. vibe-sec classifies the gap between that and a deployable system, then works through it systematically &mdash; deferring to gitleaks, OSV-Scanner, and Semgrep when they're installed, and falling back to an in-house baseline when they're not.",
           "cards": [
-            { "command": "/vibe-sec:scan", "title": "Fast secret scan.", "desc": "Always runs its in-house Layer A scan over the working tree, uncommitted files included, and merges in gitleaks findings when it's installed. Classifies the app first so every finding is weighted by deployment tier, not an abstract ideal." },
+            { "command": "/vibe-sec:scan", "title": "Fast secret scan.", "desc": "Scans the whole working tree, uncommitted files included, and merges in gitleaks findings when it's installed. Classifies the app first so every finding is weighted by deployment tier, not an abstract ideal." },
             { "command": "/vibe-sec:audit", "title": "Full tier-calibrated audit.", "desc": "One pass across all twelve concerns &mdash; secrets, dependencies, supply chain, config posture, crypto/PII, auth, the OWASP top 10, rate-limiting, license compliance, and data posture &mdash; resolved into a single report across four severity bands." },
             { "command": "/vibe-sec:deps", "title": "Dependency + supply-chain check.", "desc": "CVE cross-reference against direct and transitive deps, lockfile integrity, pinned-vs-floating audit, and typosquat detection &mdash; fast enough to run on every change." },
             { "command": "/vibe-sec:fix", "title": "Confidence-routed remediation.", "desc": "Shows every change as a diff and applies it only after your yes: gitignore entries, security headers, secrets out of source. Guided templates for architectural issues. A bare run lists what it would change and changes nothing." },
-            { "command": "/vibe-sec:gate", "title": "CI pass/fail gate.", "desc": "Exit codes 0/1/2 against your app's tier, with GitHub Actions annotations. Reads your last audit: no audit from the past 24 hours, or no tier, is exit 2, never a pass. A committed secret fails every tier." },
+            { "command": "/vibe-sec:gate", "title": "CI pass/fail gate.", "desc": "Exit codes 0/1/2 against your app's tier, with GitHub Actions annotations. Reads your last audit: no audit from the past 24 hours, or no tier, is exit 2, never a pass. A Critical secret finding fails every tier." },
             { "command": "/vibe-sec:threat-model", "title": "Threat-model synthesis.", "desc": "STRIDE / DREAD analysis from your app's real surface area. Outputs a Mermaid diagram plus Threat Dragon JSON you can open and edit." }
           ],
           "mini": {
