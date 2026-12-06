@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="release-reviewed" content="estevanhernandez-stack-ed/Sanduhr_f-r_Claude@v2.47.1-mac" />
+<meta name="release-reviewed" content="estevanhernandez-stack-ed/Sanduhr_f-r_Claude@v2.49.0-mac" />
 <title>Sanduhr für Claude for Mac: your claude.ai meters on the desktop, and your Claude Code setup carried · 626Labs</title>
 <meta name="description" content="The Mac build of Sanduhr für Claude: your claude.ai usage meters living on the desktop and around the notch, and one Settings page that reads and carries your whole Claude Code setup. Notarized, on Homebrew, macOS 14 or newer." />
 <link rel="canonical" href="https://626labs.dev/sanduhr/" />
@@ -755,6 +755,10 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
         <p>Desk Look's <strong>Plate behind the text</strong> draws a soft dark plate behind each piece, for a desktop with files under it. On for a new install, untouched for an existing one.</p>
       </div>
       <div class="card">
+        <h3>Ready-made looks</h3>
+        <p>Since 2.49.0, Settings &rarr; Desk Layout has a <strong>Looks</strong> gallery: Fold, Terminal, Editorial, Marquee and Quiet corner, each drawn over your own wallpaper and applied in one click, layout, size, slant, font, ink and plate together. A look picks ink that reads on your wallpaper, from its brightness, read in memory on this Mac and never stored or sent; pictures in Desktop, Documents, Downloads and iCloud Drive are never read. <strong>Put my Desk back</strong> returns the Desk you had before your first look. Desk Look also gains a <strong>Neon glow</strong> for the ink.</p>
+      </div>
+      <div class="card">
         <h3>Drawers</h3>
         <p>Since 2.40.0, Settings, Drawers, <strong>Drawers on the Desk</strong> puts folders on the Desk as panels, each showing a real folder. <strong>Sort my desktop now</strong> builds a review first, and nothing moves until you press Apply; Undo reverses a run. Every move is a rename that never replaces a file, and Sanduhr never deletes anything. macOS asks for access to your Desktop folder when you turn it on, never at launch. Off by default.</p>
       </div>
@@ -1013,11 +1017,11 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
       </div>
       <div class="card">
         <h3>Codex limits, beside Claude&#x27;s</h3>
-        <p>Since 2.46.0, tick Codex in Set up Sanduhr or Settings &rarr; Usage &rarr; Sources and its 5-hour and weekly limits show under Claude's, with the same pace mark and burn projection. Sanduhr reads them from the session logs Codex already writes on this Mac, never <code>auth.json</code>, so there's no sign-in and nothing is sent anywhere. Each limit says when Codex last wrote, and dims after 30 quiet minutes so an old number never reads as current. Each source has its own color and alerts, and the menu bar follows the one you make primary.</p>
+        <p>Since 2.46.0, tick Codex in Set up Sanduhr or Settings &rarr; Usage &rarr; Sources and its 5-hour and weekly limits show under Claude's, with the same pace mark and burn projection. Sanduhr reads them from the session logs Codex already writes on this Mac, never <code>auth.json</code>, so there's no sign-in and nothing is sent anywhere. Each limit says when Codex last wrote, and dims after 30 quiet minutes so an old number never reads as current. Each source has its own color and alerts, and the menu bar follows the one you make primary. Since 2.48.0 Codex's cards draw a sparkline from its own history, a Codex alert pulses the Desk meters that show Codex, and the statusline's Combine has a Codex chip.</p>
       </div>
       <div class="card">
         <h3>Claude Usage page + local vault</h3>
-        <p>Local Claude Code logs become a dashboard: sessions by project with agent roll-up, weekly trends, a clickable calendar, sent/received splits, CSV export, and an opt-in vault that outlives the CLI's 30-day log cleanup. Since 2.46.0 Codex and the Antigravity CLI count beside Claude Code: the 30-day strip stacks each day by agent, every session is labeled with its agent, and the CSV has an agent column. The Antigravity CLI has its own switch, off by default; the Antigravity IDE's usage can't be read.</p>
+        <p>Local Claude Code logs become a dashboard: sessions by project with agent roll-up, weekly trends, a clickable calendar, sent/received splits, CSV export, and an opt-in vault that outlives the CLI's 30-day log cleanup. Since 2.46.0 Codex and the Antigravity CLI count beside Claude Code: the 30-day strip stacks each day by agent, every session is labeled with its agent, and the CSV has an agent column. Since 2.48.0 the Trends tab counts them too, its weekly bars stacked by agent. The Antigravity CLI has its own switch, off by default; the Antigravity IDE's usage can't be read.</p>
       </div>
       <div class="card">
         <h3>Your usage, per account</h3>

@@ -178,7 +178,7 @@
           "ogImage": "/assets/video/rororo/rororo-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/ROROROblox@v1.40.0.0"
+          "estevanhernandez-stack-ed/ROROROblox@v1.42.1.0"
         ],
         "clickTrack": {
           "prefix": "rororo-click/",
@@ -387,7 +387,7 @@
                   {
                     "key": "07 · ROUTING",
                     "title": "A library for games and servers",
-                    "body": "The Library holds every game you've played, favourited or saved as a private server, as tiles or a list. Search it, filter it, paste any game link, and pick which account plays with Play as. Set defaults and route different alts into different servers in one batch. Local renames and tags keep a deep roster legible — Roblox-side names untouched."
+                    "body": "The Library holds every game you've played, favourited or saved as a private server, as tiles or a list. Search it, filter it, paste any game link, and pick which account plays with Play as. Set defaults and route different alts into different servers in one batch. Since 1.41, saved games show how many people are playing right now and when each last changed. Local renames and tags keep a deep roster legible — Roblox-side names untouched."
                   },
                   {
                     "key": "08 · PRESENCE",
@@ -457,17 +457,17 @@
                   {
                     "key": "21 · KNOWN ISSUES",
                     "title": "When it's Roblox, not RoRoRo",
-                    "body": "Known Roblox issues lists problems in Roblox itself: what happens, what to do, and a button to the RoRoRo feature that helps. A serious one gets a single notice. The list is signed and updates without an app update, and nothing about you is sent to fetch it."
+                    "body": "Known Roblox issues lists problems in Roblox itself: what happens, what to do, and a button to the RoRoRo feature that helps. The list is signed and updates without an app update, and nothing about you is sent to fetch it. Since 1.41 one line at the top of the main window carries a serious one, a Roblox outage read from Roblox's public status page (hosted by Status.io; RoRoRo sends it nothing about you), and a Roblox update waiting before you launch. When nothing is wrong, the line takes no space, and one switch in Settings turns off the status read and the player counts."
                   },
                   {
                     "key": "22 · ITS OWN WINDOW",
                     "title": "Every launch in its own window",
-                    "body": "Roblox leaves a small process in the tray after a game closes, and it used to swallow the next launch. Since 1.35 RoRoRo closes an idle one right before it launches, so every account opens in its own named window and stays on its row; a game, or an account still loading, is never touched. Since 1.36, a leftover background Roblox process with no window closes on its own after two minutes. RoRoRo also asks Windows to bring it back if it closes unexpectedly or the Store updates it (after a crash, only while Windows Error Reporting is on, as it is by default), and picks the open games back up without waiting on a dialog. Since 1.38, the next start after a crash says so, with a button to Diagnostics, where you can save a support bundle. Nothing is sent unless you send it."
+                    "body": "Roblox keeps a small helper in the tray after a game closes and hands the next launch to it. Since 1.42, while another Roblox game is running, RoRoRo leaves the helper Roblox names alone and follows the launch into it, so every account still opens in its own named window and stays on its row. Any other leftover background Roblox with no window closes on its own after two minutes, and a game, or an account still loading, is never touched. Since 1.42.1, if that helper would run a different account's launch, RoRoRo holds the launch and the line at the top of the window says which account to launch first; if a launch still crashes at start, the line says which windows to close. RoRoRo also asks Windows to bring it back if it closes unexpectedly or the Store updates it (after a crash, only while Windows Error Reporting is on, as it is by default), and picks the open games back up without waiting on a dialog. Since 1.38, the next start after a crash says so, with a button to Diagnostics, where you can save a support bundle. Nothing is sent unless you send it."
                   },
                   {
                     "key": "23 · ACCOUNT AT A GLANCE",
                     "title": "Every account, at a glance",
-                    "body": "Each row shows its Robux, a Plus badge, how many friends are online and a note you write yourself. Open an account for its recent games, favourites and private servers, and play any of them in one click. When an account can't launch, a badge says why (Session expired, Needs verification or Limited by Roblox) and one click starts the fix. Since 1.38, a launch that fails for another reason says which one, in your language: no internet, Roblox slow to answer, Roblox asking RoRoRo to slow down, or Roblox having trouble, each with what to do next. RoRoRo reads the facts from Roblox with that account's own login, about every ten minutes, and keeps them in the same encrypted file as your accounts. Streamer mode hides the numbers and the note."
+                    "body": "Each row shows its Robux, a Plus badge, how many friends are online and a note you write yourself. Open an account for its recent games, favourites and private servers, and play any of them in one click. When an account can't launch, a badge says why (Session expired, Needs verification or Limited by Roblox) and one click starts the fix. Since 1.38, a launch that fails for another reason says which one, in your language: no internet, Roblox slow to answer, Roblox asking RoRoRo to slow down, or Roblox having trouble, each with what to do next. Since 1.42.1, an account Roblox keeps refusing says <b>Sign in again</b>, and Launch opens the sign-in; RoRoRo stops asking Roblox about a refused account and checks back at growing gaps, up to once an hour. RoRoRo reads the facts from Roblox with that account's own login, about every ten minutes, and keeps them in the same encrypted file as your accounts. Streamer mode hides the numbers and the note."
                   }
                 ]
               }
@@ -850,7 +850,7 @@
           "ogImage": "/sanduhr/screenshot-desk-full.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/Sanduhr_f-r_Claude@v2.47.1-mac"
+          "estevanhernandez-stack-ed/Sanduhr_f-r_Claude@v2.49.0-mac"
         ],
         "nav": [
           {
@@ -939,6 +939,10 @@
                   {
                     "title": "A plate behind every piece",
                     "body": "Desk Look's <strong>Plate behind the text</strong> draws a soft dark plate behind each piece, for a desktop with files under it. On for a new install, untouched for an existing one."
+                  },
+                  {
+                    "title": "Ready-made looks",
+                    "body": "Since 2.49.0, Settings &rarr; Desk Layout has a <strong>Looks</strong> gallery: Fold, Terminal, Editorial, Marquee and Quiet corner, each drawn over your own wallpaper and applied in one click, layout, size, slant, font, ink and plate together. A look picks ink that reads on your wallpaper, from its brightness, read in memory on this Mac and never stored or sent; pictures in Desktop, Documents, Downloads and iCloud Drive are never read. <strong>Put my Desk back</strong> returns the Desk you had before your first look. Desk Look also gains a <strong>Neon glow</strong> for the ink."
                   },
                   {
                     "title": "Drawers",
@@ -1266,11 +1270,11 @@
                   },
                   {
                     "title": "Codex limits, beside Claude's",
-                    "body": "Since 2.46.0, tick Codex in Set up Sanduhr or Settings &rarr; Usage &rarr; Sources and its 5-hour and weekly limits show under Claude's, with the same pace mark and burn projection. Sanduhr reads them from the session logs Codex already writes on this Mac, never <code>auth.json</code>, so there's no sign-in and nothing is sent anywhere. Each limit says when Codex last wrote, and dims after 30 quiet minutes so an old number never reads as current. Each source has its own color and alerts, and the menu bar follows the one you make primary."
+                    "body": "Since 2.46.0, tick Codex in Set up Sanduhr or Settings &rarr; Usage &rarr; Sources and its 5-hour and weekly limits show under Claude's, with the same pace mark and burn projection. Sanduhr reads them from the session logs Codex already writes on this Mac, never <code>auth.json</code>, so there's no sign-in and nothing is sent anywhere. Each limit says when Codex last wrote, and dims after 30 quiet minutes so an old number never reads as current. Each source has its own color and alerts, and the menu bar follows the one you make primary. Since 2.48.0 Codex's cards draw a sparkline from its own history, a Codex alert pulses the Desk meters that show Codex, and the statusline's Combine has a Codex chip."
                   },
                   {
                     "title": "Claude Usage page + local vault",
-                    "body": "Local Claude Code logs become a dashboard: sessions by project with agent roll-up, weekly trends, a clickable calendar, sent/received splits, CSV export, and an opt-in vault that outlives the CLI's 30-day log cleanup. Since 2.46.0 Codex and the Antigravity CLI count beside Claude Code: the 30-day strip stacks each day by agent, every session is labeled with its agent, and the CSV has an agent column. The Antigravity CLI has its own switch, off by default; the Antigravity IDE's usage can't be read."
+                    "body": "Local Claude Code logs become a dashboard: sessions by project with agent roll-up, weekly trends, a clickable calendar, sent/received splits, CSV export, and an opt-in vault that outlives the CLI's 30-day log cleanup. Since 2.46.0 Codex and the Antigravity CLI count beside Claude Code: the 30-day strip stacks each day by agent, every session is labeled with its agent, and the CSV has an agent column. Since 2.48.0 the Trends tab counts them too, its weekly bars stacked by agent. The Antigravity CLI has its own switch, off by default; the Antigravity IDE's usage can't be read."
                   },
                   {
                     "title": "Your usage, per account",
@@ -2244,7 +2248,7 @@
           "ogImage": "/assets/video/mod-launcher/mod-launcher-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/626-mod-launcher@v0.28.1"
+          "estevanhernandez-stack-ed/626-mod-launcher@v0.28.3"
         ],
         "nav": [
           {

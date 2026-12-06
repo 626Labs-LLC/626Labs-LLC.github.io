@@ -140,8 +140,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "The /insights you wish you had.",
       "subhead": "vibe-insights reads your Claude Code transcripts across every machine and your whole history, then hands back coverage, where-was-I recall, the cache reveal, trends, the open threads worth picking back up, and a synthesized read of how you actually work. Personal by default, no telemetry, all local. The verbose /insights, over everything.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-insights@v0.4.0"],
-      "heroMeta": ["v0.4.0", "cross-machine", "all local", "MIT"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-insights@v0.4.1"],
+      "heroMeta": ["v0.4.1", "cross-machine", "all local", "MIT"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/vibe-insights" }
@@ -213,8 +213,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Find your direction no matter where you start.",
       "subhead": "Start from a raw idea and eight spec-driven commands walk it to a shipped app. Start from anything else, a backlog, a security findings report, a plan someone else wrote, or nothing at all, and <strong>/take</strong> plans what needs planning, then runs the list the way you would. It knows your builder profile, and it gets sharper every run.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-cartographer@v1.13.2"],
-      "heroMeta": ["v1.13.2", "{{fact:cmd_vibe-cartographer}} commands", "MIT", "Level 3.5"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-cartographer@v1.13.3"],
+      "heroMeta": ["v1.13.3", "{{fact:cmd_vibe-cartographer}} commands", "MIT", "Level 3.5"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/vibe-cartographer" }
@@ -502,8 +502,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Security audit for the app your AI just shipped.",
       "subhead": "vibe-sec scans vibe-coded apps for the predictable security gaps AI prototyping leaves behind &mdash; secrets in source, sketchy auth, stale dependencies, open CORS &mdash; and generates fixes proportional to what your app actually needs. For solo builders shipping fast and not wanting to get burned.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-sec@vibe-sec-v0.10.1"],
-      "heroMeta": ["v0.10.1", "9 commands", "tier-aware", "MIT"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-sec@vibe-sec-v0.10.2"],
+      "heroMeta": ["v0.10.2", "9 commands", "tier-aware", "MIT"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/vibe-sec" }
@@ -512,7 +512,7 @@
         "label": "vibe-sec ~",
         "lines": [
           "<span class=\"prompt\">&gt;</span> <span class=\"cmd\">/vibe-sec:scan</span>",
-          "<span class=\"agent\">vibe-sec v0.9.0</span> · classifying app, then scanning...",
+          "<span class=\"agent\">vibe-sec v0.10.2</span> · classifying app, then scanning...",
           "  &rarr; tier: <span class=\"key\">public-facing</span> · 247 files",
           "&nbsp;",
           "  <span class=\"key\">CRITICAL</span>  OPENAI_API_KEY            <span class=\"path\">src/lib/ai.ts:14</span>",
@@ -529,11 +529,11 @@
           "heading": "The predictable fingerprint of an AI-built app — found and fixed.",
           "lead": "When an LLM builds your app, it optimizes for a working demo. vibe-sec classifies the gap between that and a deployable system, then works through it systematically &mdash; deferring to gitleaks, OSV-Scanner, and Semgrep when they're installed, and falling back to an in-house baseline when they're not.",
           "cards": [
-            { "command": "/vibe-sec:scan", "title": "Fast secret scan.", "desc": "Defers to gitleaks / trufflehog when present, runs an in-house Layer A scanner when not. Classifies the app first so every finding is weighted by deployment tier, not an abstract ideal." },
+            { "command": "/vibe-sec:scan", "title": "Fast secret scan.", "desc": "Always runs its in-house Layer A scan over the working tree, uncommitted files included, and merges in gitleaks findings when it's installed. Classifies the app first so every finding is weighted by deployment tier, not an abstract ideal." },
             { "command": "/vibe-sec:audit", "title": "Full tier-calibrated audit.", "desc": "One pass across all twelve concerns &mdash; secrets, dependencies, supply chain, config posture, crypto/PII, auth, the OWASP top 10, rate-limiting, license compliance, and data posture &mdash; resolved into a single report across four severity bands." },
             { "command": "/vibe-sec:deps", "title": "Dependency + supply-chain check.", "desc": "CVE cross-reference against direct and transitive deps, lockfile integrity, pinned-vs-floating audit, and typosquat detection &mdash; fast enough to run on every change." },
-            { "command": "/vibe-sec:fix", "title": "Confidence-routed remediation.", "desc": "Automated for high-confidence hygiene (gitignore entries, security headers, secrets out of source); guided templates for architectural issues. Destructive actions are gated behind explicit overrides." },
-            { "command": "/vibe-sec:gate", "title": "CI pass/fail gate.", "desc": "Exit codes 0/1/2 against your app's tier, with GitHub Actions annotations. Drops into a workflow without configuration." },
+            { "command": "/vibe-sec:fix", "title": "Confidence-routed remediation.", "desc": "Shows every change as a diff and applies it only after your yes: gitignore entries, security headers, secrets out of source. Guided templates for architectural issues. A bare run lists what it would change and changes nothing." },
+            { "command": "/vibe-sec:gate", "title": "CI pass/fail gate.", "desc": "Exit codes 0/1/2 against your app's tier, with GitHub Actions annotations. Reads your last audit: no audit from the past 24 hours, or no tier, is exit 2, never a pass. A committed secret fails every tier." },
             { "command": "/vibe-sec:threat-model", "title": "Threat-model synthesis.", "desc": "STRIDE / DREAD analysis from your app's real surface area. Outputs a Mermaid diagram plus Threat Dragon JSON you can open and edit." }
           ],
           "mini": {
@@ -839,8 +839,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Sessions wrap themselves.",
       "subhead": "vibe-wrap reads the breadcrumb trail your toolkit already left &mdash; instead of cold-reconstructing from git log and memory. One gesture at session end: what shipped across every repo you touched, what's still uncommitted, what's still unpushed &mdash; plus a written handoff you can read, share, or paste into a status update.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-wrap@v0.4.0"],
-      "heroMeta": ["v0.4.0", "4 commands", "multi-repo", "MIT"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-wrap@v0.4.1"],
+      "heroMeta": ["v0.4.1", "4 commands", "multi-repo", "MIT"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/vibe-wrap" }
