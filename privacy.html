@@ -166,7 +166,7 @@
     <p class="page-meta">
       626Labs LLC <span class="sep">·</span>
       Fort Worth, Texas <span class="sep">·</span>
-      Last updated 2026-12-05
+      Last updated 2026-12-06
     </p>
   </div>
 </header>
@@ -260,7 +260,7 @@
       Some plugins offer optional integrations with third-party services &mdash; for example, posting a message to Discord, fetching a Figma design, reading from Google Drive, or rendering a document. These integrations are <strong>opt-in</strong>: they only activate when you provide your own credentials (an API key, an OAuth token, a bot token, etc.).
     </p>
     <p>
-      When you use such an integration, your data flows directly between your machine and the third-party service under that service's own privacy policy. 626Labs does not receive, proxy, or store the credentials or the data exchanged. You should review each service's terms before connecting it.
+      When you use such an integration, your data flows directly between your machine and the third-party service under that service's own privacy policy. 626Labs does not receive, proxy, or store the credentials or the data exchanged. One 626Labs service does sit in a request path: 626 Mod Launcher's CurseForge lookups pass through a proxy we operate, described in <a href="#privacy-mod-launcher">its section below</a>. You should review each service's terms before connecting it.
     </p>
 
     <h3>Open source</h3>
@@ -364,7 +364,7 @@
       <strong>What is collected.</strong> Nothing is collected by 626Labs. There is no account, no telemetry, and no analytics. Crash and error information is written to a local log file and never transmitted.
     </p>
     <p>
-      <strong>Where data lives.</strong> Your Nexus Mods sign-in token is stored at <code>%APPDATA%\ModManagerBuilder\nexus.json</code>, encrypted with Windows DPAPI and tied to your Windows user account; it is never sent to 626Labs. Settings, game registrations, and profile data live under <code>%APPDATA%\ModManagerBuilder\</code>; logs, caches, and update stamps live under <code>%LOCALAPPDATA%\ModManagerBuilder\</code>. When the launcher removes a mod file from a game folder, it moves the file to a holding area instead of deleting it.
+      <strong>Where data lives.</strong> Your Nexus Mods sign-in token is stored at <code>%APPDATA%\ModManagerBuilder\nexus.json</code>, encrypted with Windows DPAPI and tied to your Windows user account; it is never sent to 626Labs. Settings, game registrations, and restore points live under <code>%APPDATA%\ModManagerBuilder\</code>; logs, caches, and update stamps live under <code>%LOCALAPPDATA%\ModManagerBuilder\</code>; profiles, turned-off mods, save snapshots and per-game logs live in a <code>_626mods</code> folder beside each game library (or the data folder you chose for a game). When the launcher removes a mod file from a game folder, it moves the file to a holding area instead of deleting it.
     </p>
     <p>
       <strong>What touches the network.</strong> Three distinct paths, each with a different destination:
@@ -381,7 +381,7 @@
       <strong>Third parties.</strong> GitHub (manifest and update reads), Cloudflare (hosts and carries the proxy's traffic), CurseForge (receives the lookup requests the proxy forwards, under CurseForge's terms), and Nexus Mods (direct OAuth, under Nexus's policy).
     </p>
     <p>
-      <strong>Removal.</strong> There is no server-side account or state to delete; everything the launcher stores is on your device. Uninstalling does not specifically wipe the stored Nexus token or the two data folders above; delete <code>%APPDATA%\ModManagerBuilder\</code> and <code>%LOCALAPPDATA%\ModManagerBuilder\</code> to remove everything. Mod files the launcher moved out of a game folder remain in their holding location until you delete them.
+      <strong>Removal.</strong> There is no server-side account or state to delete; everything the launcher stores is on your device. Uninstalling doesn't automatically wipe your stored Nexus token or app data. To remove everything, delete <code>%APPDATA%\ModManagerBuilder\</code> and <code>%LOCALAPPDATA%\ModManagerBuilder\</code> (settings, your game list, the encrypted Nexus token, caches), and the <code>_626mods</code> folder beside each game library, or the data folder you chose for a game. <code>_626mods</code> holds the mods you turned off, so delete it only if you don't want them back. On a Microsoft Store install that never had another copy of the app, the first two may instead live inside the app's package folder, which uninstalling removes.
     </p>
 
     <h3 id="privacy-rbx15">RBX15 Classic Shirt and Pants Maker</h3>
