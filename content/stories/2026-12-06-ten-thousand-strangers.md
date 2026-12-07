@@ -59,7 +59,7 @@ Ten thousand people decided to trust something built by one guy in Fort Worth. I
 
 **To the parent gamers.** The ones running alts to get your kids the pet they've been talking about all week, and playing right alongside them. You're who I had in mind when I built it, because I'm one of you.
 
-**To the people who make the games.** Pet Sim, Bubble Gum Simulator, Orblies, Murder Mystery 2. RoRoRo only matters because your games are worth playing on a whole stack of accounts at once. You make it fun. I just make it easier to show up.
+**To the people who make the games.** Pet Sim, Bubble Gum Simulator, Orblies, Murder Mystery 2, Prospecting and so many more. RoRoRo only matters because your games are worth playing on a whole stack of accounts at once. You make it fun. I just make it easier to show up.
 
 **To everyone who installed it, reported a bug, left a review, or told a friend.** All 10,186 of you.
 
