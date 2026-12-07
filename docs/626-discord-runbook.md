@@ -29,6 +29,55 @@ The server went public on 2026-12-05. Run with `/discord-server`; plan `docs/sup
 - **#library:** 25 posts (vibe-access, vibe-glow, vibe-runbook and vibe-recall added). Conundrum and POD Pipeline are deliberately absent.
 - **#mod-launcher featured games:** restarted 2026-12-05 with #1 in the manifest's `featured` order (Skyrim SE, message `1578932632060825682`, pinned; the July Lethal Company pin, #16, was unpinned as stale). From then on 6deux6's `featured.yml` (6deux6 PR #4) posts weekly, Saturdays 17:07 UTC: the game is weeks since 2026-12-05 through the manifest's `featured` rank (stateless, no commits), so #2 Fallout 4 lands 2026-12-12 and Lethal Company comes up in its turn. It pins the new post and unpins the bot's previous feature. Counts come from `626-game-manifest/supported-games.json` at post time; the download link is the Store (`?cid=discord-featured`). It lives in 6deux6, not the manifest repo, because that repo holds `MANIFEST_SIGNING_KEY`.
 
+## Support bot
+
+An AI answers #issues posts first. Built in Project-626Labs-1 (`functions/src/domains/supportBot/`), plan `docs/superpowers/plans/2026-12-05-discord-support-bot.md`, spec `docs/superpowers/specs/2026-12-05-discord-support-bot-design.md`.
+
+- **What it does:** polls #issues every 2 minutes (Firebase scheduler), answers from a grounding pack with Claude, says it is an AI and names Este. At most one reply per ticket, 100 answers per UTC day. What it can't settle it marks `waiting`, stores a draft, tags the thread `needs-este` and files a dashboard task. A credential in a post is deleted, warned about and escalated.
+- **Dark until enabled:** it does nothing unless the Firestore doc `supportBot/config` has `enabled: true` and `ownerUid`. Kill switch: set `enabled: false`.
+- **Handback:** Este answers a `waiting` ticket from Claude Code. See `.claude/skills/discord-server/SKILL.md`, section "Answer a waiting ticket".
+- **Copy stays honest until it is live.** The swap below is prepared, not applied. Apply all three together, the day `enabled` flips to true.
+
+## Go-live copy swap (prepared, not applied)
+
+Nothing here is live. Apply the three together, then log one decision on the hub project (`qNCk86nujUfrHEbRU2jy`). The promise: the bot answers first in #issues, Este follows up the same day.
+
+### 1. Welcome pin (#general `1522754088801009815`, message `1522755223138078800`)
+
+Edit the existing message (`PATCH`), so the pin stays put. Change one line.
+
+Current:
+
+> I'm **The Architect**, 626Labs' AI. I post the releases and keep the place tidy. Questions in <#1522773323178573884> reach Este, the builder, who usually answers the same day.
+
+Proposed:
+
+> I'm **The Architect**, 626Labs' AI. I post the releases and keep the place tidy. Post in <#1522773323178573884> and the support bot (also an AI) answers first. Este, the builder, follows up the same day.
+
+### 2. RoRoRo page cta (`content/site.json`, the `cta` block just before the page's last section, `"track": "discord-join"`)
+
+Current:
+
+> Questions the page doesn't answer? Ask in the 626Labs Discord. Este reads every post in #issues and usually answers the same day.
+
+Proposed:
+
+> Questions the page doesn't answer? Ask in the 626Labs Discord. The bot answers first in #issues, and Este follows up the same day.
+
+Then `render-product-pages.py`, `render-hub.py`, `pytest tests -q` and both `--check`s. Merge only on Este's "merge".
+
+### 3. Audit "Promises" line (`.claude/skills/discord-server/SKILL.md`, section 1)
+
+Current:
+
+> **Promises:** any promise of live human support. Until the support bot ships, the honest line is "Este reads every post in #issues and usually answers the same day". Once it ships: "the bot answers first in #issues, Este follows up the same day". Pin and rororo cta change together.
+
+Proposed:
+
+> **Promises:** any promise of live human support. The honest line is "the bot answers first in #issues, Este follows up the same day". Flag any copy still saying only that Este reads every post. Pin and rororo cta change together.
+
+Also at go-live: the "Doors open" bullet "Copy" above says nothing promises an AI answer yet. Rewrite it in the same pass.
+
 ## Status (2026-07-03, history)
 
 - [x] Design approved + **revised** (dedicated server + The Architect), spec committed, decisions logged.
