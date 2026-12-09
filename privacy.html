@@ -166,7 +166,7 @@
     <p class="page-meta">
       626Labs LLC <span class="sep">·</span>
       Fort Worth, Texas <span class="sep">·</span>
-      Last updated 2026-12-06
+      Last updated 2026-12-09
     </p>
   </div>
 </header>
@@ -423,13 +423,13 @@
 
     <h3 id="privacy-rtclickpng">RTClickPng (Right Click to PNG)</h3>
     <p>
-      <strong>What is collected.</strong> Nothing. The app has no accounts, no telemetry, and no analytics, and it ships with zero third-party packages, so no such SDK exists in it even indirectly.
+      <strong>What is collected.</strong> Nothing. The app has no accounts, no telemetry, and no analytics, and it ships with zero third-party packages, so no such SDK exists in it even indirectly. From version 0.1.3.0, the app reads Windows' context menu preference to decide whether to show its <em>Show in main menu…</em> reminder: registry values under <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ContextMenu</code>, and one machine default under the same path in <code>HKLM</code>. It only reads them and never changes them.
     </p>
     <p>
       <strong>Where data lives.</strong> Settings are three small preferences in <code>settings.json</code> inside the app's package folder at <code>%LOCALAPPDATA%\Packages\626LabsLLC.RightClicktoPNG_wz1chhb2h2v4a\LocalState\</code>. Converted images are written beside the source file; "Copy as PNG" and "Copy as JPEG" place the result on the clipboard and write no file at all. If the settings app fails, it writes a small crash log (where it failed, the error type, and its message; never file contents) to <code>settings-crash.log</code> in that same folder. Nothing is logged on a normal launch. Version 0.1.1.0 and earlier wrote a startup log to <code>%LOCALAPPDATA%\RTClickPng.Settings.crash.log</code> each time the settings app opened; version 0.1.2.0 and later deletes that file the first time the settings app runs.
     </p>
     <p>
-      <strong>What touches the network.</strong> Nothing. The app links no networking libraries and declares no internet capability. There are no update checks; updates come through the Microsoft Store.
+      <strong>What touches the network.</strong> Nothing. The app links no networking libraries and declares no internet capability. There are no update checks; updates come through the Microsoft Store. Opening the Windows Settings page from the reminder is a local launch, not a network call.
     </p>
     <p>
       <strong>Third parties.</strong> None.
