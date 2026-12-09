@@ -459,6 +459,71 @@ def block_cards(b: dict, product: dict) -> str:
     return f'    <div class="cards">\n{cards}    </div>\n'
 
 
+def _tester_get_url(app: dict, products: dict) -> str:
+    """The public way in: the app's own getUrl, else its product's page,
+    Store listing or live URL. Testers install from the Store or the web,
+    never from source, so a private code repo doesn't matter here."""
+    if app.get("getUrl"):
+        return app["getUrl"]
+    pid = app.get("productId")
+    if pid:
+        if pid not in products:
+            raise ValueError(f"testers: {app['id']}: productId {pid!r} names no product")
+        p = products[pid]
+        page = p.get("productPage")
+        if page and not page.startswith(("http", "/")):
+            page = "/" + page
+        url = page or p.get("storeUrl") or p.get("liveUrl")
+        if url:
+            return url
+    raise ValueError(f"testers: {app['id']}: no way in (no getUrl and no product link)")
+
+
+def _tester_card(app: dict, products: dict, featured: bool = False) -> str:
+    links = []
+    for key, label, track in (("discordThread", "Discord thread", "tester-discord"),
+                              ("githubIssue", "GitHub issue", "tester-github")):
+        if app.get(key):
+            links.append(f'<a class="btn" href="{e(app[key])}" target="_blank" rel="noopener" '
+                         f'data-track="{track}">{label}</a>')
+    if not links:
+        raise ValueError(f"testers: {app['id']}: no Discord thread or GitHub issue")
+    get = _tester_get_url(app, products)
+    ext = ' target="_blank" rel="noopener"' if get.startswith("http") else ""
+    get_label = app.get("getLabel") or "Get it"
+    links.insert(0, f'<a class="btn primary" href="{e(get)}"{ext} data-track="tester-get">{e(get_label)}</a>')
+    cls = "tester-card featured" if featured else "tester-card"
+    cmd = f'        <p class="tester-cmd"><code>{e(app["command"])}</code></p>\n' if app.get("command") else ""
+    return (
+        f'      <div class="{cls}" id="{e(app["id"])}">\n'
+        f'        <h3>{e(app["title"])}</h3>\n'
+        f'        <p>{e(app["pitch"])}</p>\n'
+        f'{cmd}'
+        f'        <p class="tester-needs"><span class="k">Needs</span> {e(app["needs"])}</p>\n'
+        f'        <div class="tester-links">{"".join(links)}</div>\n'
+        '      </div>\n'
+    )
+
+
+def block_testers(b: dict, product: dict) -> str:
+    """The testers page's lineup: an optional featured card, then one card
+    per app wanting testers. Every card needs a way in and at least one of
+    its two report doors (Discord thread, GitHub issue); either missing
+    fails the render, so the page never ships a dead card."""
+    apps = resolve(product, b["source"]) or []
+    products = {p["id"]: p for p in (product.get("_content") or {}).get("products", [])}
+    featured = [a for a in apps if a.get("featured")]
+    if len(featured) > 1:
+        raise ValueError(f"testers: more than one featured app ({', '.join(a['id'] for a in featured)})")
+    out = ""
+    if featured:
+        out += _tester_card(featured[0], products, featured=True)
+    rest = "".join(_tester_card(a, products) for a in apps if not a.get("featured"))
+    if rest:
+        out += f'    <div class="testers">\n{rest}    </div>\n'
+    return out
+
+
 def block_callout(b: dict, product: dict) -> str:
     label = f'      <span class="k">{e(b["label"])}</span>\n' if b.get("label") else ""
     return (
@@ -1108,6 +1173,7 @@ BLOCKS = {
     "stats": block_stats,
     "shots": block_shots,
     "reachMap": block_reach_map,
+    "testers": block_testers,
 }
 
 

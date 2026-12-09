@@ -617,3 +617,80 @@ def test_rororo_discord_cta_follows_the_invite(invite, present):
     html = rpp.render_page({**_product("rororo"), "_content": content, "_root": ROOT}, "slate-broadsheet")
     assert ('data-track="discord-join"' in html) is present
     assert ("https://discord.gg/abc" in html) is present
+
+
+# ---- testers block (testers program, 2026-12-08) ----
+
+def _testers_ctx(apps, products=None):
+    content = {
+        "products": products if products is not None else [
+            {"id": "sanduhr", "title": "Sanduhr", "storeUrl": "https://apps.microsoft.com/x"},
+        ],
+        "testers": {"repo": "626Labs-LLC/testers", "apps": apps},
+    }
+    return {"id": "testers", "title": "Testers wanted", "_content": content}
+
+
+def _app(**over):
+    a = {"id": "demo", "title": "Demo", "pitch": "A demo.", "needs": "just run it",
+         "getUrl": "https://example.com/get",
+         "discordThread": "https://discord.com/channels/1/2",
+         "githubIssue": "https://github.com/626Labs-LLC/testers/issues/1"}
+    a.update(over)
+    return a
+
+
+_TB = {"type": "testers", "source": "@testers.apps"}
+
+
+def test_testers_renders_every_app_in_order():
+    html = rpp.block_testers(_TB, _testers_ctx([_app(id="one", title="One"), _app(id="two", title="Two")]))
+    assert html.index('id="one"') < html.index('id="two"')
+    assert "just run it" in html
+    assert ">Discord thread<" in html and ">GitHub issue<" in html
+    assert 'href="https://discord.com/channels/1/2"' in html
+    assert 'href="https://github.com/626Labs-LLC/testers/issues/1"' in html
+
+
+def test_testers_featured_comes_first():
+    html = rpp.block_testers(_TB, _testers_ctx([
+        _app(id="plain"), _app(id="star", featured=True, command="npx @626labs/code-wrap")]))
+    assert html.index('class="tester-card featured"') < html.index('class="testers"')
+    assert "<code>npx @626labs/code-wrap</code>" in html
+
+
+def test_testers_two_featured_raises():
+    with pytest.raises(ValueError, match="featured"):
+        rpp.block_testers(_TB, _testers_ctx([_app(id="a", featured=True), _app(id="b", featured=True)]))
+
+
+def test_testers_github_only_card():
+    html = rpp.block_testers(_TB, _testers_ctx([_app(discordThread=None)]))
+    assert ">Discord thread<" not in html
+    assert ">GitHub issue<" in html
+    assert 'href=""' not in html
+
+
+def test_testers_no_links_raises():
+    with pytest.raises(ValueError, match="no Discord thread or GitHub issue"):
+        rpp.block_testers(_TB, _testers_ctx([_app(discordThread=None, githubIssue=None)]))
+
+
+def test_testers_get_url_falls_back_to_product():
+    html = rpp.block_testers(_TB, _testers_ctx([_app(getUrl=None, productId="sanduhr")]))
+    assert 'href="https://apps.microsoft.com/x"' in html
+
+
+def test_testers_unknown_product_raises():
+    with pytest.raises(ValueError, match="nope"):
+        rpp.block_testers(_TB, _testers_ctx([_app(getUrl=None, productId="nope")]))
+
+
+def test_testers_no_way_in_raises():
+    with pytest.raises(ValueError, match="no way in"):
+        rpp.block_testers(_TB, _testers_ctx([_app(getUrl=None)]))
+
+
+def test_testers_escapes_pitch():
+    html = rpp.block_testers(_TB, _testers_ctx([_app(pitch="Fast & <small>")]))
+    assert "Fast &amp; &lt;small&gt;" in html

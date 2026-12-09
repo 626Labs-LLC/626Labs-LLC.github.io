@@ -710,6 +710,32 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
   .covers{ grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap:12px; }
   .game-feed .row .rlinks{ width:100%; }
 }
+
+/* ---------- Testers lineup (/testers/) ---------- */
+.testers{
+  display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap:16px; margin-top:24px;
+}
+.tester-card{
+  background: var(--page-panel-fill);
+  border:1px solid var(--page-hairline); border-radius: var(--r-lg);
+  box-shadow: var(--inner-stroke);
+  padding: 20px 22px; display:flex; flex-direction:column; gap:10px;
+}
+.tester-card.featured{ border-color: var(--cyan); margin-top:24px; }
+.tester-card h3{
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--cyan); font-weight:500; margin:0;
+}
+.tester-card.featured h3{ font-size:13px; }
+.tester-card p{ margin:0; color:var(--fg-3); font-size:13.5px; line-height:1.65; }
+.tester-card .tester-cmd code{ font-family:var(--font-mono); font-size:.9em; color:var(--fg-1); overflow-wrap:anywhere; }
+.tester-card .tester-needs .k{
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--magenta); margin-right:6px;
+}
+.tester-links{ display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:6px; }
+@media (max-width:640px){ .testers{ grid-template-columns:1fr; } }
 </style>
 <link rel="stylesheet" href="/assets/logos/signature.css">
 </head>
