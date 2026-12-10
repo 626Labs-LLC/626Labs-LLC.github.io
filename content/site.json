@@ -2386,7 +2386,7 @@
     {
       "id": "rtclickpng",
       "title": "Right Click PNG",
-      "description": "Adds 'Convert to PNG' and 'Copy as PNG' to the File Explorer right-click menu — decodes .webp / .avif / .heic / .bmp / .tif / .gif locally, no network round trip. C++/WinRT shell extension plus a .NET 9 AOT engine, seven bundled decoders, 85 tests green. Idea to Microsoft Store in 24 hours, built with Vibe Cartographer.",
+      "description": "Adds 'Convert to PNG' and 'Copy as PNG' to the File Explorer right-click menu — decodes .webp / .avif / .heic / .bmp / .tif / .gif locally, no network round trip. C++/WinRT shell extension plus a .NET 9 AOT engine, seven bundled decoders, 213 tests green. Idea to Microsoft Store in 24 hours, built with Vibe Cartographer.",
       "tags": [
         {
           "label": "Windows",
@@ -2505,7 +2505,8 @@
               {
                 "type": "lead",
                 "paragraphs": [
-                  "Right-click any <code>.webp</code>, <code>.avif</code>, <code>.heic</code>, <code>.heif</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.bmp</code>, <code>.tif</code>, <code>.tiff</code> or <code>.gif</code> in File Explorer. No separate app to open."
+                  "Right-click any <code>.webp</code>, <code>.avif</code>, <code>.heic</code>, <code>.heif</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.bmp</code>, <code>.tif</code>, <code>.tiff</code> or <code>.gif</code> in File Explorer. No separate app to open.",
+                  "On current Windows 11 the entry starts inside <b>App extensions</b>, the submenu where Windows now puts third-party apps. Right Click PNG tells you where to turn it on, and takes you there: one switch in Windows Settings moves it into the main right-click menu."
                 ]
               },
               {
@@ -2532,6 +2533,21 @@
                     "title": "JPEG when you need it",
                     "body": "Convert to JPEG and Copy as JPEG are both there, hidden behind a settings toggle for anyone who needs them."
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "id": "where-it-is",
+            "eyebrow": "Where to find it",
+            "heading": "Windows 11 may file it under App extensions",
+            "blocks": [
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "Windows 11 is rolling out a new right-click menu, and on it the commands from apps you install start inside an <b>App extensions</b> submenu. If Right Click to PNG isn't at the top of your menu, it is one level down: <b>App extensions</b>, then <b>Right Click to PNG</b>, then <b>Convert to PNG</b>.",
+                  "To bring it back to the main menu, open <b>Settings</b>, <b>Personalization</b>, <b>Context menu</b> and turn on Right Click to PNG. From version 0.1.3.0, <i>Show in main menu…</i> in the app's submenu opens that page for you. The switch belongs to Windows, and the app never changes it for you. On a PC that doesn't have the new menu yet, nothing has moved."
                 ]
               }
             ]
