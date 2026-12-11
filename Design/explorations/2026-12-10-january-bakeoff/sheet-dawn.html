@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawn - January 2027 bake-off sheet - 626Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  DAWN (January 2027 candidate). Aurora as the Latin word for daybreak.
+  A LIGHT theme: the last of the night at the top, warming through rose, coral
+  and a thin gold horizon into a pale morning ground. Navy ink below.
+
+  Faces: Fraunces (display, optical size axis, soft serif) + Inter (body).
+  EsteFont Pro on the founding quote only (24px+, 1.2x the paragraph beside it).
+
+  STRUCTURE THAT KEEPS TEXT OFF THE TRANSITION
+  The sky is two stacked blocks. The HERO block holds every word of hero text
+  and is a flat-ish dark gradient #17133A -> #34205F, so the worst (lightest)
+  tone under any hero text is #34205F. The HORIZON block under it carries NO
+  text: that is where rose, coral, gold and the sun rim live. Text never
+  straddles the change. Stars (seeded, canvas) skip every text rectangle.
+
+  AA CONTRAST (WCAG 2.1, computed; every text pair >= 4.5)
+
+  On the dark hero (worst tone #34205F)
+    --hero-ink   #FFF8EF  13.13   headline, subhead, nav (nav on #17133A 16.73)
+    --hero-ink2  #DCD5F2   9.78   eyebrow body, secondary
+    brand cyan   #17D4FA   7.80   tagline "Imagine Something Else." (light on dark: raw brand ok)
+    --hero-rose  #FFA3CC   7.49   eyebrow
+  Wayfinding strip, ground #120F30
+    #D9D2F0 12.69   link #7FE3FA 12.55
+  Morning ground (--g0 #FBF6EE / --g1 card #FFFFFF / --g2 pale sky #EEF5F7)
+                         g0      g1      g2
+    --ink   #0F1F31     15.48   16.66   15.10
+    --ink2  #2A3649     11.33   12.19   11.05
+    --ink3  #566175      5.80    6.25    5.66
+    --cyan-ink #087088   5.30    5.70    5.17   (tightest on this sheet: 5.17 on g2)
+    --mag-ink  #C21F6C   5.27    5.67    5.14   (5.14 on g2)
+  Flagship card, ground #1B1740
+    #FFF8EF 16.03   #D9D2F0 11.60   brand cyan #17D4FA 9.52   #FFA3CC 9.14
+    button: --ink #0F1F31 on brand cyan #17D4FA 9.39
+  Footer, ground #14183A
+    #E6E1F5 13.47   link #7FE3FA 11.68
+
+  Brand cyan #17D4FA and magenta #F22F89 are never type on the light ground.
+  On light they are LIGHT: the sun rim ring, the glow blobs in the horizon
+  block, the card top rules. Type uses the accent inks.
+
+  MOTION: the sun rises ~14px over 90s and settles. prefers-reduced-motion
+  removes it; the page is complete at rest. Stars and glows are seeded
+  (mulberry32, seed 20270101): a reload draws the same sky.
+-->
+<style>
+@font-face{font-family:'EsteFont Pro';src:url('../../../fonts/EsteFontPro-Regular.woff2') format('woff2');font-display:swap}
+:root{
+  --d0:#17133A; --d1:#34205F; --d-strip:#120F30;
+  --hero-ink:#FFF8EF; --hero-ink2:#DCD5F2; --hero-rose:#FFA3CC; --hero-link:#7FE3FA;
+  --g0:#FBF6EE; --g1:#FFFFFF; --g2:#EEF5F7; --hair:#E4D9C6;
+  --ink:#0F1F31; --ink2:#2A3649; --ink3:#566175;
+  --cyan-ink:#087088; --mag-ink:#C21F6C;
+  --brand-cyan:#17D4FA; --brand-mag:#F22F89; --gold:#F8C673; --gold-hi:#FFE6A8;
+  --flag:#1B1740; --foot:#14183A;
+  --display:'Fraunces','Iowan Old Style',Georgia,serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --hand:'EsteFont Pro','Segoe Script',cursive;
+  --wrap:1120px; --pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--g0);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:var(--cyan-ink);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--brand-mag);outline-offset:3px;border-radius:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+/* wayfinding strip */
+.way{background:var(--d-strip);color:#D9D2F0;font-size:13px;line-height:1.5;padding:9px 0;text-align:center}
+.way .wrap{padding-top:0;padding-bottom:0}
+.way a{color:var(--hero-link)}
+
+/* sky: hero (all text) + horizon (no text) */
+.hero{position:relative;background:linear-gradient(180deg,var(--d0) 0%,var(--d1) 100%);color:var(--hero-ink);overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+nav.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding:22px 0 0}
+.mark{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.01em;color:var(--hero-ink);text-decoration:none}
+.nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
+.nav ul a{color:var(--hero-ink);text-decoration:none;font-size:15px;font-weight:500;padding:6px 0;display:inline-block;border-bottom:1px solid transparent}
+.nav ul a:hover{border-bottom-color:var(--brand-cyan)}
+.hero-body{padding:clamp(56px,10vw,120px) 0 clamp(48px,7vw,84px);max-width:860px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--hero-rose);margin-bottom:22px}
+h1{font-family:var(--display);font-weight:400;font-variation-settings:'opsz' 144;font-size:clamp(46px,9.4vw,104px);line-height:1.0;letter-spacing:-.02em;color:var(--hero-ink)}
+.tag{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(26px,4.4vw,42px);line-height:1.15;color:var(--brand-cyan);margin:18px 0 28px}
+.sub{font-size:clamp(17px,2.1vw,20px);line-height:1.65;color:var(--hero-ink2);max-width:640px}
+.sub b{color:var(--hero-ink);font-weight:600}
+
+.horizon{position:relative;height:clamp(150px,22vw,230px);overflow:hidden;
+  background:linear-gradient(180deg,#34205F 0%,#6C3680 26%,#B5497B 50%,#E4695F 74%,#F5A768 90%,#F8C673 98%,#FFE6A8 100%)}
+#glow{position:absolute;left:0;bottom:0;width:100%;height:100%;animation:rise 90s ease-out both}
+@keyframes rise{from{transform:translateY(14px)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#glow{animation:none}}
+
+/* morning */
+.morning{background:linear-gradient(180deg,#FCE8CC 0,var(--g0) 160px)}
+section{padding:clamp(56px,9vw,104px) 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.sec-head .n{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mag-ink)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,5.4vw,52px);line-height:1.08;letter-spacing:-.015em;color:var(--ink)}
+.rule{position:relative;height:1px;background:linear-gradient(90deg,transparent,#E4695F 22%,var(--gold) 50%,#E4695F 78%,transparent);margin:0 auto;max-width:var(--wrap)}
+.rule::after{content:"";position:absolute;left:50%;top:-7px;width:28px;height:14px;margin-left:-14px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,var(--gold-hi),var(--gold));box-shadow:0 0 0 5px rgba(23,212,250,.22)}
+.rule{margin-left:var(--pad);margin-right:var(--pad)}
+@media (min-width:1220px){.rule{margin-left:auto;margin-right:auto}}
+
+/* work */
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+.card{background:var(--g1);border:1px solid var(--hair);border-radius:14px;padding:22px 22px 24px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--brand-cyan),var(--gold),var(--brand-mag))}
+.card h3{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.2;color:var(--ink);margin-bottom:8px}
+.card p{font-size:16px;color:var(--ink2)}
+.card .idx{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--ink3);margin-bottom:10px}
+.flag{background:var(--flag);border:0;color:var(--hero-ink);padding:clamp(28px,5vw,52px);border-radius:18px;
+  background-image:radial-gradient(120% 90% at 100% 110%,rgba(242,47,137,.30),transparent 60%),radial-gradient(90% 80% at 0% 120%,rgba(23,212,250,.22),transparent 60%)}
+.flag::before{height:4px;background:linear-gradient(90deg,var(--brand-cyan),var(--gold-hi),var(--brand-mag))}
+.flag .idx{color:var(--hero-rose)}
+.flag h3{color:var(--hero-ink);font-size:clamp(38px,6.5vw,64px);font-weight:400;letter-spacing:-.02em;line-height:1.02}
+.flag p{color:#D9D2F0;font-size:clamp(17px,2vw,20px);max-width:560px}
+.flag .btn{display:inline-block;margin-top:24px;background:var(--brand-cyan);color:var(--ink);font-weight:600;font-size:15px;padding:12px 20px;border-radius:999px;text-decoration:none}
+.flag .btn:focus-visible{outline-color:var(--hero-ink)}
+
+/* founding */
+.founding{background:var(--g2)}
+.founding .cols{display:grid;grid-template-columns:1fr;gap:34px}
+.founding p.body{font-size:20px;line-height:1.7;color:var(--ink2);max-width:640px}
+.quote{font-family:var(--hand);font-size:clamp(26px,4.4vw,40px);line-height:1.25;color:var(--ink);margin-top:28px;padding-left:18px;border-left:3px solid var(--mag-ink);font-weight:400;font-style:normal}
+.door{display:inline-block;margin-top:26px;font-weight:600;color:var(--cyan-ink);text-decoration:none;border-bottom:2px solid var(--brand-cyan);padding-bottom:2px}
+.door::after{content:" \2192"}
+
+/* field notes */
+.notes{list-style:none;padding:0;border-top:1px solid var(--hair)}
+.notes li{display:grid;grid-template-columns:1fr;gap:4px;padding:22px 0;border-bottom:1px solid var(--hair)}
+.notes time{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--ink3);font-variant-numeric:tabular-nums}
+.notes a{font-family:var(--display);font-size:clamp(21px,3vw,27px);line-height:1.25;font-weight:600;color:var(--ink);text-decoration:none}
+.notes a:hover{color:var(--cyan-ink);text-decoration:underline}
+.notes p{color:var(--ink2);font-size:16px;max-width:620px}
+
+/* play */
+.games{display:grid;grid-template-columns:1fr;gap:16px}
+.game{background:var(--g1);border:1px solid var(--hair);border-radius:12px;padding:18px 20px 20px;border-top:4px solid var(--brand-cyan)}
+.game:nth-child(2){border-top-color:var(--gold)}
+.game:nth-child(3){border-top-color:var(--brand-mag)}
+.game h3{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.25;margin-bottom:6px}
+.game p{font-size:15.5px;color:var(--ink2)}
+
+footer{background:var(--foot);color:#E6E1F5;padding:40px 0 48px;font-size:15px}
+footer .tagline{font-family:var(--display);font-style:italic;color:#E6E1F5}
+footer a{color:var(--hero-link)}
+
+@media (min-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .flag{grid-column:1/-1}
+  .games{grid-template-columns:repeat(3,1fr)}
+  .notes li{grid-template-columns:120px 1fr;gap:6px 24px}
+  .notes li time{grid-row:1/3;padding-top:7px}
+}
+@media (min-width:980px){
+  .grid{grid-template-columns:repeat(3,1fr);gap:22px}
+  .founding .cols{grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .founding .quote{margin-top:34px}
+}
+</style>
+</head>
+<body>
+
+<div class="way"><div class="wrap">Theme: January 2027 &middot; this site changes monthly &middot; <a href="/themes.html">see all themes</a></div></div>
+
+<header class="sky">
+  <div class="hero">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <nav class="nav" aria-label="Primary">
+        <a class="mark" href="#">626Labs</a>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#notes">Field Notes</a></li>
+          <li><a href="#play">Play</a></li>
+          <li><a href="#founding">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="hero-body">
+        <p class="eyebrow" id="eyebrow">626Labs LLC &middot; Fort Worth, TX</p>
+        <h1 id="h1">Software you leave running.</h1>
+        <p class="tag" id="tag">Imagine Something Else.</p>
+        <p class="sub" id="sub">RoRoRo, the free Windows multi-launcher for Roblox, has 200+ daily users from the Microsoft Store. The same bench ships Sanduhr, which puts your claude.ai limits on the desktop; Celestia 3, an astrology app built on real astronomy; and 18 open-source Claude Code plugins. One builder.</p>
+      </div>
+    </div>
+  </div>
+  <div class="horizon" aria-hidden="true"><canvas id="glow"></canvas></div>
+</header>
+
+<main class="morning">
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head"><span class="n">01</span><h2>Work</h2></div>
+      <div class="grid">
+        <article class="card flag"><span class="idx">NO. 01 &middot; FLAGSHIP</span><h3>RoRoRo</h3><p>Run multiple Roblox clients side by side, each signed in as a different saved account. Free on the Microsoft Store.</p><a class="btn" href="#">RoRoRo</a></article>
+        <article class="card"><span class="idx">NO. 02</span><h3>Sanduhr für Claude</h3><p>Your claude.ai usage meters on the desktop: session and weekly limits with a pace mark and reset times.</p></article>
+        <article class="card"><span class="idx">NO. 03</span><h3>Celestia 3</h3><p>NASA-grade astrology AI.</p></article>
+        <article class="card"><span class="idx">NO. 04</span><h3>Vibe Cartographer</h3><p>Find your direction no matter where you start.</p></article>
+        <article class="card"><span class="idx">NO. 05</span><h3>Vibe Iterate</h3><p>Maintain your Atlas.</p></article>
+        <article class="card"><span class="idx">NO. 06</span><h3>Vibe Insights</h3><p>The /insights you wish you had.</p></article>
+        <article class="card"><span class="idx">NO. 07</span><h3>Vibe Keystone</h3><p>Map the repo before the agent starts.</p></article>
+        <article class="card"><span class="idx">NO. 08</span><h3>Vibe Doc</h3><p>Point it at your codebase and it finds the docs you're missing.</p></article>
+        <article class="card"><span class="idx">NO. 09</span><h3>Vibe Test</h3><p>Put your code to the test before somebody else does.</p></article>
+        <article class="card"><span class="idx">NO. 10</span><h3>Vibe Thesis</h3><p>Long-form research, drafted with discipline.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <section id="founding" class="founding" style="margin-top:clamp(56px,9vw,104px)">
+    <div class="wrap">
+      <div class="sec-head"><span class="n">02 &middot; The founding</span></div>
+      <div class="cols">
+        <div>
+          <h2>626Labs builds exact-fit software.</h2>
+          <p class="quote">I build tools, because care doesn't always scale.</p>
+        </div>
+        <div>
+          <p class="body">626Labs builds exact-fit software. The founding argument is simple: it has never been easier to have the exact tools we need, and too much money has been going to too many companies for tools that only half fit. So we build and maintain our own, at a quality that rivals enterprise software, made to enhance the work people do instead of taking their jobs. We are here to make great products, even if only a handful of people need them. That's ok.</p>
+          <a class="door" href="about.html">Read the whole story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="wrap">
+      <div class="sec-head"><span class="n">03</span><h2>Field Notes</h2></div>
+      <ul class="notes">
+        <li><time datetime="2026-12-06">2026-12-06</time><a href="#">Ten thousand strangers took a chance</a><p>RoRoRo passed 10,000 installs on the Microsoft Store, in 141 countries and regions.</p></li>
+        <li><time datetime="2026-10-30">2026-10-30</time><a href="#">Right Click PNG 0.1.2 gets one tidy menu entry and stops overwriting your originals</a></li>
+        <li><time datetime="2026-10-16">2026-10-16</time><a href="#">Sanduhr for Mac now reads your Claude Code folders, not just your Claude limits</a></li>
+        <li><time datetime="2026-09-28">2026-09-28</time><a href="#">Containment for Frontier AI</a><p>Containment is an architecture, not a sandbox setting. Revised after a summer of real escapes.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <section id="play" style="padding-top:clamp(56px,9vw,104px)">
+    <div class="wrap">
+      <div class="sec-head"><span class="n">04</span><h2>Play</h2></div>
+      <div class="games">
+        <article class="game"><h3>Birthday Bacon Trail</h3><p>Who's born today? Find Kevin Bacon within six films.</p></article>
+        <article class="game"><h3>Box Office Heads Up</h3><p>Two movies. Which opened bigger?</p></article>
+        <article class="game"><h3>Tag That Line</h3><p>A classic tagline, four posters. Tap the one it belongs to.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">626Labs LLC &middot; Fort Worth, TX &middot; <span class="tagline">Imagine Something Else.</span></div>
+</footer>
+
+<script>
+(function(){
+  // seeded: mulberry32, a reload draws the same sky
+  function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+  function stars(){
+    var c=document.getElementById('stars'),h=c.parentElement,dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=h.clientWidth,ht=h.clientHeight;c.width=w*dpr;c.height=ht*dpr;
+    var x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,w,ht);
+    var hr=h.getBoundingClientRect(),boxes=[];
+    ['.mark','.nav ul','#eyebrow','#h1','#tag','#sub'].forEach(function(s){
+      var e=h.querySelector(s);if(!e)return;
+      if(s==='.nav ul'){e.querySelectorAll('a').forEach(function(a){var r=a.getBoundingClientRect();boxes.push(r)});return}
+      if(s==='#h1'||s==='#sub'||s==='#tag'||s==='#eyebrow'){
+        var rg=document.createRange();rg.selectNodeContents(e);
+        Array.prototype.forEach.call(rg.getClientRects(),function(r){boxes.push(r)});return}
+      boxes.push(e.getBoundingClientRect());
+    });
+    var r=rng(20270101),n=Math.round(w*ht/5200);
+    for(var i=0;i<n;i++){
+      var px=r()*w,py=Math.pow(r(),1.35)*ht*.92,rad=.5+r()*.7,a=.25+r()*.3,tw=r();
+      var hit=boxes.some(function(b){return px>b.left-hr.left-10&&px<b.right-hr.left+10&&py>b.top-hr.top-10&&py<b.bottom-hr.top+10});
+      if(hit)continue;
+      a*=1-py/ht*.7;
+      x.fillStyle=tw>.8?'rgba(23,212,250,'+a+')':tw>.65?'rgba(255,163,204,'+a+')':'rgba(255,248,239,'+a+')';
+      x.beginPath();x.arc(px,py,rad,0,6.2832);x.fill();
+    }
+  }
+
+  function glow(){
+    var c=document.getElementById('glow'),p=c.parentElement,dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=p.clientWidth,h=p.clientHeight;c.width=w*dpr;c.height=h*dpr;
+    var x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,w,h);
+    var sx=w<640?w*.5:w*.68,hy=h-1,r=rng(626);
+    // soft brand-colored light in the sky: cyan to the left, magenta to the right
+    function blob(cx,cy,rx,ry,col,a){
+      x.save();x.translate(cx,cy);x.scale(rx/ry,1);
+      var g=x.createRadialGradient(0,0,0,0,0,ry);
+      g.addColorStop(0,'rgba('+col+','+a+')');g.addColorStop(1,'rgba('+col+',0)');
+      x.fillStyle=g;x.beginPath();x.arc(0,0,ry,0,6.2832);x.fill();x.restore();
+    }
+    blob(sx-w*.26,hy-h*.15,w*.32,h*.62,'23,212,250',.34);
+    blob(sx+w*.24,hy-h*.12,w*.30,h*.58,'242,47,137',.32);
+    blob(sx,hy,w*.34,h*.9,'255,214,150',.55);
+    // seeded rays fanning up from the sun
+    for(var i=0;i<26;i++){
+      var ang=Math.PI*(1.04+r()*.92),len=h*(.55+r()*.5),wd=.012+r()*.03,al=.05+r()*.07;
+      x.save();x.translate(sx,hy);x.rotate(ang);
+      var g=x.createLinearGradient(0,0,len,0);g.addColorStop(0,'rgba(255,230,168,'+al+')');g.addColorStop(1,'rgba(255,230,168,0)');
+      x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.lineTo(len,-len*wd);x.lineTo(len,len*wd);x.closePath();x.fill();x.restore();
+    }
+    // sun rim: cyan halo, then a half disc
+    var rs=Math.min(58,w*.12);
+    x.fillStyle='rgba(23,212,250,.30)';x.beginPath();x.arc(sx,hy+2,rs+10,Math.PI,0);x.fill();
+    var sg=x.createLinearGradient(0,hy-rs,0,hy);sg.addColorStop(0,'#FFE6A8');sg.addColorStop(1,'#FFF3D0');
+    x.fillStyle=sg;x.beginPath();x.arc(sx,hy+2,rs,Math.PI,0);x.fill();
+    // thin gold horizon line
+    x.fillStyle='#FFE6A8';x.fillRect(0,h-2,w,2);
+  }
+
+  function draw(){stars();glow()}
+  draw();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,120)});
+})();
+</script>
+</body>
+</html>
