@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Polar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'EsteFont Pro';src:url('../../../fonts/EsteFontPro-Regular.woff2') format('woff2');font-display:swap}
+/* ============================================================
+   Polar: January 2027 candidate. The lights themselves.
+   Polar night over a dark ridge. Curtains of aurora (seeded canvas:
+   vertical rays, folding ribbons, slow drift) live ONLY in the sky stage
+   at the top. Everything with words sits below the horizon line on a
+   teal-black ground, or on near-opaque dark panels hung beneath it,
+   so no text ever meets a moving band. The ground deepens as the page
+   descends. Display: Sora. Body: Inter. Founding quote: EsteFont Pro.
+
+   PALETTE
+   night #03080E (top bar)   ground #04101A -> #06222A (deep teal, bottom)
+   panel #0C2631  flagship #0D3140  line rgba(120,220,235,.22)
+   ink #EAF6F8  ink-2 #BCD0D6  ink-3 #9BB4BD
+   aurora green #3DFF9A   cyan #17D4FA   magenta #F22F89 (light only)
+   magenta-text #FF6FA8 (the type-safe magenta)
+
+   GRADING RULE. Text sits on exactly four tones: night, the lightest
+   ground stop (#06222A, graded as worst case for anything on the
+   ground), panel, flagship. The canvas stage carries no text (its
+   brightest band is decoration; the aurora is masked out before the
+   ridge, and the ridge fill is ground colour). Panels are opaque;
+   the hanging-ray glints on them are 6px strips at the very top edge,
+   with no text in them.
+
+   ink #EAF6F8      night 18.22  ground 14.99  panel 14.24  flagship 12.44
+   ink-2 #BCD0D6    night 12.57  ground 10.34  panel  9.82  flagship  8.58
+   ink-3 #9BB4BD    night  9.24  ground  7.60  panel  7.22  flagship  6.31
+   green #3DFF9A    night 15.28  ground 12.57  panel 11.94  flagship 10.43
+   cyan #17D4FA     night 11.33  ground  9.32  panel  8.85  flagship  7.73
+   magenta-text #FF6FA8  night 7.74  ground 6.37  panel 6.05  flagship 5.29 (tightest)
+   Brand magenta #F22F89 itself: ground 4.36, panel 4.15: light only
+   (rays, rules, borders), never type. Computed with WCAG 2.x relative
+   luminance. Tightest pair in use: magenta-text on flagship, 5.29.
+
+   MOTION. Canvas drifts slowly at ~30fps. prefers-reduced-motion draws
+   one still frame and stops; the page is complete at rest.
+   Randomness is seeded (mulberry32, seed 2027): a reload looks the same.
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --night:#03080e; --g0:#04101a; --g1:#06222a; --panel:#0c2631; --flag:#0d3140;
+  --line:rgba(120,220,235,.22);
+  --ink:#eaf6f8; --ink-2:#bcd0d6; --ink-3:#9bb4bd;
+  --green:#3dff9a; --cyan:#17d4fa; --magenta:#f22f89; --mag-text:#ff6fa8;
+  --display:'Sora',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,var(--night) 0,var(--g0) 700px,var(--g1) 100%) ,var(--g0);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:var(--cyan);text-underline-offset:3px}
+a:hover{color:#fff}
+a:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.band{padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.in{max-width:1120px;margin:0 auto;min-width:0}
+
+/* chrome above the sky */
+.wayfind{margin:0;padding-block:10px;font-size:14px;color:var(--ink-3);background:var(--night);border-bottom:1px solid var(--line)}
+.wayfind a{color:var(--cyan)}
+header.nav{background:var(--night)}
+header.nav .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:14px}
+.mark{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 20px;margin:0;padding:0;list-style:none}
+nav a{color:var(--ink-2);text-decoration:none;font-weight:500;display:inline-block;padding-block:6px}
+nav a:hover{color:var(--green)}
+
+/* the sky stage: lights, stars, ridge, horizon. No text. */
+.stage{position:relative;height:clamp(300px,46vw,580px);background:var(--night);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.horizon{height:2px;background:linear-gradient(90deg,transparent,var(--cyan) 25%,var(--green) 50%,var(--magenta) 75%,transparent);box-shadow:0 0 24px 2px rgba(61,255,154,.35);opacity:.85}
+
+/* hero: below the horizon */
+.hero .in{padding-block:clamp(36px,6vw,80px) clamp(56px,9vw,110px)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px}
+.eyebrow b{color:var(--green);font-weight:700}
+h1,h2,h3{font-family:var(--display);margin:0;overflow-wrap:break-word}
+h1{font-weight:800;font-size:clamp(38px,8.4vw,104px);line-height:1;letter-spacing:-.035em;max-width:11ch}
+.hero .accent{display:block;margin-top:.4em;font-weight:300;letter-spacing:.01em;font-size:clamp(22px,3.6vw,44px);line-height:1.15;color:var(--cyan)}
+.hero .sub{max-width:60ch;margin:30px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--ink-2)}
+.hero .sub strong{color:var(--ink);font-weight:600}
+
+h2{font-weight:700;font-size:clamp(30px,5vw,56px);line-height:1.05;letter-spacing:-.03em}
+.sec .in{padding-block:clamp(48px,7vw,96px)}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+/* work: panels hung beneath the curtain */
+.flagwrap{position:relative;margin-top:44px;padding-top:34px}
+.flagwrap::before,.cardwrap::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:repeating-linear-gradient(90deg,rgba(61,255,154,.55) 0 1px,transparent 1px 14px);-webkit-mask-image:linear-gradient(180deg,transparent,#000);mask-image:linear-gradient(180deg,transparent,#000)}
+.flag{position:relative;background:var(--flag);border:1px solid var(--cyan);border-radius:4px 4px 18px 18px;padding:clamp(24px,4.5vw,52px);box-shadow:0 0 0 1px rgba(23,212,250,.2),0 24px 80px rgba(23,212,250,.12)}
+.flag::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:6px;background:linear-gradient(90deg,var(--green),var(--cyan),var(--magenta));border-radius:4px 4px 0 0}
+.flag .n{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mag-text);margin-bottom:14px}
+.flag h3{font-weight:800;font-size:clamp(40px,8vw,92px);line-height:.98;letter-spacing:-.04em;margin-bottom:18px}
+.flag p{margin:0;max-width:44ch;font-size:clamp(18px,1.8vw,23px);color:var(--ink-2)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 18px;margin:20px 0 0;padding:0;list-style:none;align-items:start}
+.cardwrap{position:relative;padding-top:var(--drop,26px);min-width:0}
+.cardwrap::before{height:var(--drop,26px);background:repeating-linear-gradient(90deg,var(--ray,rgba(61,255,154,.6)) 0 1px,transparent 1px 10px)}
+.cardwrap:nth-child(3n+1){--drop:30px}
+.cardwrap:nth-child(3n+2){--drop:56px;--ray:rgba(23,212,250,.6)}
+.cardwrap:nth-child(3n){--drop:18px;--ray:rgba(242,47,137,.65)}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:3px 3px 14px 14px;padding:22px;min-height:150px}
+.card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:4px;background:var(--rule,var(--green));border-radius:3px 3px 0 0}
+.cardwrap:nth-child(3n+2) .card{--rule:var(--cyan)}
+.cardwrap:nth-child(3n) .card{--rule:var(--magenta)}
+.card h3{font-weight:700;font-size:20px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 10px}
+.card p{margin:0;color:var(--ink-2);font-size:16px}
+.card .n{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ink-3)}
+
+/* founding: the light as a statement */
+.founding{background:linear-gradient(180deg,transparent,rgba(12,38,49,.55) 30%,rgba(12,38,49,.55) 80%,transparent)}
+.founding .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,88px);align-items:start}
+.founding h2{max-width:11ch;margin-top:6px}
+.pull{font-family:'EsteFont Pro','Sora',cursive;font-style:normal;font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.15;margin:0 0 30px;color:var(--green);padding-left:20px;border-left:3px solid var(--magenta)}
+.founding p{margin:0 0 22px;max-width:58ch;color:var(--ink-2)}
+.door{font-family:var(--display);font-weight:600;font-size:18px}
+
+/* field notes: a column of light */
+.notes{list-style:none;margin:32px 0 0;padding:0 0 0 22px;border-left:2px solid transparent;border-image:linear-gradient(180deg,var(--green),var(--cyan),var(--magenta)) 1}
+.notes li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 24px;padding-block:18px;border-bottom:1px solid var(--line)}
+.notes li:last-child{border-bottom:0}
+.notes time{font-weight:600;font-size:15px;color:var(--green);font-variant-numeric:tabular-nums;padding-top:3px}
+.notes a{font-family:var(--display);font-weight:600;font-size:clamp(18px,2vw,22px);line-height:1.25;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.notes a:hover{color:var(--cyan);text-decoration:underline}
+.notes p{margin:6px 0 0;color:var(--ink-2);font-size:16px}
+
+/* play */
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:32px 0 0;padding:0;list-style:none}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:999px 999px 16px 16px/72px 72px 16px 16px;padding:54px 24px 26px;text-align:center}
+.game h3{font-weight:700;font-size:20px;letter-spacing:-.02em;margin-bottom:10px}
+.game p{margin:0;color:var(--ink-2);font-size:16px}
+
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{padding-block:40px 56px;font-family:var(--display);font-size:16px;color:var(--ink-2)}
+footer b{color:var(--cyan);font-weight:600}
+
+@media (max-width:860px){
+  .grid,.games{grid-template-columns:1fr 1fr}
+  .founding .in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .grid,.games{grid-template-columns:minmax(0,1fr)}
+  .cardwrap{--drop:22px!important}
+  .notes{padding-left:16px}
+  .notes li{grid-template-columns:minmax(0,1fr)}
+  .game{border-radius:16px;padding:24px}
+  .stage{height:300px}
+}
+</style>
+</head>
+<body>
+<p class="wayfind band"><span class="in" style="display:block">Theme: January 2027 · this site changes monthly · <a href="/themes.html">see all themes</a></span></p>
+<header class="nav band"><div class="in">
+  <a class="mark" href="#">626Labs</a>
+  <nav aria-label="Main"><ul><li><a href="#work">Work</a></li><li><a href="#notes">Field Notes</a></li><li><a href="#play">Play</a></li><li><a href="about.html">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+</div></header>
+
+<div class="stage" aria-hidden="true"><canvas id="sky"></canvas></div>
+<div class="horizon" aria-hidden="true"></div>
+
+<main>
+<section class="hero band"><div class="in">
+  <p class="eyebrow">626Labs LLC · Fort Worth, TX</p>
+  <h1>Software you leave running.<span class="accent">Imagine Something Else.</span></h1>
+  <p class="sub"><strong>RoRoRo</strong>, the free Windows multi-launcher for Roblox, has 200+ daily users from the Microsoft Store. The same bench ships Sanduhr, which puts your claude.ai limits on the desktop; Celestia 3, an astrology app built on real astronomy; and 18 open-source Claude Code plugins. One builder.</p>
+</div></section>
+
+<section class="sec band" id="work"><div class="in">
+  <div class="sec-head"><h2>Work</h2></div>
+  <div class="flagwrap"><article class="flag">
+    <span class="n">01</span>
+    <h3>RoRoRo</h3>
+    <p>Run multiple Roblox clients side by side, each signed in as a different saved account. Free on the Microsoft Store.</p>
+  </article></div>
+  <ul class="grid">
+    <li class="cardwrap"><article class="card"><span class="n">02</span><h3>Sanduhr für Claude</h3><p>Your claude.ai usage meters on the desktop: session and weekly limits with a pace mark and reset times.</p></article></li>
+    <li class="cardwrap"><article class="card"><span class="n">03</span><h3>Celestia 3</h3><p>NASA-grade astrology AI.</p></article></li>
+    <li class="cardwrap"><article class="card"><span class="n">04</span><h3>Vibe Cartographer</h3><p>Find your direction no matter where you start.</p></article></li>
+    <li class="cardwrap"><article class="card"><span class="n">05</span><h3>Vibe Iterate</h3><p>Maintain your Atlas.</p></article></li>
+    <li class="cardwrap"><article class="card"><span class="n">06</span><h3>Vibe Insights</h3><p>The /insights you wish you had.</p></article></li>
+    <li class="cardwrap"><article class="card"><span class="n">07</span><h3>Vibe Keystone</h3><p>Map the repo before the agent starts.</p></article></li>
+    <li class="cardwrap"><article class="card"><span class="n">08</span><h3>Vibe Doc</h3><p>Point it at your codebase and it finds the docs you're missing.</p></article></li>
+    <li class="cardwrap"><article class="card"><span class="n">09</span><h3>Vibe Test</h3><p>Put your code to the test before somebody else does.</p></article></li>
+    <li class="cardwrap"><article class="card"><span class="n">10</span><h3>Vibe Thesis</h3><p>Long-form research, drafted with discipline.</p></article></li>
+  </ul>
+</div></section>
+
+<section class="sec founding band"><div class="in">
+  <div>
+    <p class="eyebrow"><b>02</b> · The founding</p>
+    <h2>626Labs builds exact-fit software.</h2>
+  </div>
+  <div>
+    <blockquote style="margin:0"><p class="pull">I build tools, because care doesn't always scale.</p></blockquote>
+    <p>626Labs builds exact-fit software. The founding argument is simple: it has never been easier to have the exact tools we need, and too much money has been going to too many companies for tools that only half fit. So we build and maintain our own, at a quality that rivals enterprise software, made to enhance the work people do instead of taking their jobs. We are here to make great products, even if only a handful of people need them. That's ok.</p>
+    <a class="door" href="about.html">Read the whole story &rarr;</a>
+  </div>
+</div></section>
+
+<section class="sec band" id="notes"><div class="in">
+  <div class="sec-head"><h2>Field Notes</h2></div>
+  <ul class="notes">
+    <li><time datetime="2026-12-06">2026-12-06</time><div><a href="#">Ten thousand strangers took a chance</a><p>RoRoRo passed 10,000 installs on the Microsoft Store, in 141 countries and regions.</p></div></li>
+    <li><time datetime="2026-10-30">2026-10-30</time><div><a href="#">Right Click PNG 0.1.2 gets one tidy menu entry and stops overwriting your originals</a></div></li>
+    <li><time datetime="2026-10-16">2026-10-16</time><div><a href="#">Sanduhr for Mac now reads your Claude Code folders, not just your Claude limits</a></div></li>
+    <li><time datetime="2026-09-28">2026-09-28</time><div><a href="#">Containment for Frontier AI</a><p>Containment is an architecture, not a sandbox setting. Revised after a summer of real escapes.</p></div></li>
+  </ul>
+</div></section>
+
+<section class="sec band" id="play"><div class="in">
+  <div class="sec-head"><h2>Play</h2></div>
+  <ul class="games">
+    <li class="game"><h3>Birthday Bacon Trail</h3><p>Who's born today? Find Kevin Bacon within six films.</p></li>
+    <li class="game"><h3>Box Office Heads Up</h3><p>Two movies. Which opened bigger?</p></li>
+    <li class="game"><h3>Tag That Line</h3><p>A classic tagline, four posters. Tap the one it belongs to.</p></li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in">626Labs LLC · Fort Worth, TX · <b>Imagine Something Else.</b></div></footer>
+
+<script>
+(function(){
+  var cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  var R=rng(2027),W=0,H=0,dpr=1,stars=[],ridge=[],layers=[],colW=3;
+  function setup(){
+    var r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);
+    W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    var s=rng(11);stars=[];for(var i=0;i<Math.round(W/5);i++)stars.push({x:s()*W,y:s()*H*.62,r:s()*1.1+.2,a:s()*.6+.25});
+    // ridge: midpoint displacement, seeded
+    var q=rng(77),n=64,pts=[];for(var i=0;i<=n;i++)pts.push(.5);
+    (function sub(a,b,d){if(b-a<2)return;var m=(a+b)>>1;pts[m]=(pts[a]+pts[b])/2+(q()-.5)*d;sub(a,m,d*.58);sub(m,b,d*.58)})(0,n,.9);
+    ridge=pts.map(function(v,i){var env=.55+.45*Math.sin(i/n*Math.PI*2.2+1);return H*(.93-.09*(v*.7+env*.4))});
+    var p=rng(5);layers=[
+      {c:[61,255,154],base:.74,amp:.07,rayH:.62,a:.95,f1:.0042,f2:.011,s1:.00006,s2:.00009,p1:p()*6.28,p2:p()*6.28,off:p()*100},
+      {c:[23,212,250],base:.62,amp:.09,rayH:.5,a:.6,f1:.0031,f2:.0087,s1:-.00005,s2:.00007,p1:p()*6.28,p2:p()*6.28,off:p()*100},
+      {c:[242,47,137],base:.46,amp:.06,rayH:.3,a:.42,f1:.0026,f2:.0134,s1:.00004,s2:-.00008,p1:p()*6.28,p2:p()*6.28,off:p()*100}];
+  }
+  function hash(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+  function draw(t){
+    ctx.globalCompositeOperation='source-over';
+    var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#02060b');g.addColorStop(.7,'#05121c');g.addColorStop(1,'#071f27');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    stars.forEach(function(s){ctx.fillStyle='rgba(234,246,248,'+s.a+')';ctx.fillRect(s.x,s.y,s.r,s.r)});
+    ctx.globalCompositeOperation='lighter';
+    layers.forEach(function(L){
+      for(var x=0;x<W;x+=colW){
+        var fold=Math.sin(x*L.f1+L.p1+t*L.s1*3)+.55*Math.sin(x*L.f2+L.p2-t*L.s2*3);
+        var y0=H*(L.base+L.amp*fold*.5);
+        var ray=.45+.55*hash(Math.floor(x/colW)*.37+L.off);       // vertical ray structure
+        var shimmer=.75+.25*Math.sin(t*.0004+x*.05+L.off);
+        var edge=.55+.45*Math.sin(x*L.f1*2.2+L.p2+t*L.s1*2);   // ribbon brightness along its length
+        var h=H*L.rayH*(.55+.6*ray);
+        var a=L.a*ray*shimmer*Math.max(.15,edge);
+        var gr=ctx.createLinearGradient(0,y0,0,y0-h);
+        gr.addColorStop(0,'rgba('+L.c+','+a.toFixed(3)+')');gr.addColorStop(.25,'rgba('+L.c+','+(a*.6).toFixed(3)+')');gr.addColorStop(1,'rgba('+L.c+',0)');
+        ctx.fillStyle=gr;ctx.fillRect(x,y0-h,colW,h);
+        // soft bright lower hem
+        var hg=ctx.createLinearGradient(0,y0,0,y0+H*.05);hg.addColorStop(0,'rgba('+L.c+','+(a*.5).toFixed(3)+')');hg.addColorStop(1,'rgba('+L.c+',0)');
+        ctx.fillStyle=hg;ctx.fillRect(x,y0,colW,H*.05);
+      }
+    });
+    ctx.globalCompositeOperation='source-over';
+    // fade lights out well above the ridge so the ground reads as dark
+    var f=ctx.createLinearGradient(0,H*.74,0,H*.93);f.addColorStop(0,'rgba(5,18,26,0)');f.addColorStop(1,'rgba(5,18,26,.96)');
+    ctx.fillStyle=f;ctx.fillRect(0,H*.74,W,H*.26);
+    // ridge silhouette in ground colour
+    ctx.fillStyle='#04101a';ctx.beginPath();ctx.moveTo(0,H);
+    ridge.forEach(function(y,i){ctx.lineTo(i/(ridge.length-1)*W,y)});
+    ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+  }
+  var raf=0,last=0,vis=true;
+  var PACE=1; // 2026-12-10 Este: "way too fast". The fold terms had a stray x1000 (60 rad/s); now ~0.2 rad/s, one fold per ~30s. Lower PACE to slow further.
+  function loop(t){raf=requestAnimationFrame(loop);if(!vis||t-last<33)return;last=t;draw(t*PACE)}
+  function start(){setup();draw(0);if(!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}}
+  start();
+  var to;addEventListener('resize',function(){clearTimeout(to);to=setTimeout(start,120)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+})();
+</script>
+</body>
+</html>
