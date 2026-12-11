@@ -17,6 +17,7 @@
  * systemic (API change, mass rename) — report and fail instead of writing.
  */
 import { appendFileSync } from 'node:fs';
+import { pickRelease } from './version-truth-lib.mjs';
 
 const MCP_BASE = 'https://us-central1-project-626labs.cloudfunctions.net/mcp';
 const KEY = process.env.MCP_VERSION_TRUTH_KEY;
@@ -103,8 +104,24 @@ for (const p of linked) {
   repoProjectCount.set(full, (repoProjectCount.get(full) || 0) + 1);
 }
 
+// A shared repo's projects are told apart by releaseTagSuffix (see
+// version-truth-lib.mjs). Fetch it per project only where a repo is shared.
+const suffixOf = new Map();
+for (const p of linked) {
+  if (repoProjectCount.get(repoFullName(p.repoUrl)) < 2) continue;
+  try {
+    const detail = await mcp('manage_projects', { action: 'get', projectId: p.id });
+    suffixOf.set(p.id, detail?.releaseTagSuffix ?? '');
+  } catch (err) {
+    suffixOf.set(p.id, null); // unknown: the whole repo stays in the judgment lane
+    skips.push(`${p.name}: suffix lookup failed (${err.message})`);
+  }
+}
+
 for (const p of linked) {
   const full = repoFullName(p.repoUrl);
+  const siblings = linked.filter((q) => q !== p && repoFullName(q.repoUrl) === full);
+  if ([p, ...siblings].some((q) => suffixOf.get(q.id) === null)) continue;
   let releases;
   try {
     releases = await gh(`/repos/${full}/releases?per_page=30`);
@@ -116,31 +133,15 @@ for (const p of linked) {
     skips.push(`${p.name}: repo ${full} not found (rename? private?)`);
     continue;
   }
-  const shipped = releases
-    .filter((r) => !r.draft && !r.prerelease)
-    .sort((a, b) => new Date(b.published_at) - new Date(a.published_at))[0];
-  if (!shipped) {
-    skips.push(`${p.name}: no shipped (non-prerelease) releases — left alone`);
+  const pick = pickRelease(releases, {
+    suffix: suffixOf.get(p.id) ?? p.releaseTagSuffix ?? '',
+    siblingSuffixes: siblings.length ? siblings.map((q) => suffixOf.get(q.id)) : null,
+  });
+  if (pick.skip) {
+    skips.push(`${p.name}: ${pick.skip}`);
     continue;
   }
-
-  // Judgment guards (keystone: latest_tag vs version splits take judgment):
-  // 1. Product-prefixed tags (vibe-test-v0.2.3) in multi-product repos are a
-  //    PLUGIN's version, not the project's. Report, never write.
-  if (!/^v?\d/.test(shipped.tag_name)) {
-    skips.push(
-      `${p.name}: latest release tag is product-prefixed (${shipped.tag_name}) — judgment lane, not auto-corrected`
-    );
-    continue;
-  }
-  // 2. One repo feeding several dashboard projects (QuizShow x4, platform
-  //    splits) cannot give every project the same version. Report only.
-  if (repoProjectCount.get(full) > 1) {
-    skips.push(
-      `${p.name}: repo ${full} is shared by ${repoProjectCount.get(full)} projects — judgment lane, not auto-corrected`
-    );
-    continue;
-  }
+  const shipped = { tag_name: pick.tag };
 
   const liveNum = numericVersion(shipped.tag_name);
   const storedNum = numericVersion(p.version);
@@ -150,9 +151,9 @@ for (const p of linked) {
   }
   if (liveNum === storedNum) continue;
 
-  // Branch-scoped links track a branch, not the repo's releases — e.g.
-  // Sanduhr (macOS) pins the mac-native branch at 0.1.0 while main ships the
-  // Windows v3.1.0 releases. Only fetched for drift candidates (cheap).
+  // Branch-scoped links track a branch, not the repo's releases, so a
+  // project linked to a non-default branch is never corrected. Only fetched
+  // for drift candidates (cheap).
   try {
     const detail = await mcp('manage_projects', { action: 'get', projectId: p.id });
     const linkBranch = detail?.githubRepo?.branch;

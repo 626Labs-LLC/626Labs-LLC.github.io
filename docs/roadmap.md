@@ -28,6 +28,8 @@ Now.
 
 ### 1. The privacy page cannot fall behind a Store release silently (S)
 
+**Shipped 2026-12-11 in #362.**
+
 - Apply #359 (RoRoRo 1.44.0.0, the client-log read) when 1.44 publishes, in the same pass as the
   first RoRoRo "What's next" card moving to "What it does" (Roadmap Now 1 ships in 1.44).
 - Pin every `privacy-<app>` anchor with a test (`privacy-rororo`, `-rbx15`, `-rtclickpng`,
@@ -39,6 +41,10 @@ Why now: the Store reviewer reads the hosted page. A paragraph that lands after 
 a policy that does not describe the app it ships with.
 
 ### 2. Release review sees what shipped on the Store (S)
+
+**Shipped 2026-12-11.** RTClickPng `v0.1.3` is cut and the page is reviewed against it. The
+Sanduhr skip turned out to be the shared-repo guard, not the branch check: both projects link
+`main`. The bot now follows each project's `releaseTagSuffix` (`scripts/version-truth-lib.mjs`).
 
 - Cut Right Click to PNG's GitHub `v0.1.3` release (live on the Store since 12-10 21:14 UTC, no
   GitHub release), then move its page marker. Closes the `[pollinator]` App extensions task.
