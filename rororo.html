@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="release-reviewed" content="estevanhernandez-stack-ed/ROROROblox@v1.42.1.0" />
+<meta name="release-reviewed" content="estevanhernandez-stack-ed/ROROROblox@v1.43.1.0" />
 <title>RoRoRo — multi-launcher for Roblox · 626Labs</title>
 <meta name="description" content="Run multiple Roblox clients side by side, each signed in as a different saved account. Native on Windows and macOS, plugin-extensible, free. An independent third-party tool — not affiliated with Roblox Corporation." />
 <link rel="canonical" href="https://626labs.dev/rororo.html" />
@@ -926,7 +926,7 @@ brew install --cask rororo</code>
       <div class="feature">
         <div class="key">19 · LANGUAGES</div>
         <h3>Speaks your language</h3>
-        <p>The whole app — screens and messages alike — in French, German, Russian, Portuguese (Brazil), Polish, or Spanish. Follows your Windows language, or pick one in Settings and it switches instantly. The launch trailer below speaks all six too.</p>
+        <p>The whole app — screens and messages alike — in French, German, Russian, Portuguese (Brazil), Polish, Spanish, Turkish or Indonesian, the last two since 1.43. Follows your Windows language, or pick one in Settings and it switches instantly. The launch trailer below speaks the first six.</p>
       </div>
       <div class="feature">
         <div class="key">20 · AUTO-REJOIN</div>
@@ -936,12 +936,12 @@ brew install --cask rororo</code>
       <div class="feature">
         <div class="key">21 · KNOWN ISSUES</div>
         <h3>When it&#x27;s Roblox, not RoRoRo</h3>
-        <p>Known Roblox issues lists problems in Roblox itself: what happens, what to do, and a button to the RoRoRo feature that helps. The list is signed and updates without an app update, and nothing about you is sent to fetch it. Since 1.41, one line at the top of the main window shows the most pressing of: a serious known issue, a problem Roblox reports on its status page, or a Roblox update waiting. The status page is hosted by Status.io, and RoRoRo sends it nothing about you. When nothing is wrong, the line takes no space, and one switch in Settings turns off the status read and the player counts.</p>
+        <p>Known Roblox issues lists problems in Roblox itself: what happens, what to do, and a button to the RoRoRo feature that helps. The list is signed and updates without an app update, and nothing about you is sent to fetch it. Since 1.41, one line at the top of the main window shows the most pressing of: a serious known issue, a problem Roblox reports on its status page, or a Roblox update waiting. The status page is hosted by Status.io, and RoRoRo sends it nothing about you. When nothing is wrong, the line takes no space, and one switch in Settings turns off the status read and the player counts. Since 1.43.1, when Roblox's own client refuses the sign-in on your PC (Error Code: 403), the line says so, and one button resets Roblox's saved sign-in and launches again, while the games you have open keep running. A setting, off until you turn it on, runs that reset by itself when no game is open.</p>
       </div>
       <div class="feature">
         <div class="key">22 · ITS OWN WINDOW</div>
         <h3>Every launch in its own window</h3>
-        <p>Roblox keeps a small helper in the tray after a game closes and hands the next launch to it. Since 1.42, while another Roblox game is running, RoRoRo leaves the helper Roblox names alone and follows that account's launch into it, so it opens in its own named window and stays on its row. Any other leftover background Roblox with no window closes on its own after two minutes, and a game, or an account still loading, is never touched. Since 1.42.1, if that helper would run a different account's launch, RoRoRo holds the launch and the line at the top of the window says which account to launch first; if a launch still crashes at start, the line says which accounts' windows to close when it can tell, or to close every Roblox window. RoRoRo also asks Windows to bring it back if it closes unexpectedly or the Store updates it (after a crash, only while Windows Error Reporting is on, as it is by default), and picks the open games back up without waiting on a dialog. Since 1.38, the next start after a crash says so, with a button to Diagnostics, where you can save a support bundle. Nothing is sent unless you send it.</p>
+        <p>Roblox keeps a small helper in the tray after a game closes and hands the next launch to it. Since 1.43, every launch Roblox hands to that helper gets a fresh one first, started for the account you picked, so it opens in its own named window and stays on its row. That launch takes about four seconds longer. Any other leftover background Roblox with no window closes on its own after two minutes, and a game, or an account still loading, is never touched. If RoRoRo can't set up the fresh helper, it holds the launch and the line at the top of the window says so; if a launch still crashes at start, the line says which accounts' windows to close when it can tell, or to close every Roblox window. RoRoRo also asks Windows to bring it back if it closes unexpectedly or the Store updates it (after a crash, only while Windows Error Reporting is on, as it is by default), and picks the open games back up without waiting on a dialog, keeping the helper those games rely on. Since 1.38, the next start after a crash says so, with a button to Diagnostics, where you can save a support bundle. Nothing is sent unless you send it.</p>
       </div>
       <div class="feature">
         <div class="key">23 · ACCOUNT AT A GLANCE</div>
