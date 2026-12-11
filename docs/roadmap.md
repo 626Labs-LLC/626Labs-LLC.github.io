@@ -2,8 +2,8 @@
 
 Drafted 2026-12-11 on `main` at `dfdf4a4`. A forward plan, not a record: the git log and the
 dashboard decisions say what shipped, `CLAUDE.md` says how the site works. This file says what
-comes next and in what order. **Draft until Este ratifies the Now list.** Once ratified, each Now
-item becomes a dashboard task named "Roadmap Now N".
+comes next and in what order. **Este ratified the Now list on 2026-12-11 as written: all five,
+in this order.** Each is a dashboard task named "Roadmap Now N".
 
 Sizes: **S** is a day or less, **M** is a few sessions, **L** is its own project.
 
@@ -135,7 +135,6 @@ existing blocks fit. Gate: the product's roadmap is ratified and public.
 
 ## Open calls (Este's)
 
-- **Ratify Now:** keep, cut or reorder the five.
 - **Which install number the site quotes.** Partner Center's campaign panel (451, by hand, dated),
   the API's `campaignsWindow` (50 conversions, internal trend line only), or GitHub `installers`.
   Recommendation: Partner Center's, quoted by hand with a date; the API field stays internal.
