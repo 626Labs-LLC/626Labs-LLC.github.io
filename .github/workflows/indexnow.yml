@@ -1,0 +1,94 @@
+name: IndexNow
+
+# Pushes changed pages to Bing (and the other IndexNow engines) so they crawl
+# them now instead of on their own schedule. scripts/indexnow.py does the work;
+# this file only decides WHICH commit range to read. Never commits.
+#
+# Four triggers, one per way a page reaches main:
+#   - push: a person's commit. Range = the push itself (before..sha).
+#   - workflow_run: a bot that renders pages finished. Bot commits use
+#     GITHUB_TOKEN, which starts no push run, so this is the only way to hear
+#     about them. Range = the commit that started the bot..main's tip now.
+#   - schedule: daily safety net for anything the two above missed (a dropped
+#     run, a bot not listed below). Range = the last 25 hours; resubmitting a
+#     page already sent is harmless.
+#   - workflow_dispatch: `all` sends every sitemap URL; `dry_run` lists and
+#     sends nothing.
+# The key file (<key>.txt at the repo root) is public by design: no secret.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+  workflow_run:
+    workflows: ['Rebuild hub', 'Rotate theme', 'Refresh Plugin Versions']
+    types: [completed]
+  schedule:
+    - cron: '30 9 * * *'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every URL in sitemap.xml'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'List the URLs, send nothing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Pick the commit range
+        id: range
+        env:
+          EVENT: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          ALL: ${{ inputs.all }}
+        run: |
+          set -euo pipefail
+          case "$EVENT" in
+            push)         base="$PUSH_BEFORE" ;;
+            workflow_run) base="$RUN_SHA" ;;
+            schedule)     base="$(git rev-list -1 --before='25 hours ago' HEAD)" ;;
+            workflow_dispatch)
+              if [ "$ALL" = "true" ]; then base=""; else base="$(git rev-list -1 --before='25 hours ago' HEAD)"; fi ;;
+            *)            base="" ;;
+          esac
+          # An unknown base (first commit, force-pushed history, empty window)
+          # sends the whole sitemap rather than nothing.
+          if [ -n "$base" ] && ! git cat-file -e "$base^{commit}" 2>/dev/null; then base=""; fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "range: ${base:-<whole sitemap>}..$(git rev-parse --short HEAD)"
+
+      - name: Submit changed pages
+        env:
+          BASE: ${{ steps.range.outputs.base }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "$BASE" ]; then args+=(--since "$BASE"); else args+=(--all); fi
+          if [ "${DRY_RUN:-false}" = "true" ]; then args+=(--dry-run); fi
+          python scripts/indexnow.py "${args[@]}"
