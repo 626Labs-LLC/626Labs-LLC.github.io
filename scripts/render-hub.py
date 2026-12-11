@@ -556,7 +556,7 @@ def render_install(p: dict) -> str:
         return ""
     return f"""\
         <div class="install">
-          <span class="label">Install in Claude Code</span>
+          <span class="label">{esc(p.get("installLabel") or "Install in Claude Code")}</span>
           <code><span class="prompt">&gt;</span>{esc(install)}</code>
         </div>"""
 

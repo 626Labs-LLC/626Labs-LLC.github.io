@@ -1401,6 +1401,338 @@
       "screenshots": []
     },
     {
+      "id": "code-wrap",
+      "title": "Code-Wrap",
+      "tagline": "Your year in code, Wrapped style.",
+      "description": "One command turns the Claude Code, Codex, Gemini CLI and Antigravity logs and the git history already on your machine into story cards: hours with your agents, lines shipped, peak hour, longest streak, top projects and an archetype. Export them as PNGs or a vertical video. Runs on 127.0.0.1 only, nothing is uploaded, and project names stay hidden on exports until you tick them.",
+      "tags": [
+        {
+          "label": "CLI",
+          "tone": "cyan"
+        },
+        {
+          "label": "year in review",
+          "tone": "magenta"
+        },
+        {
+          "label": "local only",
+          "tone": "cyan"
+        },
+        {
+          "label": "Live",
+          "tone": "live"
+        }
+      ],
+      "status": "live",
+      "repo": "estevanhernandez-stack-ed/code-wrap",
+      "npm": "@626labs/code-wrap",
+      "install": "npx @626labs/code-wrap",
+      "installLabel": "Run it in a terminal",
+      "storeUrl": null,
+      "productPage": "/code-wrap/",
+      "banner": "assets/thumb-code-wrap.png",
+      "meta": "npx · Node 20.11+ · runs locally",
+      "screenshots": [],
+      "pageSpec": {
+        "meta": {
+          "title": "Code-Wrap · your year in code, Wrapped style · 626Labs",
+          "description": "Code-Wrap reads the Claude Code, Codex, Gemini CLI and Antigravity logs and the git history already on your machine, then plays your year back as story cards you can export as PNGs or a vertical video. Runs locally. Nothing is uploaded.",
+          "ogTitle": "Code-Wrap: your year in code, Wrapped style",
+          "ogDescription": "One command turns your agent logs and git history into story cards: hours, lines shipped, peak hour, longest streak, top projects, an archetype. Runs on your machine, nothing uploaded.",
+          "ogImage": "/assets/code-wrap/og-code-wrap.png"
+        },
+        "releaseReviewed": [
+          "estevanhernandez-stack-ed/code-wrap@v0.1.0"
+        ],
+        "nav": [
+          {
+            "label": "The lab",
+            "href": "/",
+            "hideSm": true
+          },
+          {
+            "label": "Source",
+            "href": "https://github.com/estevanhernandez-stack-ed/code-wrap",
+            "hideSm": true
+          },
+          {
+            "label": "Run it",
+            "href": "#get-code-wrap",
+            "cta": true
+          }
+        ],
+        "sections": [
+          {
+            "type": "hero",
+            "eyebrow": "Command line · Node 20.11+ · runs on your machine",
+            "title": "Your year in code.",
+            "titleAccent": "Wrapped.",
+            "dek": "<b>Code-Wrap</b> reads the agent logs and git history already on your machine, then plays your year back as story cards: hours with your agents, lines shipped, your peak hour, your longest streak, your top projects. Export the cards as PNGs or a vertical video and share them.",
+            "fine": "One command: <code>npx @626labs/code-wrap</code>. No account, no key, no config. Nothing leaves your machine.",
+            "strip": [
+              {
+                "key": "Latest",
+                "value": "v0.1.0"
+              },
+              {
+                "key": "Needs",
+                "value": "Node 20.11+"
+              },
+              {
+                "key": "License",
+                "value": "MIT"
+              },
+              {
+                "key": "Price",
+                "value": "Free"
+              }
+            ],
+            "get": {
+              "id": "get-code-wrap",
+              "label": "Run Code-Wrap",
+              "links": [
+                {
+                  "label": "npx @626labs/code-wrap",
+                  "href": "#install",
+                  "primary": true
+                },
+                {
+                  "label": "Source on GitHub",
+                  "href": "https://github.com/estevanhernandez-stack-ed/code-wrap"
+                }
+              ]
+            }
+          },
+          {
+            "type": "section",
+            "eyebrow": "How it works",
+            "heading": "One command, then your year",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "n": "1",
+                    "text": "<strong>Run it.</strong> <code>npx @626labs/code-wrap</code> finds Claude Code, Codex, Gemini CLI, Antigravity and your git repos on its own."
+                  },
+                  {
+                    "n": "2",
+                    "text": "<strong>Watch your year.</strong> Your browser opens on a local page. Step through the cards with the arrow keys or the buttons."
+                  },
+                  {
+                    "n": "3",
+                    "text": "<strong>Export.</strong> Pick which project names to show (none, by default), then save the cards as PNGs or a video."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "eyebrow": "The cards",
+            "heading": "Your year, one card at a time",
+            "blocks": [
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "Hours, lines and tokens. What you shipped. Your clock and peak hour, your busiest day, your longest streak with every active day shown. Your agents and models, token burn, top projects, the project that took over a month, and an archetype to close. Every card is 1080 by 1920, ready for a story."
+                ]
+              },
+              {
+                "type": "gallery",
+                "align": "start",
+                "items": [
+                  {
+                    "src": "/assets/screenshots/code-wrap/1797000000000-card-01-year.png",
+                    "alt": "Code-Wrap's opening card: 425 hours with an agent, 27k lines shipped, 108.7M tokens",
+                    "caption": "Your year"
+                  },
+                  {
+                    "src": "/assets/screenshots/code-wrap/1797000001000-card-03-clock.png",
+                    "alt": "A clock card with a dial of hours and 11 PM marked as the peak hour",
+                    "caption": "Your clock"
+                  },
+                  {
+                    "src": "/assets/screenshots/code-wrap/1797000002000-card-05-streak.png",
+                    "alt": "A streak card: 29 days in a row, with a calendar grid of active days from May 18 to June 15",
+                    "caption": "Longest streak"
+                  },
+                  {
+                    "src": "/assets/screenshots/code-wrap/1797000003000-card-06-agents.png",
+                    "alt": "An agents card: 70% of hours with Claude Code, then Codex and Antigravity, with bars",
+                    "caption": "Your agents"
+                  },
+                  {
+                    "src": "/assets/screenshots/code-wrap/1797000004000-card-09-projects.png",
+                    "alt": "A top projects card listing five projects by hours; the third reads a work project",
+                    "caption": "Top projects, work walled off"
+                  },
+                  {
+                    "src": "/assets/screenshots/code-wrap/1797000005000-card-10-takeover.png",
+                    "alt": "A card naming the project that took over March: 60% of the month's hours",
+                    "caption": "The project that took over"
+                  },
+                  {
+                    "src": "/assets/screenshots/code-wrap/1797000006000-card-11-archetype.png",
+                    "alt": "The closing archetype card: You are a Night Shift Architect, 54% of hours between 9 PM and 4 AM",
+                    "caption": "Your archetype"
+                  },
+                  {
+                    "src": "/assets/screenshots/code-wrap/1797000007000-card-12-share.png",
+                    "alt": "The share card: My 2026 in code, with hours, lines, tokens and day streak in a grid",
+                    "caption": "The one you share"
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "label": "Sample data",
+                "text": "These cards come from the invented report Code-Wrap's own tests render. Yours read your year."
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "eyebrow": "What it reads",
+            "heading": "What's already on your machine",
+            "blocks": [
+              {
+                "type": "features",
+                "columns": 3,
+                "items": [
+                  {
+                    "key": "CLAUDE CODE",
+                    "title": "Transcripts and prompt history",
+                    "body": "Turns, tokens and edits from <code>~/.claude/projects</code>, plus <code>history.jsonl</code>, so days whose transcripts were deleted still count. Extra config folders too."
+                  },
+                  {
+                    "key": "CODEX · GEMINI CLI",
+                    "title": "The other agents",
+                    "body": "Codex sessions, Gemini CLI chats and Antigravity conversations, each with turns and tokens. A session splits at 30 minute gaps."
+                  },
+                  {
+                    "key": "GIT",
+                    "title": "Your commits, the whole year",
+                    "body": "Commits under your emails, merged pull requests and tags. Lockfiles, generated files and giant commits stay out of the line counts. Git covers the full year even when agent logs don't."
+                  }
+                ]
+              },
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "Optional extras: a Sanduhr vault fills in token usage from before the agents' own logs begin, and <code>collect</code> plus <code>merge</code> combine several machines into one report. Every card says how far back its source reaches, so a card never claims a year it doesn't have."
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "eyebrow": "Do this today",
+            "heading": "Keep next year's Wrapped whole",
+            "blocks": [
+              {
+                "type": "callout",
+                "label": "One setting",
+                "text": "Claude Code deletes transcripts after 30 days unless you tell it not to, so your first Wrapped may only see a month of Claude history. Add <code>{ \"cleanupPeriodDays\": 3650 }</code> to <code>~/.claude/settings.json</code> today. Git history always covers the whole year."
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "eyebrow": "Your data stays put",
+            "heading": "It reads. It doesn't send.",
+            "blocks": [
+              {
+                "type": "trust",
+                "rows": [
+                  {
+                    "label": "Local",
+                    "title": "Served on 127.0.0.1 only",
+                    "body": "No upload, no telemetry, no account. The page runs on your machine and nowhere else."
+                  },
+                  {
+                    "label": "Read-only",
+                    "title": "Your logs and repos stay as they are",
+                    "body": "Every reader only reads. A malformed line is skipped and counted, never fatal."
+                  },
+                  {
+                    "label": "Names",
+                    "title": "Hidden until you tick them",
+                    "body": "Project names are masked in the files Code-Wrap writes, and every export opens on a \"Before you share\" review with names hidden. Tick the ones you want to show."
+                  },
+                  {
+                    "label": "Work",
+                    "title": "Employer work, walled off",
+                    "body": "Tag a folder or an agent config as work and it reads \"a work project\" in your personal report, or tag it excluded and it is never read. Separate personal and work reports when you want them."
+                  },
+                  {
+                    "label": "Opt-in",
+                    "title": "Two extras touch the network, on your keys",
+                    "body": "A narrated video sends each card's stats line, never a project name, to ElevenLabs with your own key. <code>reach</code> reads your own Microsoft Store and Search Console numbers with your credentials. Both stay off until you set them up."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "id": "install",
+            "eyebrow": "Run it",
+            "heading": "Two ways to run it",
+            "blocks": [
+              {
+                "type": "install",
+                "items": [
+                  {
+                    "pill": "Quickest",
+                    "plat": "Windows · macOS · Linux · Node 20.11+",
+                    "title": "Run it once",
+                    "body": "npx fetches the package and runs it. Your browser opens on this year; pass <code>--year 2025</code> for another.",
+                    "code": "npx @626labs/code-wrap",
+                    "href": "https://www.npmjs.com/package/@626labs/code-wrap",
+                    "label": "Open on npm",
+                    "track": "npm-install"
+                  },
+                  {
+                    "plat": "Windows · macOS · Linux · Node 20.11+",
+                    "title": "Keep it around",
+                    "body": "Install it once, then run <code>code-wrap</code> any time. <code>code-wrap sources</code> shows what it found and how far back each source goes.",
+                    "code": "npm install -g @626labs/code-wrap",
+                    "href": "https://github.com/estevanhernandez-stack-ed/code-wrap",
+                    "label": "Read the README",
+                    "track": "github-readme"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "blocks": [
+              {
+                "type": "cta",
+                "text": "Ran it and something looks off? Ask in the 626Labs Discord. Este reads every post in #issues and usually answers the same day.",
+                "label": "Join the Discord",
+                "href": "@community.discordInvite",
+                "external": true,
+                "track": "discord-join"
+              }
+            ]
+          }
+        ],
+        "footer": {
+          "label": "626Labs · Code-Wrap",
+          "disclaimer": "\"Claude\" and \"Claude Code\" are trademarks of Anthropic PBC, \"Codex\" of OpenAI, \"Antigravity\" of Google LLC, used here to name the tools whose logs Code-Wrap reads. Code-Wrap is not affiliated with or endorsed by any of them.",
+          "links": [
+            {
+              "label": "Privacy",
+              "href": "privacy.html#privacy-code-wrap"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "celestia-3",
       "title": "Celestia 3",
       "tagline": "NASA-grade astrology AI.",

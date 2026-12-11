@@ -1340,3 +1340,14 @@ def test_contact_row_with_empty_reference_is_dropped():
     out = render_hub.render_contact(_contact_with_invite_row(), site)
     assert "626Labs Discord" not in out
     assert 'href=""' not in out
+
+
+def test_install_line_defaults_to_claude_code_and_takes_an_installLabel():
+    """The install line was written for plugins; Code-Wrap (2026-12-10) is an
+    npx CLI, and "Install in Claude Code" above `npx @626labs/code-wrap` is
+    false. A product names its own label; plugins keep the default."""
+    plugin = render_hub.render_install({"install": "/plugin install vibe-doc"})
+    assert "Install in Claude Code" in plugin
+    cli = render_hub.render_install({"install": "npx @626labs/code-wrap", "installLabel": "Run it"})
+    assert '<span class="label">Run it</span>' in cli
+    assert "Claude Code" not in cli
