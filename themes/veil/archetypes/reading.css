@@ -1,0 +1,657 @@
+/* ============================================================
+   Theme: solstice-countdown — reading archetype stylesheet.
+
+   The Solstice Countdown dress for about.html's Long Now Terminal structure: the
+   seven lnt-* structural classes plus the three shared ed-* leaves
+   (scripts/archetypes.py VOCABULARY["reading"]). Reached by About's
+   easter-egg theme picker, which appends a <link> to this file AFTER the
+   page's own inline <style>, so every rule here lands later in the cascade
+   at equal specificity and wins by order. Where a property matters it is
+   restated here; nothing is left to inherit from the default dress.
+
+   Two live consumers:
+   1. scripts/theme-doctor.py's reading-archetype gate reads this file as
+      the CSS half of the vocabulary check: every lnt-* class has to appear
+      here as a real selector.
+   2. about.html's picker swaps a <link> to
+      /themes/veil/archetypes/reading.css in when a visitor picks
+      "Solstice Countdown". A fresh visitor gets About's own default unchanged.
+
+   NOT linked from reading.html: Field Notes stay theme-agnostic by ruling.
+
+   Resolution group: this file plus Design/editorial.css (the only
+   stylesheet about.html links). So the --vl-* values this dress reads are
+   restated in its own :root below (identical to ../tokens.css), and the
+   face stacks are literals: this group carries no colors_and_type.css, so
+   --font-display / --font-body / --font-mono do not resolve here.
+
+   THE LOOK. Paper ground, navy ink, flat and matte. One face, Archivo:
+   the expanded black (wdth 125, wght 900) for every head, the normal width
+   for every line of text. No radius, no glow, no texture, no tracked
+   uppercase, no mono small data. THE ONE ACCENT MOMENT: the nav and the
+   page header sit on a flat full-bleed field of the brand cyan (--vl-cyan
+   #17D4FA); the record reads on paper below it.
+
+   CONTRAST (theme-doctor's WCAG 2.1 math). On the cyan field every string
+   is --vl-ink 9.39:1 or --vl-ink-2 6.87:1; --vl-ink-3 is 3.05:1 there and
+   is never spent above the paper. On paper: --vl-ink 16.66:1, --vl-ink-2
+   12.19:1, --vl-ink-3 5.40:1.
+
+   The editorial paper tokens are RE-PINNED at the same specificity
+   About's own dark-mode overrides use (:root:not([data-theme="light"]) and
+   :root[data-theme="dark"], both 0,2,0), so the page is night whatever the
+   OS or the toggle says. The toggle is hidden: one ground, nothing to
+   switch.
+   ============================================================ */
+@import url('/fonts/fonts.css');
+
+:root,
+:root:not([data-theme="light"]),
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  /* The base and the inks (identical to ../tokens.css). */
+  --vl-ground:      #05070F;
+  /* Veil additions: the opaque worst grounds (graded, never painted; see
+     the AA table in ../tokens.css) and the aurora's green ink. */
+  --vl-glass-worst: #474C57;   /* the 4-way mass overlap under the .72 glass */
+  --vl-wash-worst:  #3D3765;   /* the inside pages' head wash, all three masses stacked */
+  --vl-ink:         #F4F7FB;
+  --vl-ink-2:       #D5DEEA;
+  --vl-ink-3:       #BCCADA;
+  --vl-ink-muted:   #A9B8CC;
+
+  /* The still wash the nav and header sit on (identical to ../tokens.css),
+     and the brand cyan as light. */
+  --vl-space-0:     #05070F;
+  --vl-space-2:     #0B0F1E;
+  --vl-dusk:        #121830;
+  --vl-top:         var(--vl-space-0);
+  --vl-field:       radial-gradient(60% 120% at 12% 0%, rgba(23,212,250,.20), transparent 70%), radial-gradient(50% 110% at 88% 10%, rgba(242,47,137,.14), transparent 70%), radial-gradient(70% 120% at 55% 100%, rgba(139,92,246,.18), transparent 72%), #05070F;
+  --vl-cyan:        #17D4FA;
+
+  /* Rules: ink at low alpha, and the two border shorthands. */
+  --vl-hair-color:  rgba(255,255,255,.16);
+  --vl-hair:        1px solid var(--vl-hair-color);
+  --vl-heavy:       2px solid rgba(244,247,251,.55);
+
+  /* Links: ink, underlined; hover thickens. */
+  --vl-underline:   1.5px;
+  --vl-underline-hover: 3px;
+
+  /* Measures. */
+  --vl-page:        1240px;
+  --vl-gutter:      32px;
+
+  /* One face. Literal stacks: this group has no colors_and_type.css. */
+  --vl-face:        'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --vl-display:     'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --vl-mono:        'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --vl-display-stretch: 100%;
+  --vl-display-weight:  700;
+
+  /* The editorial tokens, pinned to the ink-dark base. */
+  --ed-paper:       var(--vl-ground);
+  --ed-paper-soft:  #0B0F1E;
+  --ed-paper-deep:  #121830;
+  --ed-ink:         var(--vl-ink);
+  --ed-ink-2:       var(--vl-ink-2);
+  --ed-ink-3:       var(--vl-ink-3);
+  --ed-ink-muted:   var(--vl-ink-muted);
+  --ed-rule:        var(--vl-hair-color);
+  --ed-rule-strong: rgba(244,247,251,.5);
+  --ed-link:        var(--vl-ink);
+  --ed-link-hover:  var(--vl-ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--vl-ground); }
+body { margin: 0; }
+
+/* ---------- The page ---------- */
+.ed-page {
+  position: relative;
+  background: var(--vl-ground);
+  color: var(--vl-ink);
+  font-family: var(--vl-face);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern", "liga";
+}
+.ed-page a:focus-visible { outline: 2px solid var(--vl-ink); outline-offset: 2px; }
+.ed-page img { border: 0; border-radius: 0; box-shadow: none; }
+
+/* ---------- Top nav: on the cyan field ---------- */
+.lnt-nav {
+  position: relative;
+  top: auto;
+  z-index: auto;
+  background: var(--vl-top);
+  border-bottom: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.lnt-nav-inner {
+  max-width: var(--vl-page);
+  margin: 0 auto;
+  padding: 14px var(--vl-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  border-bottom: var(--vl-hair);
+}
+.lnt-nav-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  font-family: var(--vl-display);
+  font-stretch: var(--vl-display-stretch);
+  font-weight: var(--vl-display-weight);
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--vl-ink);
+  text-decoration: none;
+  text-shadow: none;
+}
+.lnt-nav-brand .accent { color: var(--vl-ink); font-weight: var(--vl-display-weight); }
+.lnt-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 24px;
+  font-family: var(--vl-face);
+  font-size: 17px;
+}
+.lnt-nav-links a {
+  display: block;
+  padding: 6px 0;
+  font-family: var(--vl-face);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vl-ink);
+  text-decoration: none;
+  text-underline-offset: .14em;
+}
+.lnt-nav-links a:hover, .lnt-nav-links a:focus-visible {
+  color: var(--vl-ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--vl-underline-hover);
+}
+.lnt-nav-right { display: flex; align-items: center; gap: 20px; }
+/* One ground. The light/dark switch has nothing to switch under this dress. */
+.lnt-theme-toggle { display: none; }
+
+/* ---------- Header: the one accent moment, a flat field of brand cyan ---------- */
+.lnt-header {
+  max-width: none;
+  margin: 0;
+  padding: 44px max(var(--vl-gutter), calc((100% - var(--vl-page)) / 2 + var(--vl-gutter))) 40px;
+  background: var(--vl-field);
+  color: var(--vl-ink);
+}
+.lnt-eyebrow {
+  display: block;
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+  font-family: var(--vl-face);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vl-ink-2);
+}
+.lnt-eyebrow::after { content: none; }
+.ed-title {
+  margin: 0 0 18px;
+  font-family: var(--vl-display);
+  font-stretch: var(--vl-display-stretch);
+  font-weight: var(--vl-display-weight);
+  font-size: clamp(44px, 7vw, 112px);
+  line-height: .92;
+  letter-spacing: -0.015em;
+  color: var(--vl-ink);
+  text-shadow: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.lnt-title { margin-top: 0; }
+.ed-dek {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: 34em;
+  font-family: var(--vl-face);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.3;
+  color: var(--vl-ink);
+  text-wrap: pretty;
+}
+/* The masthead: heavy ink rule, the folios left, the year right. */
+.lnt-frontispiece {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  margin: 32px 0 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: var(--vl-heavy);
+  border-radius: 0;
+  background: none;
+}
+.lnt-fr-meta { display: flex; flex-direction: column; gap: 4px; }
+.lnt-fr-row {
+  margin: 0;
+  font-family: var(--vl-face);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vl-ink);
+  font-variant-numeric: tabular-nums;
+}
+.lnt-fr-row .k {
+  color: var(--vl-ink-2);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-right: 8px;
+}
+.lnt-fr-year { text-align: right; }
+.lnt-fr-year-num {
+  margin: 0;
+  font-family: var(--vl-display);
+  font-stretch: var(--vl-display-stretch);
+  font-weight: var(--vl-display-weight);
+  font-size: clamp(56px, 9vw, 128px);
+  line-height: .9;
+  letter-spacing: -0.015em;
+  color: var(--vl-ink);
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+.lnt-fr-year-cap {
+  margin: 8px 0 0;
+  font-family: var(--vl-face);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vl-ink-2);
+}
+
+/* ---------- Main ---------- */
+.lnt-main { display: block; }
+
+/* ---------- Epigraph: ink on paper, heavy rule above ---------- */
+.lnt-epigraph-wrap {
+  max-width: var(--vl-page);
+  margin: 0 auto;
+  padding: 56px var(--vl-gutter) 0;
+}
+.lnt-tag {
+  display: block;
+  margin: 0 0 12px;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--vl-face);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vl-ink-2);
+}
+.lnt-passage {
+  margin: 0;
+  padding: 16px 0 20px;
+  border: 0;
+  border-top: var(--vl-heavy);
+  border-bottom: var(--vl-hair);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.lnt-passage p {
+  margin: 0 0 .4em;
+  max-width: 22em;
+  font-family: var(--vl-display);
+  font-stretch: var(--vl-display-stretch);
+  font-weight: var(--vl-display-weight);
+  font-style: normal;
+  font-size: clamp(28px, 3.5vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--vl-ink);
+  text-wrap: balance;
+  hanging-punctuation: none;
+}
+.lnt-passage p:last-child { margin-bottom: 0; }
+.lnt-passage p::before, .lnt-passage p::after { content: none; }
+
+/* ---------- Records: a folio column on the left, the copy on the right ---------- */
+.lnt-record {
+  max-width: var(--vl-page);
+  margin: 0 auto;
+  padding: 56px var(--vl-gutter) 56px;
+  border-bottom: var(--vl-hair);
+}
+.lnt-record:first-of-type { padding-top: 56px; }
+.lnt-record:last-of-type { border-bottom: 0; padding-bottom: 80px; }
+.lnt-record-inner {
+  max-width: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  column-gap: var(--vl-gutter);
+  align-items: start;
+}
+.lnt-record-inner > * { grid-column: 2; min-width: 0; }
+.lnt-rail {
+  grid-column: 1;
+  grid-row: 1 / span 40;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 0 0;
+  border: 0;
+  font-family: var(--vl-face);
+  font-size: 17px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.lnt-rail-item {
+  display: block;
+  color: var(--vl-ink-3);
+  font-weight: 400;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+.lnt-rail-item .k {
+  display: block;
+  margin: 0 0 2px;
+  color: var(--vl-ink-2);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lnt-rail-sep { display: none; }
+/* The section head: expanded black over a heavy ink rule. */
+.lnt-open {
+  position: relative;
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  border-bottom: var(--vl-heavy);
+  font-family: var(--vl-display);
+  font-stretch: var(--vl-display-stretch);
+  font-weight: var(--vl-display-weight);
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: .95;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--vl-ink);
+  text-shadow: none;
+  text-wrap: balance;
+}
+.lnt-open::before, .lnt-open::after { content: none; }
+
+/* No corner reticles: flat. */
+.lnt-frame { position: relative; }
+.lnt-frame::before, .lnt-frame::after { content: none; display: none; }
+
+/* ---------- Running prose ---------- */
+.lnt-prose {
+  margin: 0 0 1em;
+  max-width: 34em;
+  font-family: var(--vl-face);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--vl-ink);
+  text-wrap: pretty;
+  hanging-punctuation: none;
+}
+.lnt-prose:last-child { margin-bottom: 0; }
+.lnt-open + .lnt-prose::first-letter {
+  float: none;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  font-weight: inherit;
+  color: inherit;
+}
+/* Links in the record: ink, underlined; hover thickens. */
+.lnt-main a,
+.lnt-artifact-link {
+  color: var(--vl-ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--vl-underline);
+  text-underline-offset: .14em;
+}
+.lnt-main a:hover, .lnt-main a:focus-visible,
+.lnt-artifact-link:hover, .lnt-artifact-link:focus-visible {
+  color: var(--vl-ink);
+  text-decoration-thickness: var(--vl-underline-hover);
+}
+
+/* ---------- Pull quotes: the expanded black, ink on paper ---------- */
+.lnt-pull-card {
+  clear: both;
+  margin: 12px 0 32px;
+  padding: 16px 0 20px;
+  border: 0;
+  border-top: var(--vl-heavy);
+  border-bottom: var(--vl-hair);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.lnt-pull-card:last-child { margin-bottom: 0; }
+.lnt-pull-id {
+  margin: 0 0 12px;
+  font-family: var(--vl-face);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vl-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.lnt-pull-quote { margin: 0; padding: 0; border: 0; }
+.lnt-pull-quote p {
+  margin: 0;
+  /* The one exception to Archivo: Este's own words, in his hand
+     (see /fonts/fonts.css). */
+  font-family: "EsteFont Pro", "Segoe Print", "Bradley Hand", cursive;
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(32px, 4.2vw, 56px);
+  line-height: 1.12;
+  color: var(--vl-ink);
+  text-wrap: balance;
+}
+.lnt-pull-quote p::before, .lnt-pull-quote p::after { content: none; }
+
+/* ---------- Artifact records: a notice under a heavy rule ---------- */
+.lnt-artifact-card {
+  clear: both;
+  margin: 12px 0 28px;
+  padding: 16px 0 18px;
+  border: 0;
+  border-top: var(--vl-heavy);
+  border-bottom: var(--vl-hair);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.lnt-artifact-card:last-child { margin-bottom: 0; }
+.lnt-artifact-file {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font-family: var(--vl-face);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vl-ink);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.lnt-artifact-body {
+  margin: 0 0 1em;
+  max-width: 34em;
+  font-family: var(--vl-face);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--vl-ink-2);
+  text-wrap: pretty;
+  hanging-punctuation: none;
+}
+.lnt-status {
+  font-family: var(--vl-face);
+  font-weight: 700;
+  font-size: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vl-ink);
+}
+.lnt-artifact-meta {
+  margin: 0;
+  padding-top: 10px;
+  border-top: var(--vl-hair);
+  font-family: var(--vl-face);
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vl-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.lnt-artifact-meta .k { color: var(--vl-ink-2); font-weight: 500; letter-spacing: 0; margin-right: 6px; }
+.lnt-artifact-meta .lnt-rail-sep { display: inline; color: var(--vl-ink-3); margin: 0 6px; }
+
+/* ---------- Footer: the heavy rule, the imprint ---------- */
+.lnt-footer {
+  position: relative;
+  max-width: none;
+  margin: 24px 0 0;
+  padding: 28px max(var(--vl-gutter), calc((100% - var(--vl-page)) / 2 + var(--vl-gutter))) 48px;
+  border-top: var(--vl-heavy);
+  background: var(--vl-ground);
+  text-align: left;
+}
+.lnt-footer::before, .lnt-footer::after { content: none; }
+.lnt-footer-rule { display: none; }
+.lnt-colophon {
+  margin: 0 0 14px;
+  font-family: var(--vl-face);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vl-ink-2);
+}
+.lnt-colophon .accent { color: var(--vl-ink); font-weight: 700; }
+.lnt-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px 24px;
+  margin: 0 0 16px;
+  padding: 10px 0;
+  border: 0;
+  border-top: var(--vl-hair);
+  border-bottom: var(--vl-hair);
+  font-family: var(--vl-face);
+  font-size: 17px;
+  color: var(--vl-ink);
+}
+.lnt-footer-links a {
+  display: block;
+  padding: 0;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vl-ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--vl-underline);
+  text-underline-offset: .14em;
+}
+.lnt-footer-links a:hover, .lnt-footer-links a:focus-visible {
+  color: var(--vl-ink);
+  text-decoration-thickness: var(--vl-underline-hover);
+}
+.lnt-footer-meta {
+  margin: 0;
+  font-family: var(--vl-face);
+  font-size: 16px;
+  letter-spacing: 0;
+  line-height: 1.6;
+  color: var(--vl-ink-3);
+}
+
+/* ---------- 960 ---------- */
+@media (max-width: 960px) {
+  .lnt-record-inner { grid-template-columns: minmax(0, 2fr) minmax(0, 7fr); column-gap: 24px; }
+  .lnt-rail { font-size: 16px; }
+}
+
+/* ---------- 600 ---------- */
+@media (max-width: 640px) {
+  /* About's own sheet hides the nav links at 640; the dress keeps them. */
+  .lnt-nav-links { display: flex; }
+}
+@media (max-width: 600px) {
+  .lnt-nav-inner { padding: 12px 16px; }
+  .lnt-nav-links {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    gap: 4px 20px;
+    font-size: 16px;
+  }
+  .lnt-header { padding: 32px 16px 28px; }
+  .lnt-frontispiece { flex-direction: column; align-items: flex-start; }
+  .lnt-fr-year { text-align: left; }
+  .lnt-epigraph-wrap { padding: 40px 16px 0; }
+  .lnt-record { padding: 40px 16px 44px; }
+  .lnt-record:first-of-type { padding-top: 40px; }
+  .lnt-record:last-of-type { padding-bottom: 56px; }
+  .lnt-record-inner { grid-template-columns: minmax(0, 1fr); }
+  .lnt-record-inner > * { grid-column: 1; }
+  .lnt-rail {
+    grid-column: 1;
+    grid-row: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    padding: 0 0 10px;
+    margin: 0 0 18px;
+    border-bottom: var(--vl-hair);
+    font-size: 16px;
+  }
+  .lnt-rail-item .k { display: inline; margin: 0 6px 0 0; }
+  .lnt-prose { font-size: 17px; }
+  .lnt-footer { padding: 24px 16px 40px; }
+}

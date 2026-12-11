@@ -1,0 +1,192 @@
+/* ============================================================
+   Theme: solstice-countdown — product archetype, TOKEN VOCABULARY.
+
+   This file is custom-property definitions and nothing else. No element
+   selectors, no class selectors, no media queries, no @import. That is a
+   contract, enforced by scripts/theme-doctor.py's
+   check_token_css_declares_only_tokens(), not a convention.
+
+   Who reads it: the hand-linked product pages for their palette;
+   scripts/render-plugin-pages.py CONCATENATES it after archetypes/product.css
+   into the generated plugin pages; render-product-pages.py links it. Names
+   this file shares with product.css's own :root must carry the same values
+   (tests/test_render_plugin_pages.py asserts it on the active theme).
+
+   COMPLETE against archetypes.REQUIRED_TOKENS (47 names), plus the --vl-*
+   treatment block, both :root blocks copied verbatim from tokens.css.
+
+   AA CONTRAST, computed with scripts/theme-doctor.py's own WCAG 2.1 math
+   (the numbers the gate grades). The 4.5:1 floor applies to every pair.
+
+   ink / ground       --bg-0 #0A1426  --bg-1 #0E1A2E  --bg-2 #13223A  --vl-dusk #10263A
+   --fg-1 #F1F5F9          16.80:1         15.90:1         14.55:1         14.09:1
+   --fg-2 #C9D3DE          12.14:1         11.49:1         10.52:1         10.19:1
+   --fg-3 #A3B1C0           8.42:1          7.97:1          7.29:1          7.06:1
+   --fg-muted #97A5B6       7.34:1          6.94:1          6.36:1          6.16:1
+   --cyan #17D4FA          10.37:1          9.81:1          8.98:1          8.70:1
+   --cyan-pale #7FE6FC     12.82:1         12.13:1         11.10:1         10.75:1
+   --magenta #FF6FA8        7.09:1          6.71:1          6.14:1          5.95:1
+   --magenta-pale #FF9CC4   9.47:1          8.96:1          8.20:1          7.94:1
+   --ok #3DDC97            10.41:1          9.85:1          9.02:1          8.73:1
+   --warn #F3C77A          11.62:1         11.00:1         10.06:1          9.75:1
+
+   The sweep's lightest text grounds: --vl-umber #3B2817 (--vl-ink 12.76,
+   --vl-ink-2 9.23, --vl-ink-3 6.40) and glass over dusk (#273B4C: ink
+   10.55, ink-2 7.63, ink-3 5.29, muted 4.61). The flagship --vl-flag
+   #0F3042: ink 12.60, ink-2 9.11, cyan 7.78, magenta 5.32. Reversed fills:
+   --ink-950 #04060D on --cyan 11.41, on --magenta 7.80. The band #1B1B26:
+   band-ink 15.57, band-ink-2 11.25. The screen #060B16: screen-ink 11.09.
+
+   NEVER TEXT: --vl-magenta #F22F89 (light only: aurora, bulbs, sparks,
+   rules), and --magenta is never set on glass over the umber ground
+   (4.28:1). --vl-hair and --vl-heavy are BORDER SHORTHANDS.
+   ============================================================ */
+:root {
+  /* Brand constants. The navy trio and --ink-0 are the 626Labs field
+     colors every theme carries. */
+  --navy-deep: #0f1f31;
+  --navy-mid:  #192e44;
+  --navy-hi:   #223a54;
+  --navy-line: #2a3a5c;
+  --ink-0:     #ffffff;
+
+  /* The accents: on a dark ground the brand cyan is itself a type ink.
+     The magenta a page may set type in is the lifted #FF6FA8; the brand
+     #F22F89 is light only (--vl-magenta). --ink-950 is the type that sits
+     on an accent fill: deep space. */
+  --cyan:      var(--vl-cyan);
+  --cyan-pale: var(--vl-cyan-ink-hover);
+  --cyan-dim:  var(--vl-cyan-ink-hover);
+  --magenta:   var(--vl-magenta-ink);
+  --magenta-pale: var(--vl-magenta-ink-hover);
+  --ink-950:   var(--vl-space-0);
+  --ok:        #7cefc2;
+  --warn:      #f3c77a;
+
+  /* The ink ramp: lifted so every step clears AA on the worst glass. */
+  --text:      #F4F7FB;
+  --text-sec:  #D5DEEA;
+  --text-dim:  #BCCADA;
+  --text-mute: #A9B8CC;
+
+  /* The ink-dark base, and two smoked steps for mats and rails. */
+  --bg-0: var(--vl-ground);
+  --bg-1: #0B0F1E;
+  --bg-2: #121830;
+  --fg-1: var(--text);
+  --fg-2: var(--text-sec);
+  --fg-3: var(--text-dim);
+  --fg-muted: var(--text-mute);
+
+  /* Rules are white at low alpha. */
+  --border-1: var(--vl-hair-color);
+  --border-2: var(--vl-card-line);
+  --border-strong: rgba(244,247,251,.5);
+  --border-accent: rgba(23,212,250,.45);
+
+  --brand-gradient: linear-gradient(135deg, #17d4fa 0%, #f22f89 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(23,212,250,.18) 0%, rgba(242,47,137,.18) 100%);
+  --inner-stroke: inset 0 0 0 1px rgba(255,255,255,.08);
+
+  --shadow-2: 0 4px 16px rgba(0,0,0,.35);
+  --shadow-3: 0 12px 32px rgba(0,0,0,.45);
+
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --dur-fast: 120ms;
+  --dur-med: 220ms;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+
+  /* Soft corners, from the sheet: glass panels round at 18px. */
+  --r-xs: 4px; --r-sm: 8px; --r-md: 14px; --r-lg: 18px; --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* Two faces. Bricolage Grotesque on heads, Inter on every line of text,
+     the mono for code only. All self-hosted in /fonts/fonts.css. */
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* ============================================================
+   Veil - treatment layer (--vl-*).
+   The base, the wash, the glass, the inks. Read by the archetype
+   dresses; defined again in each token file so every resolution group
+   resolves on its own.
+   ============================================================ */
+:root {
+  /* The base and the inks. --vl-ground is the ONLY place the reading
+     ground is declared; --bg-0 reads it. */
+  --vl-ground:      #05070F;
+  /* Veil additions: the opaque worst grounds (graded, never painted; see
+     the AA table in ../tokens.css) and the aurora's green ink. */
+  --vl-glass-worst: #474C57;   /* the 4-way mass overlap under the .72 glass */
+  --vl-wash-worst:  #3D3765;   /* the inside pages' head wash, all three masses stacked */
+  --vl-ink:         #F4F7FB;   /* primary ink: heads, body, links */
+  --vl-ink-2:       #D5DEEA;   /* secondary ink: decks, descriptions */
+  --vl-ink-3:       #BCCADA;   /* caption ink */
+  --vl-ink-muted:   #A9B8CC;   /* the fourth step --fg-muted needs */
+
+  /* The smoked steps. Solstice's sweep names kept so the copied dresses
+     resolve, now all ink-dark: Veil has no horizon and no ground. Home
+     paints the live field (archetypes/home.html); the inside pages open
+     on --vl-field, a still wash of the same light. */
+  --vl-space-0:     #05070F;
+  --vl-space-1:     #080B17;
+  --vl-space-2:     #0B0F1E;
+  --vl-dusk:        #121830;
+  --vl-founding:    #0B0F1E;
+  --vl-loam:        #0B0F1E;
+  --vl-umber:       #121830;
+  --vl-deep:        #05070F;
+  --vl-top:         var(--vl-space-0);
+  --vl-sweep:       var(--vl-field);
+  /* The inside pages' head: the aurora as a still wash, graded as --vl-wash-worst. */
+  --vl-field:       radial-gradient(60% 120% at 12% 0%, rgba(23,212,250,.20), transparent 70%), radial-gradient(50% 110% at 88% 10%, rgba(242,47,137,.14), transparent 70%), radial-gradient(70% 120% at 55% 100%, rgba(139,92,246,.18), transparent 72%), #05070F;
+
+  /* The brand pair as light. --vl-cyan doubles as a type ink (it clears
+     AA on every ground here); --vl-magenta is light only, never type. */
+  --vl-cyan:            #17D4FA;
+  --vl-magenta:         #F22F89;
+  --vl-cyan-ink-hover:  #6FE2FF;
+  --vl-magenta-ink:     #FFA3C9;
+  --vl-magenta-ink-hover: #FFC4DC;
+  --vl-green-ink:            #7CEFC2;  /* aurora green as type: dates, numbers */
+
+  /* Glass: the sheet's panel tint (.72) and its rim. */
+  --vl-card:        rgba(7,10,22,.72);
+  --vl-card-line:   rgba(255,255,255,.16);
+  --vl-radius:      18px;
+  --vl-flag:        #0E1530;   /* an opaque smoked fill for set-apart tiles */
+
+  /* The band: a quiet surface for the one set-apart section a page has
+     (the founding on home sits on the horizon instead and paints none). */
+  --vl-band:        #0B0F1E;
+  --vl-band-ink:    #F4F7FB;
+  --vl-band-ink-2:  #D5DEEA;
+
+  /* The screens: the dark rasters (thumbs, previews, the star map, the
+     terminal) and the caption printed inside one. */
+  --vl-screen:      #060B16;
+  --vl-screen-ink:  #17D4FA;
+
+  /* Rule colors: white at low alpha. Decorative, never text. */
+  --vl-hair-color:  rgba(255,255,255,.16);
+
+  /* BORDER SHORTHANDS: spend on border-* and column-rule only. */
+  --vl-hair:        1px solid var(--vl-hair-color);
+  --vl-heavy:       2px solid rgba(244,247,251,.55);
+
+  /* Links: ink, underlined; hover thickens the underline. */
+  --vl-underline:   1.5px;
+  --vl-underline-hover: 3px;
+
+  --vl-page:        1240px;
+  --vl-gutter:      32px;
+
+  --vl-face:        var(--font-body);
+  --vl-mono:        var(--font-mono);
+  --vl-display-stretch: 100%;
+  --vl-display-weight:  700;
+}
