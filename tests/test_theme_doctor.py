@@ -1448,6 +1448,68 @@ def test_a_nameless_theme_fails_main_only_once_it_is_registered(monkeypatch, tmp
     assert 'carries no non-empty "name"' in out, out
 
 
+# --- every imprint a theme hardcodes prints its own name --------------------
+
+
+def test_every_registered_theme_imprints_its_own_name():
+    for slug in _registered_theme_slugs():
+        tdir = ROOT / "themes" / slug
+        meta = json.loads((tdir / "theme.json").read_text(encoding="utf-8"))
+        assert td.check_imprint_names_the_theme(tdir, meta) == [], slug
+
+
+def test_the_check_finds_all_three_imprints_a_theme_hardcodes():
+    # Proof it is not passing by finding nothing: Veil hardcodes the name in
+    # the home wayfinding, the home footer imprint and utility.css.
+    tdir = ROOT / "themes" / "veil"
+    hits = []
+    for f in sorted((tdir / "archetypes").glob("*.html")) + sorted(tdir.glob("**/*.css")):
+        text = td._IMPRINT_COMMENT_RE.sub("", f.read_text(encoding="utf-8"))
+        hits += [(f.name, m.group("name").strip()) for m in td._IMPRINT_RE.finditer(text)]
+    assert hits == [("home.html", "Veil"), ("home.html", "Veil"), ("utility.css", "Veil")], hits
+
+
+def test_a_copied_imprint_fails_and_a_lineage_comment_does_not(tmp_path):
+    tdir = tmp_path / "copied"
+    (tdir / "archetypes").mkdir(parents=True)
+    meta = {"name": "New Month"}
+    home = (
+        "<!-- Built on Old Month's home dress. Theme: Old Month -->\n"
+        '<p class="wayfinding">Theme: New Month &middot; this site changes monthly</p>\n'
+        '<p id="imprint"><span class="k">Theme:</span> New Month <span class="sep">\u00b7</span></p>\n'
+    )
+    (tdir / "archetypes" / "home.html").write_text(home, encoding="utf-8")
+    css = '/* Theme: Old Month, kept for history */\n.f::after { content: "Theme: New Month \\00B7  see all themes"; }\n'
+    (tdir / "archetypes" / "utility.css").write_text(css, encoding="utf-8")
+    assert td.check_imprint_names_the_theme(tdir, meta) == []
+    # the copy-and-retokenize miss: last month's name left in the dress
+    (tdir / "archetypes" / "utility.css").write_text(css.replace('"Theme: New Month', '"Theme: Old Month'), encoding="utf-8")
+    errs = td.check_imprint_names_the_theme(tdir, meta)
+    assert len(errs) == 1 and "archetypes/utility.css" in errs[0] and "Old Month" in errs[0], errs
+    # a nameless theme is check_theme_names_itself's finding, not this one's
+    assert td.check_imprint_names_the_theme(tdir, {}) == []
+
+
+def test_a_copied_imprint_fails_main(monkeypatch, tmp_path, capsys):
+    tdir = tmp_path / "copied"
+    _make_complete_theme_dir(tdir)
+    meta = json.loads((tdir / "theme.json").read_text(encoding="utf-8"))
+    meta["name"] = "New Month"
+    (tdir / "theme.json").write_text(json.dumps(meta), encoding="utf-8")
+    monkeypatch.setattr(td.theme_registry, "theme_dir", lambda slug, root=None: tdir)
+    monkeypatch.setattr(td.subprocess, "run", _stub_main_kwargs(tmp_path))
+    monkeypatch.setattr(td.tempfile, "TemporaryDirectory",
+                        lambda **kw: _FakeTempDir(tmp_path))
+    assert td.main(["copied"]) == 0, capsys.readouterr().out
+    css = tdir / "archetypes" / "utility.css"
+    css.write_text(css.read_text(encoding="utf-8")
+                   + '\n.footer-inner::after { content: "Theme: Old Month \\00B7  see all themes"; }\n',
+                   encoding="utf-8")
+    rc = td.main(["copied"])
+    out = capsys.readouterr().out
+    assert rc == 1 and 'imprint prints "Theme: Old Month"' in out, out
+
+
 def test_a_theme_may_not_hardcode_another_themes_slug(tmp_path):
     # Copy-and-retokenize is the DOCUMENTED way to build a theme, and it
     # leaves `/themes/<original-slug>/` behind in every hardcoded link.
