@@ -1,5 +1,5 @@
 /* ============================================================
-   Theme: solstice-countdown — utility archetype stylesheet.
+   Theme: veil - utility archetype stylesheet.
 
    press.html and privacy.html borrow 100 percent of their chrome from this
    file (the pages' own <style> dresses their content and overlaps this
@@ -16,35 +16,28 @@
    on paper that fallback is white under white line art. Defining it as
    --vl-screen makes the previews the theme's dark screens.
 
-   Dress half: Solstice Countdown's inside page, the paper edition of the bake-off
-   sheet. The ONE accent moment: nav.nav and header.page-hero sit on a flat
-   full-bleed field of the brand cyan (--vl-cyan), and the page reads on
-   paper below it. No sweep here; the sweep is the home shell's alone.
-   One face, Archivo: the expanded black (125% / 900) for the wordmark,
-   the page title and section heads, the normal width at 400/500 for every
-   line of text. Links are ink, underlined, and the hover thickens the
-   underline; the theme has no link color. Rules: hairlines in
-   --vl-hair, the heavy 2px ink rule over the footer. What slate carried
-   and this dress removed: the stone grain on body::before, the double
-   rules, the reversed folio tab, the serif italic accent, the drop cap,
-   the mono tracked eyebrow, nav and footer, the printer's color bar, and
-   the nav mark's gradient hexagon (the wordmark stands alone, as on the
-   sheet). Every slate selector is kept; the ones whose job is gone are
-   kept as explicit no-ops so the shape stays diffable month to month.
+   Dress half: Veil's inside page. nav.nav and header.page-hero sit on
+   --vl-field, the aurora held still over the base; the page reads on
+   --bg-0 below it. No live field and no glass here; both are the home
+   shell's alone. Bricolage Grotesque, bold, for the page title and section
+   heads, Inter for every line of text; the wordmark is Este's hand. Links
+   are ink, underlined, and the hover thickens the underline. Rules:
+   hairlines in --vl-hair, the heavy 2px ink rule over the footer. Every
+   slate selector is kept; the ones whose job is gone are kept as explicit
+   no-ops so the shape stays diffable month to month.
 
    AA CONTRAST, computed with scripts/theme-doctor.py's own WCAG 2.1 math.
-   On paper (--bg-0 #FFFFFF): --vl-ink 16.66:1, --vl-ink-2 12.19:1. On the
-   cyan field (--vl-cyan #17D4FA): --vl-ink 9.39:1, --vl-ink-2 6.87:1.
-   THE RULE THAT FOLLOWS: on the field, every string is --vl-ink or
-   --vl-ink-2. Never --vl-ink-3 there (3.05:1), never the accent inks
-   (--cyan, --magenta, --ok) and never paper. Below the field the full
-   tokens.css table applies.
+   On the base (--bg-0 #05070F): --vl-ink 18.72:1, --vl-ink-2 14.82:1. On
+   the head wash, graded at its brightest (--vl-wash-worst #3D3765):
+   --vl-ink 10.11, --vl-ink-2 8.00, --vl-ink-3 6.52, --vl-ink-muted 5.39,
+   --cyan 6.12. THE RULE THAT FOLLOWS: nothing on this page needs a
+   different ink above and below the wash. The full table is in
+   ../tokens.css.
 
-   SPENT AS TEXT by the pages' own <style>, all on paper: --cyan (the h2
+   SPENT AS TEXT by the pages' own <style>, all on the base: --cyan (the h2
    .num, .copy-btn, .dl-btn, .type-role), --cyan-pale (their hovers),
    --fg-3 (labels, specs), --ok and --magenta-pale (press.html's do/don't
-   heads). tokens.css already makes every one an AA ink on paper; this
-   dress puts none of them on the cyan field.
+   heads). tokens.css makes every one an AA ink on the base and on the wash.
 
    THE IMPRINT is generated content on .footer-inner::after, so it names
    the gallery in prose and cannot carry a link: these pages own their
@@ -173,7 +166,7 @@
   --vl-flag:        #0E1530;   /* an opaque smoked fill for set-apart tiles */
 
   /* The band: a quiet surface for the one set-apart section a page has
-     (the founding on home sits on the horizon instead and paints none). */
+     (on home every section is its own glass panel, so it paints none). */
   --vl-band:        #0B0F1E;
   --vl-band-ink:    #F4F7FB;
   --vl-band-ink-2:  #D5DEEA;
@@ -210,12 +203,11 @@
 }
 
 /* ============================================================
-   THE DRESS: press.html and privacy.html as Solstice Countdown's inside pages.
+   THE DRESS: press.html and privacy.html as Veil's inside pages.
 
-   Everything below spends only names the token block above defines.
-   Flat and matte: no radius, no glow, no texture, no gradient anywhere,
-   no tracked uppercase, no mono outside code. The brand cyan is spent in
-   exactly one place, the field under nav.nav and header.page-hero.
+   Everything below spends only names the token block above defines. The
+   aurora is spent in exactly one place, the still wash under nav.nav and
+   header.page-hero.
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg-0); }
@@ -292,7 +284,7 @@ nav.nav::after { content: none; }
   flex-wrap: wrap;
   gap: 10px 28px;
 }
-/* The wordmark: the expanded black, 28px, ink. press.html ships the
+/* The wordmark: Este's hand, 28px, ink. press.html ships the
    gradient hexagon mark in here; the sheet's wordmark stands alone. */
 .nav-brand {
   display: inline-flex;
@@ -405,7 +397,7 @@ h1.page-title {
 }
 /* Slate's folio tab. No furniture on the head here. */
 h1.page-title::before { content: none; }
-/* The accent words: the same expanded cut at book weight, ink. */
+/* The accent words: the display face at book weight, ink. */
 h1.page-title .accent {
   font-family: inherit;
   font-stretch: inherit;
@@ -441,7 +433,7 @@ h1.page-title .accent {
 }
 .page-meta .sep { margin: 0 8px; color: var(--vl-ink-2); }
 
-/* ========== Main: the page's own content, on paper ========== */
+/* ========== Main: the page's own content, on the base ========== */
 main {
   display: block;
   font-family: var(--vl-face);
@@ -519,7 +511,7 @@ footer::before { content: none; }
 /* The wayfinding imprint, under the meta and the links. Prose only:
    generated content cannot carry a link. */
 .footer-inner::after {
-  content: "Theme: Solstice Countdown \00B7  this site changes monthly \00B7  see all themes";
+  content: "Theme: Veil \00B7  this site changes monthly \00B7  see all themes";
   flex-basis: 100%;
   padding-top: 14px;
   border-top: var(--vl-hair);

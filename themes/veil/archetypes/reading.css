@@ -1,7 +1,7 @@
 /* ============================================================
-   Theme: solstice-countdown — reading archetype stylesheet.
+   Theme: veil - reading archetype stylesheet.
 
-   The Solstice Countdown dress for about.html's Long Now Terminal structure: the
+   The Veil dress for about.html's Long Now Terminal structure: the
    seven lnt-* structural classes plus the three shared ed-* leaves
    (scripts/archetypes.py VOCABULARY["reading"]). Reached by About's
    easter-egg theme picker, which appends a <link> to this file AFTER the
@@ -15,7 +15,7 @@
       here as a real selector.
    2. about.html's picker swaps a <link> to
       /themes/veil/archetypes/reading.css in when a visitor picks
-      "Solstice Countdown". A fresh visitor gets About's own default unchanged.
+      "Veil". A fresh visitor gets About's own default unchanged.
 
    NOT linked from reading.html: Field Notes stay theme-agnostic by ruling.
 
@@ -25,17 +25,15 @@
    face stacks are literals: this group carries no colors_and_type.css, so
    --font-display / --font-body / --font-mono do not resolve here.
 
-   THE LOOK. Paper ground, navy ink, flat and matte. One face, Archivo:
-   the expanded black (wdth 125, wght 900) for every head, the normal width
-   for every line of text. No radius, no glow, no texture, no tracked
-   uppercase, no mono small data. THE ONE ACCENT MOMENT: the nav and the
-   page header sit on a flat full-bleed field of the brand cyan (--vl-cyan
-   #17D4FA); the record reads on paper below it.
+   THE LOOK. The ink-dark base, light ink. Bricolage Grotesque, bold, for
+   every head, Inter for every line of text. THE ONE ACCENT MOMENT: the
+   nav and the page header sit on the aurora's still wash (--vl-field);
+   the record reads on the base below it.
 
-   CONTRAST (theme-doctor's WCAG 2.1 math). On the cyan field every string
-   is --vl-ink 9.39:1 or --vl-ink-2 6.87:1; --vl-ink-3 is 3.05:1 there and
-   is never spent above the paper. On paper: --vl-ink 16.66:1, --vl-ink-2
-   12.19:1, --vl-ink-3 5.40:1.
+   CONTRAST (theme-doctor's WCAG 2.1 math). On the wash, graded at its
+   brightest (--vl-wash-worst #3D3765): --vl-ink 10.11, --vl-ink-2 8.00,
+   --vl-ink-3 6.52, --vl-ink-muted 5.39. On the base: --vl-ink 18.72,
+   --vl-ink-2 14.82, --vl-ink-3 12.07.
 
    The editorial paper tokens are RE-PINNED at the same specificity
    About's own dark-mode overrides use (:root:not([data-theme="light"]) and
@@ -297,7 +295,7 @@ body { margin: 0; }
 /* ---------- Main ---------- */
 .lnt-main { display: block; }
 
-/* ---------- Epigraph: ink on paper, heavy rule above ---------- */
+/* ---------- Epigraph: ink on the base, heavy rule above ---------- */
 .lnt-epigraph-wrap {
   max-width: var(--vl-page);
   margin: 0 auto;
@@ -395,7 +393,7 @@ body { margin: 0; }
   letter-spacing: 0;
 }
 .lnt-rail-sep { display: none; }
-/* The section head: expanded black over a heavy ink rule. */
+/* The section head: the display face over a heavy ink rule. */
 .lnt-open {
   position: relative;
   margin: 0 0 24px;
@@ -453,7 +451,7 @@ body { margin: 0; }
   text-decoration-thickness: var(--vl-underline-hover);
 }
 
-/* ---------- Pull quotes: the expanded black, ink on paper ---------- */
+/* ---------- Pull quotes: Este's hand, ink on the base ---------- */
 .lnt-pull-card {
   clear: both;
   margin: 12px 0 32px;
@@ -479,7 +477,7 @@ body { margin: 0; }
 .lnt-pull-quote { margin: 0; padding: 0; border: 0; }
 .lnt-pull-quote p {
   margin: 0;
-  /* The one exception to Archivo: Este's own words, in his hand
+  /* The one exception to the two faces: Este's own words, in his hand
      (see /fonts/fonts.css). */
   font-family: "EsteFont Pro", "Segoe Print", "Bradley Hand", cursive;
   font-weight: 700;
