@@ -178,7 +178,7 @@
           "ogImage": "/assets/video/rororo/rororo-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/ROROROblox@v1.43.1.0"
+          "estevanhernandez-stack-ed/ROROROblox@v1.44.0.0"
         ],
         "clickTrack": {
           "prefix": "rororo-click/",
@@ -452,7 +452,7 @@
                   {
                     "key": "20 · AUTO-REJOIN",
                     "title": "Alts that drop out come back",
-                    "body": "Turn on Rejoin if it drops out for any alt. When its Roblox window is open but it has been out of the game for 3 minutes — an idle kick, a failed join, a verification page — RoRoRo closes it and joins again. At most 3 rejoins an hour, your Stop always wins, and it never answers Roblox's verification page for you."
+                    "body": "Turn on Rejoin if it drops out for any alt. When its Roblox window is open but it has been out of the game for 3 minutes — an idle kick, a failed join, a verification page — RoRoRo closes it and joins again. At most 3 rejoins an hour, your Stop always wins, and it never answers Roblox's verification page for you. Since 1.44, an account stopped at Roblox's human check is held instead of relaunched into it, until it joins a game again."
                   },
                   {
                     "key": "21 · KNOWN ISSUES",
@@ -468,6 +468,11 @@
                     "key": "23 · ACCOUNT AT A GLANCE",
                     "title": "Every account, at a glance",
                     "body": "Each row shows its Robux, a Plus badge, how many friends are online and a note you write yourself. Open an account for its recent games, favourites and private servers, and play any of them in one click. When an account can't launch, a badge says why (Session expired, Needs verification or Limited by Roblox) and one click starts the fix. Since 1.38, a launch that fails for another reason says which one, in your language: no internet, Roblox slow to answer, Roblox asking RoRoRo to slow down, or Roblox having trouble, each with what to do next. Since 1.42, RoRoRo stops asking Roblox about a refused account and checks back at growing gaps, up to once an hour. Since 1.42.1, an account Roblox keeps refusing says <b>Sign in again</b>, and Launch opens the sign-in. RoRoRo reads the facts from Roblox with that account's own login, about every ten minutes, and keeps them in the same encrypted file as your accounts. Streamer mode hides the numbers and the note."
+                  },
+                  {
+                    "key": "24 · WHY IT DIDN'T LAND",
+                    "title": "It says why an account didn't land",
+                    "body": "Since 1.44, when Roblox stops an account at its human check, the account's row says so within about 30 seconds and says where to clear it: the Roblox app on your phone. A disconnect shows Roblox's own code, a refused join or a lost connection says which, and History keeps the reason. The dropped-out alert says why too, and goes out when the check appears instead of when the window finally closes. While an account is stopped at a check, auto-rejoin, Launch multiple and plugins leave it alone; your own click on Launch still goes through. RoRoRo reads Roblox's own client log for this, read-only, and never clicks or types in the Roblox window."
                   }
                 ]
               }
@@ -733,11 +738,6 @@
               {
                 "type": "cards",
                 "items": [
-                  {
-                    "tag": "In progress",
-                    "title": "It says why an account didn't land",
-                    "body": "When a launch doesn't end in a game, the account's row names the reason: Roblox's human check, a refused join, a refused sign-in, an expired session, or a disconnect with Roblox's own code. The phone alert carries the same reason. It never relaunches into a human check."
-                  },
                   {
                     "tag": "In progress",
                     "title": "Help when Roblox breaks something",
