@@ -333,7 +333,7 @@
                   {
                     "tag": "PC games · Windows",
                     "title": "626 Mod Launcher",
-                    "body": "Turn mods on and off for Bethesda, Unreal, FromSoft, BepInEx and Stardew games. A disabled mod moves to a holding folder instead of being deleted, so every toggle is reversible. No ads, no telemetry, no account. <a href=\"mod-launcher-games.html\" data-track=\"lab-mod-launcher\">See the supported games</a>"
+                    "body": "Turn mods on and off for Bethesda, Unreal, FromSoft, BepInEx and Stardew games. A disabled mod moves to a holding folder instead of being deleted, so every toggle is reversible. No ads, no telemetry, no account. <a href=\"mod-launcher.html\" data-track=\"lab-mod-launcher\">See the launcher</a>"
                   },
                   {
                     "tag": "In your browser",
@@ -2238,13 +2238,13 @@
       "npm": null,
       "install": null,
       "storeUrl": "https://apps.microsoft.com/detail/9N53V6RRJK95?cid=site-home",
-      "productPage": "mod-launcher-games.html",
+      "productPage": "mod-launcher.html",
       "pageSpec": {
         "meta": {
-          "title": "Supported games · 626 Mod Launcher · 626Labs",
-          "description": "Every game the 626 Mod Launcher supports — engine-curated quick-pick setups and Nexus-identified titles, live from the signed game feed. Updates itself as curation lands.",
-          "ogTitle": "626 Mod Launcher — supported games",
-          "ogDescription": "The live list of games the 626 Mod Launcher supports, straight from the game feed. New games land without an app update.",
+          "title": "626 Mod Launcher · turn the mods on, hit Play · 626Labs",
+          "description": "A free Windows mod manager that also starts the game: drop a mod on the window, press Play, and it launches through Steam with your mods in place. Reversible toggles, mod identification, saves and loadouts. No telemetry.",
+          "ogTitle": "626 Mod Launcher: turn the mods on, hit Play",
+          "ogDescription": "A free Windows mod manager that starts the game for you, through Steam, with your mods in place. Every toggle reversible. Free on the Microsoft Store.",
           "ogImage": "/assets/video/mod-launcher/mod-launcher-launch-poster.jpg"
         },
         "releaseReviewed": [
@@ -2252,16 +2252,21 @@
         ],
         "nav": [
           {
-            "label": "GitHub",
+            "label": "The lab",
+            "href": "/",
+            "hideSm": true
+          },
+          {
+            "label": "Supported games",
+            "href": "mod-launcher-games.html"
+          },
+          {
+            "label": "Source",
             "href": "https://github.com/estevanhernandez-stack-ed/626-mod-launcher",
             "hideSm": true
           },
           {
-            "label": "Game feed",
-            "href": "https://github.com/estevanhernandez-stack-ed/626-game-manifest"
-          },
-          {
-            "label": "Get the launcher",
+            "label": "Get it",
             "href": "#get-launcher",
             "cta": true
           }
@@ -2269,24 +2274,38 @@
         "sections": [
           {
             "type": "hero",
-            "title": "Every game the launcher",
-            "titleAccent": "already knows",
-            "dek": "The 626 Mod Launcher ships with a signed game feed — engines, mod folders, Nexus identities — so supported games set up in a couple of clicks. This page reads the <b>same feed the app reads</b>, live. When a new game lands in curation, it shows up here and in the launcher without either one shipping an update.",
-            "fine": "loading the live list…",
-            "fineId": "hero-fine",
+            "eyebrow": "Windows 10 and 11 · mod manager",
+            "title": "Turn the mods on.",
+            "titleAccent": "Hit Play.",
+            "dek": "<b>626 Mod Launcher</b> is a free mod manager that starts the game for you. Point it at a game, drop a mod on the window and press <b>Play</b>: it launches the game through Steam with your mods in place, so the game runs the way you set it up. Every toggle is reversible, and a switch never deletes anything.",
+            "fine": "Native WinUI 3. Bethesda, Unreal, FromSoft, BepInEx, UE4SS, Stardew SMAPI and more. No telemetry, no account needed.",
+            "strip": [
+              {
+                "key": "Platform",
+                "value": "Windows 10 · 11"
+              },
+              {
+                "key": "License",
+                "value": "MIT"
+              },
+              {
+                "key": "Price",
+                "value": "Free"
+              }
+            ],
             "get": {
               "id": "get-launcher",
               "label": "Get 626 Mod Launcher",
               "links": [
                 {
-                  "label": "Microsoft Store",
+                  "label": "Get it from Microsoft Store",
                   "href": "https://apps.microsoft.com/detail/9N53V6RRJK95?cid=site-product",
                   "primary": true,
                   "store": true
                 },
                 {
-                  "label": "Direct download",
-                  "href": "https://github.com/estevanhernandez-stack-ed/626-mod-launcher/releases"
+                  "label": "Setup.exe on GitHub",
+                  "href": "https://github.com/estevanhernandez-stack-ed/626-mod-launcher/releases/latest"
                 }
               ]
             }
@@ -2297,60 +2316,226 @@
               {
                 "type": "nudge",
                 "title": "626 Mod Launcher",
-                "shareText": "626 Mod Launcher — reversible mod manager for Windows. Open on desktop.",
-                "text": "<b>On a phone?</b> The launcher installs on Windows. Save this page and open it on your desktop, both install paths are right below."
+                "shareText": "626 Mod Launcher: a free Windows mod manager that starts the game for you. Open on desktop.",
+                "text": "<b>On a phone?</b> The launcher installs on Windows. Save this page and open it on your desktop, both install paths are below."
               }
             ]
           },
           {
             "type": "section",
-            "heading": "See it run",
+            "eyebrow": "How it works",
+            "heading": "Add the game. Drop a mod. Play.",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "n": "1",
+                    "text": "<strong>Add the game.</strong> Quick add from Steam finds your games, and the engine, the mod folder and the saves are detected for you."
+                  },
+                  {
+                    "n": "2",
+                    "text": "<strong>Drop a mod.</strong> Drag a <code>.zip</code>, <code>.7z</code> or <code>.rar</code> onto the window. It works out which mod it is and puts the files where the mod loader expects them."
+                  },
+                  {
+                    "n": "3",
+                    "text": "<strong>Press Play.</strong> It starts the game through Steam, modded or clean, and tells you which one it launched."
+                  }
+                ]
+              },
+              {
+                "type": "showcase",
+                "wide": true,
+                "src": "assets/screenshots/mod-launcher/1796953304943-02-game-mods-view.png",
+                "alt": "626 Mod Launcher's mod list for Windrose: each mod with an on switch, its real name, author, source and download count, multiplayer-safe badges, and a Play modded (Steam) button at the top right. A banner says Steam updated the game since it was last modded."
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "eyebrow": "What it does",
+            "heading": "Built so the game still starts",
+            "blocks": [
+              {
+                "type": "features",
+                "columns": 3,
+                "items": [
+                  {
+                    "key": "01 · PLAY",
+                    "title": "Modded or clean, and it says which",
+                    "body": "<b>Play modded</b> starts the game through Steam with your exact set. <b>Play vanilla</b> steps every active loader aside for a clean run. The button says which one you're about to get, and the status line says what it launched."
+                  },
+                  {
+                    "key": "02 · REVERSIBLE",
+                    "title": "A switch never deletes",
+                    "body": "Turning a mod off moves its files to a holding folder beside the game. Turn it back on and it returns where it was. Every change is written atomically, so a power cut mid-toggle leaves your library intact."
+                  },
+                  {
+                    "key": "03 · INTAKE",
+                    "title": "It knows what you dropped",
+                    "body": "An archive or a loose folder is identified by its CurseForge fingerprint, then on Nexus, then by name. The row fills in the real name, the author, the download count and a link to the author's page."
+                  },
+                  {
+                    "key": "04 · LAST GOOD",
+                    "title": "Back to the setup that worked",
+                    "body": "If a mod loader didn't run on your last launch, a chip shows what changed since the last launch where every loader ran: what you turned on or off, what you removed, and whether the game updated. One click goes back to that setup."
+                  },
+                  {
+                    "key": "05 · ENGINES",
+                    "title": "Each engine, its own way",
+                    "body": "Bethesda plugins, Unreal pak folders and UE4SS Lua mods, FromSoft's Mod Engine 2, BepInEx and Stardew SMAPI, each switched on the way its loader expects. Loaders like Elden Mod Loader install through the same drop."
+                  },
+                  {
+                    "key": "06 · LOADOUTS",
+                    "title": "Multiplayer and solo sets",
+                    "body": "Flip between a multiplayer-safe set and a single-player set for the same game, or save named profiles, one per build you play."
+                  },
+                  {
+                    "key": "07 · SAVES",
+                    "title": "Saves, snapshotted",
+                    "body": "Snapshot your saves, back up on every launch, and clone between save types, like Vanilla, Seamless Co-op and Reforged for Elden Ring. Named backups are never pruned. World mods that live in the save folder install there."
+                  },
+                  {
+                    "key": "08 · GAME UPDATES",
+                    "title": "It notices when the game moves",
+                    "body": "When Steam updates a game you've modded, a banner says your mods may need rechecking. After a patch it won't put back an original from the older build, which wouldn't start: it tells you to verify the game in Steam instead."
+                  },
+                  {
+                    "key": "09 · CONFIG",
+                    "title": "Mod settings, in the app",
+                    "body": "Mods that ship as a DLL and an INI, like Seamless Co-op, get a pencil on their row: edit the INI in the app, and <b>Restore previous</b> rolls it back. UE4SS keybinds show their conflicts and remap the same way."
+                  },
+                  {
+                    "key": "10 · MOVING OVER",
+                    "title": "Coming from Vortex or MO2",
+                    "body": "Folders another tool manages show read-only with a badge and are never touched. Moving off that tool takes one click: the launcher sets the old marker aside, reversibly, and manages the folder from there."
+                  },
+                  {
+                    "key": "11 · THEMES",
+                    "title": "Make it yours",
+                    "body": "Seven built-in themes, or pick any image and it builds a theme from that image's colors, on your PC."
+                  },
+                  {
+                    "key": "12 · OPTIONAL",
+                    "title": "Claude in the passenger seat",
+                    "body": "Since 0.30, <b>Settings &rarr; Agent tool</b> lets Claude, or any app that speaks MCP, list your games and mods and make changes through the same checks the app uses. It runs on your PC only, logs every call, and stays off until you set it up."
+                  }
+                ]
+              },
+              {
+                "type": "gallery",
+                "align": "start",
+                "items": [
+                  {
+                    "src": "assets/screenshots/mod-launcher/1796953303943-01-library-home.png",
+                    "alt": "The launcher's library: a Jump back in row of game covers, then every game with its mod count, update and ban-risk badges and a Play button",
+                    "caption": "Your library · Play from the list"
+                  },
+                  {
+                    "src": "assets/screenshots/mod-launcher/1796953305943-05-add-game.png",
+                    "alt": "The Add a game dialog: Quick add from Steam lists detected games with their engines, games whose engine wasn't detected get a Set up button, and a Popular game picker sits below",
+                    "caption": "Add a game · quick add from Steam"
+                  },
+                  {
+                    "src": "assets/screenshots/mod-launcher/1796953906277-07-saves-snapshots.png",
+                    "alt": "The Save snapshots dialog over a mod list: the save folder, a label and Back up now, auto-backup before launch keeping 25, installed save mods, and a snapshot taken automatically before a restore",
+                    "caption": "Saves · snapshots before every restore"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "eyebrow": "See it run",
+            "heading": "Install a game, stack the mods, hit Play",
             "aside": "the launch cut",
             "blocks": [
               {
                 "type": "video",
                 "base": "assets/video/mod-launcher/mod-launcher-launch",
-                "caption": "Install a game, stack the mods, hit play · sound on · <a href=\"mod-launcher-trailer.html\">watch on its own page</a>"
+                "caption": "Sound on · <a href=\"mod-launcher-trailer.html\">watch on its own page</a>"
               }
             ]
           },
           {
             "type": "section",
+            "eyebrow": "Supported games",
+            "heading": "Every game it already knows",
             "blocks": [
               {
-                "type": "gameFeed",
-                "feed": "https://raw.githubusercontent.com/estevanhernandez-stack-ed/626-game-manifest/main/supported-games.json",
-                "loading": "Fetching the live game feed…",
-                "fallback": "The live list is momentarily unavailable — the games are fine, the fetch isn't. See the full list on <a href=\"https://github.com/estevanhernandez-stack-ed/626-game-manifest/blob/main/SUPPORTED-GAMES.md\">GitHub</a>.",
-                "featured": {
-                  "heading": "Featured",
-                  "aside": "quick-pick, ranked"
-                },
-                "curated": {
-                  "heading": "Engine-curated",
-                  "dek": "Quick-pick setup — the launcher already knows the engine and the mod folder. Add the game, drop a mod, play."
-                },
-                "nexus": {
-                  "heading": "Nexus-identified",
-                  "dek": "Known on Nexus Mods; the launcher detects the engine from the game folder at runtime. Everything still toggles reversibly."
-                },
-                "request": {
-                  "q": "Missing a game?",
-                  "d": "Request it with the facts you have — Steam ID, engine if you know it. Curation lands fast.",
-                  "links": [
-                    {
-                      "label": "Request a game",
-                      "href": "https://github.com/estevanhernandez-stack-ed/626-game-manifest/issues/new?template=game-request.yml",
-                      "primary": true
-                    },
-                    {
-                      "label": "Raw JSON",
-                      "href": "https://raw.githubusercontent.com/estevanhernandez-stack-ed/626-game-manifest/main/supported-games.json"
-                    }
-                  ]
-                },
-                "repo": "estevanhernandez-stack-ed/626-game-manifest",
-                "meterLabel": "the 626 game feed"
+                "type": "lead",
+                "paragraphs": [
+                  "A signed game feed tells the launcher each supported game's engine and mod folder, so those set up in a couple of clicks. A new game on an engine it already knows arrives without an app update. Anything else still works: the launcher detects the engine from the game's folder."
+                ]
+              },
+              {
+                "type": "cta",
+                "text": "The list reads the same feed the app reads, live.",
+                "label": "Browse supported games",
+                "href": "mod-launcher-games.html"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "eyebrow": "What it doesn't do",
+            "heading": "Honest about what it touches",
+            "blocks": [
+              {
+                "type": "trust",
+                "rows": [
+                  {
+                    "label": "Privacy",
+                    "title": "No telemetry",
+                    "body": "No analytics, no pings. By default it makes three kinds of calls: mod lookups through a CurseForge metadata proxy, the signed game feed on GitHub about once a day, and an update check. Nexus is opt-in, and you sign in with your Nexus account."
+                  },
+                  {
+                    "label": "Your game",
+                    "title": "It moves mod files, nothing else",
+                    "body": "It never patches, injects into or rewrites a game's executable, and it doesn't crack anything. It touches only the game folders you point it at."
+                  },
+                  {
+                    "label": "Anti-cheat",
+                    "title": "Ban-risk games ask first",
+                    "body": "On a game with anti-cheat that can ban, such as online EAC, BattlEye or GameGuard, turning a mod on warns you and waits for your OK. It never turns one on behind your back, and turning a mod off is always one click."
+                  },
+                  {
+                    "label": "The modders",
+                    "title": "Honor the builders",
+                    "body": "Every mod row links to its author's page, with downloads and endorsements. If a mod made your game more fun, tip the author, endorse it, say thanks where it counts."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "id": "install",
+            "eyebrow": "Install",
+            "heading": "Two ways to get it",
+            "blocks": [
+              {
+                "type": "install",
+                "items": [
+                  {
+                    "pill": "Recommended",
+                    "plat": "Windows 10 · 11",
+                    "title": "Microsoft Store",
+                    "body": "Signed by Microsoft, so no SmartScreen warning, and it updates through the Store. This is the sealed build: full mod management, minus the plugin loader and the anti-cheat toggle, which ship on the GitHub build. Quit the launcher before a Store update: Windows can't replace it while it runs.",
+                    "href": "https://apps.microsoft.com/detail/9N53V6RRJK95?cid=site-product",
+                    "label": "Open the Store listing",
+                    "track": "store-install"
+                  },
+                  {
+                    "plat": "Windows 10 · 11 · x64 and Arm64",
+                    "title": "Setup.exe from GitHub",
+                    "body": "The full build. It installs to your user profile and updates itself from GitHub. It isn't code-signed, so SmartScreen warns once: <b>More info</b>, then <b>Run anyway</b>.",
+                    "href": "https://github.com/estevanhernandez-stack-ed/626-mod-launcher/releases/latest",
+                    "label": "Open Releases",
+                    "track": "releases-install"
+                  }
+                ]
               }
             ]
           },
@@ -2362,14 +2547,28 @@
             "blocks": [
               {
                 "type": "reachMap",
+                "app": "9N53V6RRJK95",
                 "label": "626 Mod Launcher"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "blocks": [
+              {
+                "type": "cta",
+                "text": "Questions the page doesn't answer? Ask in the 626Labs Discord. Este reads every post in #issues and usually answers the same day.",
+                "label": "Join the Discord",
+                "href": "@community.discordInvite",
+                "external": true,
+                "track": "discord-join"
               }
             ]
           }
         ],
         "footer": {
           "label": "626Labs · 626 Mod Launcher",
-          "disclaimer": "Game names and cover art belong to their publishers. Covers served from Steam's public CDN.",
+          "disclaimer": "Game names belong to their publishers. 626 Mod Launcher is an independent tool, not affiliated with Valve, Nexus Mods, CurseForge or any game publisher.",
           "links": [
             {
               "label": "Privacy",
@@ -2378,7 +2577,7 @@
           ]
         }
       },
-      "productPageLabel": "Browse supported games",
+      "productPageLabel": "Open product page",
       "banner": "assets/thumb-mod-launcher.png",
       "meta": "Free on MS Store · Windows native",
       "screenshots": []
@@ -3421,6 +3620,152 @@
     }
   ],
   "pages": [
+    {
+      "id": "mod-launcher-games",
+      "title": "626 Mod Launcher",
+      "repo": "estevanhernandez-stack-ed/626-mod-launcher",
+      "productPage": "mod-launcher-games.html",
+      "pageSpec": {
+        "meta": {
+          "title": "Supported games · 626 Mod Launcher · 626Labs",
+          "description": "Every game the 626 Mod Launcher supports — engine-curated quick-pick setups and Nexus-identified titles, live from the signed game feed. Updates itself as curation lands.",
+          "ogTitle": "626 Mod Launcher — supported games",
+          "ogDescription": "The live list of games the 626 Mod Launcher supports, straight from the game feed. New games land without an app update.",
+          "ogImage": "/assets/video/mod-launcher/mod-launcher-launch-poster.jpg"
+        },
+        "releaseReviewed": [
+          "estevanhernandez-stack-ed/626-mod-launcher@v0.30.0"
+        ],
+        "nav": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/estevanhernandez-stack-ed/626-mod-launcher",
+            "hideSm": true
+          },
+          {
+            "label": "Game feed",
+            "href": "https://github.com/estevanhernandez-stack-ed/626-game-manifest"
+          },
+          {
+            "label": "Get the launcher",
+            "href": "#get-launcher",
+            "cta": true
+          }
+        ],
+        "sections": [
+          {
+            "type": "hero",
+            "title": "Every game the launcher",
+            "titleAccent": "already knows",
+            "dek": "The 626 Mod Launcher ships with a signed game feed — engines, mod folders, Nexus identities — so supported games set up in a couple of clicks. This page reads the <b>same feed the app reads</b>, live. When a new game lands in curation, it shows up here and in the launcher without either one shipping an update.",
+            "fine": "loading the live list…",
+            "fineId": "hero-fine",
+            "get": {
+              "id": "get-launcher",
+              "label": "Get 626 Mod Launcher",
+              "links": [
+                {
+                  "label": "Microsoft Store",
+                  "href": "https://apps.microsoft.com/detail/9N53V6RRJK95?cid=site-product",
+                  "primary": true,
+                  "store": true
+                },
+                {
+                  "label": "Direct download",
+                  "href": "https://github.com/estevanhernandez-stack-ed/626-mod-launcher/releases"
+                }
+              ]
+            }
+          },
+          {
+            "type": "section",
+            "blocks": [
+              {
+                "type": "nudge",
+                "title": "626 Mod Launcher",
+                "shareText": "626 Mod Launcher — reversible mod manager for Windows. Open on desktop.",
+                "text": "<b>On a phone?</b> The launcher installs on Windows. Save this page and open it on your desktop, both install paths are right below."
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "heading": "See it run",
+            "aside": "the launch cut",
+            "blocks": [
+              {
+                "type": "video",
+                "base": "assets/video/mod-launcher/mod-launcher-launch",
+                "caption": "Install a game, stack the mods, hit play · sound on · <a href=\"mod-launcher-trailer.html\">watch on its own page</a>"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "blocks": [
+              {
+                "type": "gameFeed",
+                "feed": "https://raw.githubusercontent.com/estevanhernandez-stack-ed/626-game-manifest/main/supported-games.json",
+                "loading": "Fetching the live game feed…",
+                "fallback": "The live list is momentarily unavailable — the games are fine, the fetch isn't. See the full list on <a href=\"https://github.com/estevanhernandez-stack-ed/626-game-manifest/blob/main/SUPPORTED-GAMES.md\">GitHub</a>.",
+                "featured": {
+                  "heading": "Featured",
+                  "aside": "quick-pick, ranked"
+                },
+                "curated": {
+                  "heading": "Engine-curated",
+                  "dek": "Quick-pick setup — the launcher already knows the engine and the mod folder. Add the game, drop a mod, play."
+                },
+                "nexus": {
+                  "heading": "Nexus-identified",
+                  "dek": "Known on Nexus Mods; the launcher detects the engine from the game folder at runtime. Everything still toggles reversibly."
+                },
+                "request": {
+                  "q": "Missing a game?",
+                  "d": "Request it with the facts you have — Steam ID, engine if you know it. Curation lands fast.",
+                  "links": [
+                    {
+                      "label": "Request a game",
+                      "href": "https://github.com/estevanhernandez-stack-ed/626-game-manifest/issues/new?template=game-request.yml",
+                      "primary": true
+                    },
+                    {
+                      "label": "Raw JSON",
+                      "href": "https://raw.githubusercontent.com/estevanhernandez-stack-ed/626-game-manifest/main/supported-games.json"
+                    }
+                  ]
+                },
+                "repo": "estevanhernandez-stack-ed/626-game-manifest",
+                "meterLabel": "the 626 game feed"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "heading": "Where it ended up",
+            "sub": "Every Microsoft Store install since launch, plotted by country. Dot area is proportional to install count.",
+            "aside": "Lifetime installs",
+            "blocks": [
+              {
+                "type": "reachMap",
+                "app": "9N53V6RRJK95",
+                "label": "626 Mod Launcher"
+              }
+            ]
+          }
+        ],
+        "footer": {
+          "label": "626Labs · 626 Mod Launcher",
+          "disclaimer": "Game names and cover art belong to their publishers. Covers served from Steam's public CDN.",
+          "links": [
+            {
+              "label": "Privacy",
+              "href": "privacy.html"
+            }
+          ]
+        }
+      }
+    },
     {
       "id": "rororo-plugins",
       "title": "RoRoRo",
