@@ -270,7 +270,7 @@
 
     <h2 id="store-apps"><span class="num">05</span>Desktop and Microsoft Store apps</h2>
     <p>
-      626Labs ships desktop apps through the Microsoft Store and GitHub Releases. They share one posture: they run on your device, they require no 626Labs account, they show no advertising, and none of them sends telemetry, analytics, or crash reports to 626Labs. One app, SnapSnip, keeps a diagnostic log that never leaves your machine; its subsection describes that log exactly. Uninstall behavior varies by app and install channel, so each subsection states what uninstall removes and what survives. Every app below answers the same five questions in the same order: what is collected, where data lives, what touches the network, which third parties are involved, and what removal looks like.
+      626Labs ships desktop apps through the Microsoft Store, GitHub Releases and npm. They share one posture: they run on your device, they require no 626Labs account, they show no advertising, and none of them sends telemetry, analytics, or crash reports to 626Labs. One app, SnapSnip, keeps a diagnostic log that never leaves your machine; its subsection describes that log exactly. Uninstall behavior varies by app and install channel, so each subsection states what uninstall removes and what survives. Every app below answers the same five questions in the same order: what is collected, where data lives, what touches the network, which third parties are involved, and what removal looks like.
     </p>
 
     <h3 id="privacy-rororo">RoRoRo (ROROROblox)</h3>
@@ -436,6 +436,23 @@
     </p>
     <p>
       <strong>Removal.</strong> Context-menu entries are registered declaratively through the app package, so Windows removes them at uninstall with no registry leftovers, and settings and the crash log both live in the package folder Windows deletes with the app. If you uninstalled version 0.1.1.0 or earlier without updating, <code>%LOCALAPPDATA%\RTClickPng.Settings.crash.log</code> may remain; delete it manually if it is present.
+    </p>
+
+    <h3 id="privacy-code-wrap">Code-Wrap</h3>
+    <p>
+      <strong>What is collected.</strong> Nothing is sent to 626Labs or anyone else. Code-Wrap reads files already on your computer: Claude Code transcripts and prompt history, Codex sessions, Gemini CLI chats, Antigravity conversations, the git history of your repos (commits under your own email addresses), and, if present, a Sanduhr vault or a decisions export you point it at. Every reader only reads; it never changes those files.
+    </p>
+    <p>
+      <strong>Where data lives.</strong> On your computer only. Config, the map of real project names, an optional map of work project names and the narration audio cache live in <code>~/.code-wrap/</code>. The default run keeps its events and report files in <code>~/.code-wrap/&lt;year&gt;/</code>; the <code>collect</code>, <code>crunch</code> and <code>reach</code> commands write where you point them. Personal project names are written as stand-ins in those files, and real names stay in <code>~/.code-wrap/names.json</code> on the machine that saw them. Exports (PNGs, a zip, a video) are saved where you choose.
+    </p>
+    <p>
+      <strong>What touches the network.</strong> By default, nothing: the report page is served on <code>127.0.0.1</code> only, its fonts are bundled, and there is no update check, telemetry or analytics. Two optional features call out, and only after you set them up. The narrated video sends each card's narration line, which holds statistics and never a project name, to ElevenLabs using your own API key. The <code>reach</code> command reads your own Microsoft Store install counts and Google Search Console clicks using your own credentials, which are held in memory and never written to disk. Running it through <code>npx</code> downloads the package from the npm registry, as any npm package does.
+    </p>
+    <p>
+      <strong>Third parties.</strong> None by default. ElevenLabs, Microsoft Partner Center and Google Search Console only when you configure them, under your own accounts and their own privacy policies.
+    </p>
+    <p>
+      <strong>Removal.</strong> Run <code>npm uninstall -g @626labs/code-wrap</code> if you installed it globally (a one-off <code>npx</code> run leaves only npm's own cache). Delete <code>~/.code-wrap/</code> and any events, report or export files you saved elsewhere. Nothing remains on any server, because nothing was sent to one.
     </p>
 
     <h2><span class="num">06</span>Children's privacy</h2>
