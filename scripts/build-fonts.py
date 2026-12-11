@@ -16,6 +16,12 @@ Run after changing any source TTF:
 Outputs fonts/*.woff2, consumed by fonts/fonts.css. Idempotent — re-running
 just rewrites the woff2 from current sources; an upstream fetch only happens
 when its TTF is absent. Needs fontTools + brotli.
+
+**It rewrites EVERY woff2, and some committed ones are subsets it can't
+reproduce.** This script converts whole TTFs; nothing here subsets. On
+2026-12-10 a run turned the committed 251KB Inter-Variable.woff2 into 350KB
+(fonts/README.md lists the subset glyph counts). After adding one family,
+stage only that family's files and `git checkout` the rest.
 """
 from __future__ import annotations
 
@@ -52,6 +58,13 @@ ARCHIVO_ITALIC_URL = "https://github.com/google/fonts/raw/main/ofl/archivo/Archi
 ARCHIVO_ROMAN_TTF = FONTS / "Archivo-Variable.ttf"
 ARCHIVO_ITALIC_TTF = FONTS / "Archivo-Italic-Variable.ttf"
 
+# Bricolage Grotesque (Mathieu Triay, SIL OFL), the Veil's display face
+# (2027-01). Three axes as google/fonts ships it: opsz 12-96, wdth 75-100,
+# wght 200-800. Roman only; the family has no italic. Veil sets heads at the
+# large optical size, so the opsz axis is why this is the variable cut.
+BRICOLAGE_URL = "https://github.com/google/fonts/raw/main/ofl/bricolagegrotesque/BricolageGrotesque%5Bopsz%2Cwdth%2Cwght%5D.ttf"
+BRICOLAGE_TTF = FONTS / "BricolageGrotesque-Variable.ttf"
+
 # (upstream URL, local TTF) — fetched once, then treated like any vendored
 # source. Each is sanity-checked for a wght axis before it is trusted.
 UPSTREAM = [
@@ -60,6 +73,7 @@ UPSTREAM = [
     (SOURCE_SERIF_ITALIC_URL, SOURCE_SERIF_ITALIC_TTF),
     (ARCHIVO_ROMAN_URL, ARCHIVO_ROMAN_TTF),
     (ARCHIVO_ITALIC_URL, ARCHIVO_ITALIC_TTF),
+    (BRICOLAGE_URL, BRICOLAGE_TTF),
 ]
 
 # (source TTF, output woff2) — every source must carry the full weight range
@@ -73,6 +87,7 @@ JOBS = [
     ("SourceSerif4-Italic-Variable.ttf", "SourceSerif4-Italic-Variable.woff2"),
     ("Archivo-Variable.ttf", "Archivo-Variable.woff2"),
     ("Archivo-Italic-Variable.ttf", "Archivo-Italic-Variable.woff2"),
+    ("BricolageGrotesque-Variable.ttf", "BricolageGrotesque-Variable.woff2"),
 ]
 
 
