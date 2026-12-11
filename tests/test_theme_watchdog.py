@@ -31,6 +31,17 @@ def test_archive_month_is_not_computed_from_yesterday():
     assert "yesterday" not in code
     assert "+%Y-%m-01" in code
 
+def test_dry_run_archives_the_current_month():
+    """A dry run rehearses the coming 1st, whose archive month is the current
+    month. Using the month before collides with the previous rotation's
+    write-once archive (run 48697650752 failed that way on 2026-12-11)."""
+    text, data, _ = _load("rotate-theme.yml")
+    steps = data["jobs"]["rotate"]["steps"]
+    run = next(s for s in steps if s.get("name") == "Compute rotation month")["run"]
+    assert "inputs.dry_run" in run
+    branch = run.split("inputs.dry_run", 1)[1].split("else", 1)[0]
+    assert "archive_month=$(date -u +%Y-%m)" in branch
+
 
 def test_watchdog_runs_after_the_first_and_can_dispatch():
     text, data, on = _load("theme-watchdog.yml")

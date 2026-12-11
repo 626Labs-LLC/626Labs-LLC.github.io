@@ -64,7 +64,18 @@ jobs:
           # after the 1st) made "yesterday" the 1st of the new month, and on
           # 2026-12-02 Cyan Fade froze as 2026-12 instead of 2026-11. A
           # write-once archive month must not depend on which day the job ran.
-          echo "archive_month=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)" >> "$GITHUB_OUTPUT"
+          #
+          # A DRY RUN rehearses the NEXT 1st, not the last one: on that day the
+          # month being archived is the one we are in now. Mid-month, "the
+          # month before" is the month the PREVIOUS rotation already froze, and
+          # freeze() is write-once, so every dry run after #330 failed at the
+          # freeze step (run 48697650752, 2026-12-11: archive 2026-11 exists).
+          # A real run is unchanged.
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "archive_month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+          else
+            echo "archive_month=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Read the registry
         id: queue
