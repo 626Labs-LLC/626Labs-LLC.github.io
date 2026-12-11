@@ -720,6 +720,71 @@
           },
           {
             "type": "section",
+            "eyebrow": "What's next",
+            "heading": "Where RoRoRo goes from here",
+            "id": "next",
+            "blocks": [
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "The next releases are about launches that explain themselves and an app that holds up on the day Roblox changes something, ahead of anything new on the screen."
+                ]
+              },
+              {
+                "type": "cards",
+                "items": [
+                  {
+                    "tag": "In progress",
+                    "title": "It says why an account didn't land",
+                    "body": "When a launch doesn't end in a game, the account's row names the reason: Roblox's human check, a refused join, a refused sign-in, an expired session, or a disconnect with Roblox's own code. The phone alert carries the same reason. It never relaunches into a human check."
+                  },
+                  {
+                    "tag": "In progress",
+                    "title": "Help when Roblox breaks something",
+                    "body": "An FAQ built from what people actually write in, issue forms that say what to include and what never to paste, and a way to get support through the 626Labs Discord without a GitHub account."
+                  },
+                  {
+                    "tag": "In progress",
+                    "title": "Plugins say when they have an update",
+                    "body": "A notice when an installed plugin has a newer version, and an update that swaps it in without losing your consent settings. On the direct download first."
+                  },
+                  {
+                    "tag": "In progress",
+                    "title": "Lighter while it sits idle",
+                    "body": "Measure what RoRoRo costs with nothing running and with eight clients open, then cut what the numbers name."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "Arrange your windows",
+                    "body": "One action that lays your running clients out in a grid on a monitor, instead of dragging each one into place."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "Find a server",
+                    "body": "Pick a public server by how many players are in it and join it with any account."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "Update Roblox from the notice",
+                    "body": "When Roblox is out of date, one action runs Roblox's own installer, waits for it to finish and picks your launch back up."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "Alerts when a number stops",
+                    "body": "Phone alerts already fire when a number crosses a line. The next kind fires when a number stops moving or stops arriving."
+                  }
+                ]
+              },
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "The order can change. Nothing here is a date. When one ships, it moves up into What it does."
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
             "eyebrow": "The honest part",
             "heading": "Is RoRoRo safe?",
             "id": "safe",
@@ -738,6 +803,11 @@
                     "label": "The risk",
                     "title": "No injection — but the risk isn't zero",
                     "body": "RoRoRo doesn't inject into or modify the Roblox client. It holds a Windows mutex name (or a POSIX semaphore on macOS) before launch, then starts the official client. Roblox has stated that multi-instancing \"may be considered malicious behavior,\" so the risk of a ban appears low but is non-zero — and the README says exactly that. Don't run this on accounts you can't afford to lose."
+                  },
+                  {
+                    "label": "The lines",
+                    "title": "What it will never do",
+                    "body": "No \"safe\", \"undetectable\" or ban-proof claims. No telemetry. No automation against roblox.com. The Store build never synthesizes input or injects into the client: extra power arrives as a plugin you consent to, or not at all. No FastFlag editing, no client mods, no silent cookie refresh, no version pinning."
                   },
                   {
                     "label": "Provenance",
