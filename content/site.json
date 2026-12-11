@@ -5,7 +5,7 @@
     "eyebrow": "626Labs LLC · Fort Worth, TX",
     "headline": "Software you leave running.",
     "headlineAccent": "Imagine Something Else.",
-    "subhead": "RoRoRo, the free Windows multi-launcher for Roblox, has {{live:rororo-dau}} daily users from the Microsoft Store. The same bench ships Sanduhr, which puts your claude.ai limits on the desktop; Celestia 3, an astrology app built on real astronomy; and {{fact:claude_plugins}} open-source Claude Code plugins. One builder.",
+    "subhead": "RoRoRo, the free Windows multi-launcher for Roblox, has {{live:rororo-dau}} daily users from the Microsoft Store. The same bench ships Sanduhr Desk, which puts your claude.ai limits on the desktop; Celestia 3, an astrology app built on real astronomy; and {{fact:claude_plugins}} open-source Claude Code plugins. One builder.",
     "primaryCta": {
       "label": "See the work",
       "href": "#work"
@@ -34,7 +34,7 @@
         "tone": "cyan"
       },
       {
-        "label": "sanduhr · mac + windows",
+        "label": "sanduhr desk · mac + windows",
         "tone": "magenta"
       },
       {
@@ -50,7 +50,7 @@
       "rororo-dau": {
         "source": "store-dau",
         "app": "9NMJCS390KWB",
-        "fallback": "200+"
+        "fallback": "450+"
       }
     }
   },
@@ -178,7 +178,7 @@
           "ogImage": "/assets/video/rororo/rororo-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/ROROROblox@v1.42.1.0"
+          "estevanhernandez-stack-ed/ROROROblox@v1.43.1.0"
         ],
         "clickTrack": {
           "prefix": "rororo-click/",
@@ -447,7 +447,7 @@
                   {
                     "key": "19 · LANGUAGES",
                     "title": "Speaks your language",
-                    "body": "The whole app — screens and messages alike — in French, German, Russian, Portuguese (Brazil), Polish, or Spanish. Follows your Windows language, or pick one in Settings and it switches instantly. The launch trailer below speaks all six too."
+                    "body": "The whole app — screens and messages alike — in French, German, Russian, Portuguese (Brazil), Polish, Spanish, Turkish or Indonesian, the last two since 1.43. Follows your Windows language, or pick one in Settings and it switches instantly. The launch trailer below speaks the first six."
                   },
                   {
                     "key": "20 · AUTO-REJOIN",
@@ -457,12 +457,12 @@
                   {
                     "key": "21 · KNOWN ISSUES",
                     "title": "When it's Roblox, not RoRoRo",
-                    "body": "Known Roblox issues lists problems in Roblox itself: what happens, what to do, and a button to the RoRoRo feature that helps. The list is signed and updates without an app update, and nothing about you is sent to fetch it. Since 1.41, one line at the top of the main window shows the most pressing of: a serious known issue, a problem Roblox reports on its status page, or a Roblox update waiting. The status page is hosted by Status.io, and RoRoRo sends it nothing about you. When nothing is wrong, the line takes no space, and one switch in Settings turns off the status read and the player counts."
+                    "body": "Known Roblox issues lists problems in Roblox itself: what happens, what to do, and a button to the RoRoRo feature that helps. The list is signed and updates without an app update, and nothing about you is sent to fetch it. Since 1.41, one line at the top of the main window shows the most pressing of: a serious known issue, a problem Roblox reports on its status page, or a Roblox update waiting. The status page is hosted by Status.io, and RoRoRo sends it nothing about you. When nothing is wrong, the line takes no space, and one switch in Settings turns off the status read and the player counts. Since 1.43.1, when Roblox's own client refuses the sign-in on your PC (Error Code: 403), the line says so, and one button resets Roblox's saved sign-in and launches again, while the games you have open keep running. A setting, off until you turn it on, runs that reset by itself when no game is open."
                   },
                   {
                     "key": "22 · ITS OWN WINDOW",
                     "title": "Every launch in its own window",
-                    "body": "Roblox keeps a small helper in the tray after a game closes and hands the next launch to it. Since 1.42, while another Roblox game is running, RoRoRo leaves the helper Roblox names alone and follows that account's launch into it, so it opens in its own named window and stays on its row. Any other leftover background Roblox with no window closes on its own after two minutes, and a game, or an account still loading, is never touched. Since 1.42.1, if that helper would run a different account's launch, RoRoRo holds the launch and the line at the top of the window says which account to launch first; if a launch still crashes at start, the line says which accounts' windows to close when it can tell, or to close every Roblox window. RoRoRo also asks Windows to bring it back if it closes unexpectedly or the Store updates it (after a crash, only while Windows Error Reporting is on, as it is by default), and picks the open games back up without waiting on a dialog. Since 1.38, the next start after a crash says so, with a button to Diagnostics, where you can save a support bundle. Nothing is sent unless you send it."
+                    "body": "Roblox keeps a small helper in the tray after a game closes and hands the next launch to it. Since 1.43, every launch Roblox hands to that helper gets a fresh one first, started for the account you picked, so it opens in its own named window and stays on its row. That launch takes about four seconds longer. Any other leftover background Roblox with no window closes on its own after two minutes, and a game, or an account still loading, is never touched. If RoRoRo can't set up the fresh helper, it holds the launch and the line at the top of the window says so; if a launch still crashes at start, the line says which accounts' windows to close when it can tell, or to close every Roblox window. RoRoRo also asks Windows to bring it back if it closes unexpectedly or the Store updates it (after a crash, only while Windows Error Reporting is on, as it is by default), and picks the open games back up without waiting on a dialog, keeping the helper those games rely on. Since 1.38, the next start after a crash says so, with a button to Diagnostics, where you can save a support bundle. Nothing is sent unless you send it."
                   },
                   {
                     "key": "23 · ACCOUNT AT A GLANCE",
@@ -775,7 +775,7 @@
               {
                 "type": "panel",
                 "paragraphs": [
-                  "RoRoRo comes from <b>626Labs</b>, one builder in Fort Worth, Texas. The same bench ships <b>Sanduhr</b>, which puts your claude.ai limits on the desktop; <b>Celestia 3</b>, an astrology app built on real astronomy; <b>RBX15</b>, a classic Roblox shirt and pants maker; and a family of open-source <b>Claude Code plugins</b>."
+                  "RoRoRo comes from <b>626Labs</b>, one builder in Fort Worth, Texas. The same bench ships <b>Sanduhr Desk</b>, which puts your claude.ai limits on the desktop; <b>Celestia 3</b>, an astrology app built on real astronomy; <b>RBX15</b>, a classic Roblox shirt and pants maker; and a family of open-source <b>Claude Code plugins</b>."
                 ]
               },
               {
@@ -809,7 +809,7 @@
     },
     {
       "id": "sanduhr",
-      "title": "Sanduhr für Claude",
+      "title": "Sanduhr Desk",
       "description": "On the Mac, your claude.ai usage meters live on the desktop and around the notch: session and weekly limits drawn under your windows with a pace mark and reset time on each, the clock, your next meetings and a daily line in a handwritten face. Since 2.27.0 the Desk can sit under your desktop files. One Settings page reads your whole Claude Code setup per folder and carries it to another Mac as a config pack, with Compare and Undo Import. Homebrew or a notarized .dmg on Mac; free on the Microsoft Store on Windows, with a statusline and MCP server for Claude Code. No telemetry: it talks to claude.ai with your own cookie and checks for its own updates, and the widget catalog and the weather piece go online only when you use them.",
       "tags": [
         {
@@ -843,9 +843,9 @@
       "meta": "Mac: Homebrew or .dmg · Windows: free on the Store",
       "pageSpec": {
         "meta": {
-          "title": "Sanduhr für Claude for Mac: your claude.ai meters on the desktop, and your Claude Code setup carried · 626Labs",
-          "description": "The Mac build of Sanduhr für Claude: your claude.ai usage meters living on the desktop and around the notch, and one Settings page that reads and carries your whole Claude Code setup. Notarized, on Homebrew, macOS 14 or newer.",
-          "ogTitle": "Sanduhr für Claude for Mac",
+          "title": "Sanduhr Desk for Mac: your claude.ai meters on the desktop, and your Claude Code setup carried · 626Labs",
+          "description": "The Mac build of Sanduhr Desk, formerly Sanduhr für Claude: your claude.ai usage meters living on the desktop and around the notch, and one Settings page that reads and carries your whole Claude Code setup. Notarized, on Homebrew, macOS 14 or newer.",
+          "ogTitle": "Sanduhr Desk for Mac",
           "ogDescription": "Your claude.ai usage meters, living on the Mac desktop. And your Claude Code setup, seen in one place and carried to another Mac. By 626Labs.",
           "ogImage": "/sanduhr/screenshot-desk-full.jpg"
         },
@@ -876,9 +876,9 @@
               "alt": "Sanduhr app icon"
             },
             "eyebrow": "On your Mac",
-            "title": "Sanduhr für Claude",
+            "title": "Sanduhr Desk",
             "dek": "Your claude.ai usage meters, living on the desktop and around the notch. And one Settings page that reads your whole Claude Code setup and carries it to another Mac.",
-            "fine": "Native Swift, signed with Developer ID and notarized by Apple. Homebrew or a .dmg. macOS 14 or newer, Apple silicon and Intel. No telemetry.",
+            "fine": "Formerly Sanduhr für Claude. Native Swift, signed with Developer ID and notarized by Apple. Homebrew or a .dmg. macOS 14 or newer, Apple silicon and Intel. No telemetry.",
             "get": {
               "label": "Get it",
               "links": [
@@ -1372,7 +1372,7 @@
               {
                 "type": "callout",
                 "label": "On Windows?",
-                "text": "The Windows build is its own app from the same repo: the widget, a statusline and an MCP server for Claude Code, free on the Microsoft Store. <a href=\"/sanduhr/windows/\">Sanduhr für Claude on Windows</a>."
+                "text": "The Windows build is its own app from the same repo: the widget, a statusline and an MCP server for Claude Code, free on the Microsoft Store. <a href=\"/sanduhr/windows/\">Sanduhr Desk on Windows</a>."
               }
             ]
           },
@@ -1394,8 +1394,8 @@
           }
         ],
         "footer": {
-          "label": "626Labs · Sanduhr für Claude",
-          "disclaimer": "© 2026 626Labs LLC. Independent studio. “Claude” and “claude.ai” are trademarks of Anthropic PBC, “Codex” is a trademark of OpenAI, and “Antigravity” is a trademark of Google LLC, used nominatively to describe integration. Sanduhr für Claude is an independent third-party tool."
+          "label": "626Labs · Sanduhr Desk",
+          "disclaimer": "© 2026 626Labs LLC. Independent studio. “Claude” and “claude.ai” are trademarks of Anthropic PBC, “Codex” is a trademark of OpenAI, and “Antigravity” is a trademark of Google LLC, used nominatively to describe integration. Sanduhr Desk is an independent third-party tool."
         }
       },
       "screenshots": []
@@ -2248,7 +2248,7 @@
           "ogImage": "/assets/video/mod-launcher/mod-launcher-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/626-mod-launcher@v0.28.3"
+          "estevanhernandez-stack-ed/626-mod-launcher@v0.30.0"
         ],
         "nav": [
           {
@@ -3951,19 +3951,19 @@
     },
     {
       "id": "sanduhr-windows",
-      "title": "Sanduhr für Claude",
+      "title": "Sanduhr Desk",
       "repo": "estevanhernandez-stack-ed/Sanduhr_f-r_Claude",
       "productPage": "/sanduhr/windows/",
       "pageSpec": {
         "meta": {
-          "title": "Sanduhr für Claude on Windows: your claude.ai usage, paced, from the Microsoft Store · 626Labs",
-          "description": "The Windows build of Sanduhr für Claude: a native .NET widget with Win11 Mica glass that paces your claude.ai usage, plus a Desk Claude can design with you, drawers for your files, and widgets and a companion to go on it. Works without a Claude account. Free on the Microsoft Store.",
-          "ogTitle": "Sanduhr für Claude on Windows",
+          "title": "Sanduhr Desk on Windows: your claude.ai usage, paced, from the Microsoft Store · 626Labs",
+          "description": "Sanduhr Desk, formerly Sanduhr für Claude on Windows: a native .NET widget with Win11 Mica glass that paces your claude.ai usage and tells you when your agent is done, plus a Desk Claude can design with you, drawers for your files, and widgets and a companion to go on it. Works without a Claude account. Free on the Microsoft Store.",
+          "ogTitle": "Sanduhr Desk on Windows",
           "ogDescription": "A native Windows widget that paces your claude.ai usage, now with a Desk Claude can design with you. Free on the Microsoft Store. By 626Labs.",
           "ogImage": "/sanduhr/icon.png"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/Sanduhr_f-r_Claude@v4.9.0"
+          "estevanhernandez-stack-ed/Sanduhr_f-r_Claude@v5.0.0"
         ],
         "nav": [
           {
@@ -3989,9 +3989,9 @@
               "alt": "Sanduhr app icon"
             },
             "eyebrow": "On Windows 10 and 11",
-            "title": "Sanduhr für Claude",
+            "title": "Sanduhr Desk",
             "dek": "A native Windows widget that shows how fast you're burning through your claude.ai usage, so you can pace yourself instead of finding out you're out of tokens at 11pm. It draws on your desktop too, and Claude can design that Desk with you.",
-            "fine": ".NET and WPF with real Win11 Mica glass. Your session cookie in Windows Credential Manager. Free on the Microsoft Store. No telemetry.",
+            "fine": "Formerly Sanduhr für Claude: same app, same data. .NET and WPF with real Win11 Mica glass, native on x64 and Arm. Your session cookie in Windows Credential Manager. Free on the Microsoft Store. No telemetry.",
             "get": {
               "label": "Get it",
               "links": [
@@ -4003,7 +4003,7 @@
                   "external": true
                 },
                 {
-                  "href": "https://github.com/estevanhernandez-stack-ed/Sanduhr_f-r_Claude/releases?q=v4&expanded=true",
+                  "href": "https://github.com/estevanhernandez-stack-ed/Sanduhr_f-r_Claude/releases?q=v5&expanded=true",
                   "label": "Setup.exe from GitHub",
                   "external": true
                 }
@@ -4127,6 +4127,10 @@
                   {
                     "title": "A look per song",
                     "body": "Turn on <strong>Style what's playing</strong> and each song is drawn in its own gradient and letter style, with the bars to match. The Claude Code now-playing mod shares the same looks. Off by default."
+                  },
+                  {
+                    "title": "Six looks to start from",
+                    "body": "Since 5.0, Settings &rarr; Desk &rarr; Looks offers Quiet corner, Ice, Marquee, Terminal, Editorial and Dashboard, each previewed over your own wallpaper. One click puts a look on, and <strong>Put my Desk back</strong> returns the Desk you had, however many you try. The Desk's ink can take a neon glow in its own colors, too."
                   },
                   {
                     "title": "OLED care",
@@ -4317,6 +4321,10 @@
                     "body": "Optional hooks light the top edge of the window you're working in: your theme's accent while Claude waits on you, its success color when it's done. Skipped while a terminal is in front, off by default."
                   },
                   {
+                    "title": "Know when your agent is done",
+                    "body": "Since 5.0, a Windows notification, a card on the Desk, the glow or a taskbar flash when Claude Code, Codex or the Antigravity CLI finishes a long turn, and when Claude Code is waiting on you. It names the agent, the project and how long the turn ran, never anything that was said. Each has its own switch in Settings &rarr; Notifications; for Claude Code's, update the hook in Settings &rarr; Claude Code."
+                  },
+                  {
                     "title": "Mods &amp; Config",
                     "body": "A read-only page per folder: its settings, statusline, hooks, plugins, mods, MCP server names, <code>CLAUDE.md</code> and log retention, with a warning when Claude Code would delete your logs in 30 days or less."
                   },
@@ -4361,7 +4369,7 @@
                   },
                   {
                     "title": "Settings, found by name",
-                    "body": "Since 4.0, Settings is grouped by what you came to do, from General, Accounts, Alerts and Privacy down to Desktop and About, with a search box that opens the page at the setting you name, a shortcut that opens Settings from any app (Ctrl+Alt+S, off until you turn it on), and a tray that shows the limit you pick."
+                    "body": "Since 4.0, Settings is grouped by what you came to do, from General, Accounts, Alerts and Privacy down to Desktop and About, with a search box that opens the page at the setting you name, a shortcut that opens Settings from any app (Ctrl+Alt+S, off until you turn it on), and a tray that shows the limit you pick. Since 5.0 every agent sits together: an Agents group (Sources, Accounts, Claude Code, Notifications) and a Pacing &amp; usage group (Usage, Alerts, Publish usage)."
                   },
                   {
                     "title": "Restart to update",
@@ -4397,18 +4405,18 @@
                 "items": [
                   {
                     "pill": "Recommended",
-                    "plat": "Windows 10 (1809+) and 11 · x64",
+                    "plat": "Windows 10 (1809+) and 11 · x64 and Arm64",
                     "title": "Microsoft Store",
-                    "body": "Search <strong>Sanduhr für Claude</strong>, publisher 626Labs LLC, and install. Store-signed, so no SmartScreen prompt, and updates arrive through the Store.",
+                    "body": "Search <strong>Sanduhr Desk</strong>, publisher 626Labs LLC, and install. Store-signed, so no SmartScreen prompt, and updates arrive through the Store, which serves each PC the package for its processor.",
                     "href": "https://apps.microsoft.com/detail/9NH3NK2RGCF5",
                     "label": "Open the Store listing",
                     "external": true
                   },
                   {
-                    "plat": "Windows 10 (1809+) and 11 · x64",
+                    "plat": "Windows 10 (1809+) and 11 · x64 and Arm64",
                     "title": "Setup.exe from GitHub",
-                    "body": "Download <code>626Labs.Sanduhr-win-Setup.exe</code> from Releases. The installer is unsigned, so SmartScreen shows \"Windows protected your PC\" once: More info, then Run anyway. Installs per user. Updates download in the background and install when you click Restart to update, or the next time Sanduhr starts; on a 3.7 install, run the 3.8 Setup.exe once to get there. A portable zip sits on the same page. The <code>.msix</code> there is the unsigned Store upload and will not install by double-click.",
-                    "href": "https://github.com/estevanhernandez-stack-ed/Sanduhr_f-r_Claude/releases?q=v4&expanded=true",
+                    "body": "Download <code>626Labs.Sanduhr-win-Setup.exe</code> from Releases, or <code>626Labs.Sanduhr-win-arm64-Setup.exe</code> on an Arm PC; an Arm PC on the x64 build is told once where the native one is. The installer is unsigned, so SmartScreen shows \"Windows protected your PC\" once: More info, then Run anyway. Installs per user. Updates download in the background and install when you click Restart to update, or the next time Sanduhr starts; on a 3.7 install, run the 3.8 Setup.exe once to get there. A portable zip sits on the same page. The <code>.msix</code> there is the unsigned Store upload and will not install by double-click.",
+                    "href": "https://github.com/estevanhernandez-stack-ed/Sanduhr_f-r_Claude/releases?q=v5&expanded=true",
                     "label": "Open Releases",
                     "external": true
                   }
@@ -4445,7 +4453,7 @@
               {
                 "type": "reachMap",
                 "app": "9NH3NK2RGCF5",
-                "label": "Sanduhr für Claude"
+                "label": "Sanduhr Desk"
               }
             ]
           },
@@ -4455,14 +4463,14 @@
               {
                 "type": "callout",
                 "label": "On a Mac?",
-                "text": "The Mac build adds the notch, and carries a Claude Code folder's setup to another Mac as a config pack. <a href=\"/sanduhr/\">Sanduhr für Claude on the Mac</a>."
+                "text": "The Mac build adds the notch, and carries a Claude Code folder's setup to another Mac as a config pack. <a href=\"/sanduhr/\">Sanduhr Desk on the Mac</a>."
               }
             ]
           }
         ],
         "footer": {
-          "label": "626Labs · Sanduhr für Claude on Windows",
-          "disclaimer": "© 2026 626Labs LLC. Independent studio. “Claude” and “claude.ai” are trademarks of Anthropic PBC, “Codex” is a trademark of OpenAI, and “Antigravity” is a trademark of Google LLC, used nominatively to describe integration. Sanduhr für Claude is an independent third-party tool."
+          "label": "626Labs · Sanduhr Desk on Windows",
+          "disclaimer": "© 2026 626Labs LLC. Independent studio. “Claude” and “claude.ai” are trademarks of Anthropic PBC, “Codex” is a trademark of OpenAI, and “Antigravity” is a trademark of Google LLC, used nominatively to describe integration. Sanduhr Desk is an independent third-party tool."
         }
       }
     }
