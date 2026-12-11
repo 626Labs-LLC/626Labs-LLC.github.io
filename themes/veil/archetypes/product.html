@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Theme: solstice-countdown — product archetype.
-     A plugin page on paper, with the brand cyan as the field under the
-     masthead and the hero. This shell is the product archetype's
+<!-- Theme: veil - product archetype.
+     A plugin page on the ink-dark base, with the aurora's still wash under
+     the masthead and the hero. This shell is the product archetype's
      structural record: the same markup shape scripts/render-plugin-pages.py
      emits for the 15 generated pages (render_head/render_nav/render_hero/
      render_card/render_install/render_family/render_footer), with the
@@ -23,8 +23,8 @@
      them; the @import inside the block stays the first rule in its
      sheet, which is the order that DOES matter).
 
-     One face, Archivo, preloaded below. JetBrains Mono arrives through
-     the @import for the code it sets.
+     Bricolage Grotesque preloaded below. Inter and JetBrains Mono arrive
+     through the @import of /fonts/fonts.css.
 
      The bespoke standalone pages (conundrum.html, rororo.html,
      rororo-plugins.html, mod-launcher-games.html, etsy-mcp.html) and
@@ -40,41 +40,30 @@
 <style>
 
   /* ============================================================
-     Theme: solstice-countdown — product archetype, ELEMENT DRESS.
+     Theme: veil - product archetype, ELEMENT DRESS.
 
-     One product per page, on paper, with the brand as the ground at the
-     top. The masthead and the hero sit on ONE flat field of the brand
-     cyan (--vl-cyan) that runs full-bleed; the rest of the page reads on
-     white. That field is the page's one accent moment. The home shell
-     paints the same cyan as a sweep that fades to paper; a product page
-     is one screen tall at the top and has no room for the fade, so it
-     takes the sweep's second stop flat and stops.
+     One product per page on the ink-dark base. The masthead and the hero
+     open on --vl-field: the aurora held still, three soft masses of cyan,
+     magenta and violet over #05070F. The home shell's field moves; a product
+     page's does not. Below the hero the page reads on --bg-0.
 
-     ONE FACE. Archivo: the expanded black (font-stretch 125%, weight
-     900) on every head, the normal width at 400/500/700 for every line
-     of text. JetBrains Mono for code only: the install commands, the
-     slash commands, the terminal. No tracked uppercase eyebrows, no mono
-     folios, no mono small data. Section labels are plain 17px weight
-     500 sentence case, set on the heavy rule.
+     TWO FACES. Bricolage Grotesque, bold, on every head; Inter at
+     400/500/700 for every line of text. JetBrains Mono for code only: the
+     install commands, the slash commands, the terminal. Section labels are
+     plain 17px weight 500 sentence case, set on the heavy rule.
 
-     FLAT AND MATTE. No border-radius anywhere (the --r-* scale is zero),
-     no fills on cards, no glow, no texture, no gradient field: the
-     printer's color bar, the halftone screen, the pale mat, the grain
-     and the reversed folio tabs of the slate dress are all gone. Rows
-     are separated by hairlines (--vl-hair), section labels and the
-     footer sit on the heavy rule (--vl-heavy, 2px ink). Links are ink,
-     underlined; hover thickens the underline. Every call to action is a
-     link in that dress: the gradient-underline door is gone.
+     Rows are separated by hairlines (--vl-hair); section labels and the
+     footer sit on the heavy rule (--vl-heavy). Links are ink, underlined;
+     hover thickens the underline. Every call to action is a link in that
+     dress.
 
-     WHERE EACH INK MAY SIT. On the cyan field: --vl-ink and --vl-ink-2
-     only (9.39:1, 6.87:1); --vl-ink-3 is 3.05:1 there and the accent
-     inks are worse, so the hero's Validated tag, which slate set in
-     --ok, is --vl-ink here. On the screens (the terminal, the marks, the
-     listing thumbs): --vl-screen-ink, --vl-band-ink-2, --ink-0. On the
-     band (the brain section's callout; the thesis pull quote on
-     /plugins/), the one magenta surface on any page: --vl-band-ink and
-     --vl-band-ink-2. On paper: the whole ramp, plus --ok, --magenta and
-     --cyan as plain-text status inks.
+     WHERE EACH INK MAY SIT. On the wash (graded as --vl-wash-worst
+     #3D3765) and on the base, the whole ramp clears AA: --vl-ink 10.11,
+     --vl-ink-2 8.00, --vl-ink-3 6.52, --vl-ink-muted 5.39 on the wash. On
+     the screens (the terminal, the marks, the listing thumbs):
+     --vl-screen-ink, --vl-band-ink-2, --ink-0. On the band: --vl-band-ink
+     and --vl-band-ink-2. --ok, --magenta and --cyan are plain-text status
+     inks anywhere.
 
      The dress only. Its token vocabulary lives beside it in
      archetypes/product-tokens.css, which render-plugin-pages.py
@@ -174,7 +163,7 @@
     color: var(--vl-ink-2);
   }
 
-  /* Heads: the expanded black cut. */
+  /* Heads: Bricolage Grotesque, bold. */
   h1, h2, h3 {
     font-family: var(--font-display);
     font-stretch: var(--vl-display-stretch);
@@ -384,9 +373,9 @@
   }
   .hero-mark::after { content: 'The family mark.'; }
 
-  /* ================= SECTIONS, on paper =================
+  /* ================= SECTIONS, on the base =================
      Every section opens on its label over the heavy rule, then the
-     headline in the expanded black, then the deck in --vl-ink-2. */
+     headline in the display face, then the deck in --vl-ink-2. */
   section.work, section.brain, section.install, section.family, section.thesis { padding: 64px 0 24px; }
   main > section + section { border-top: 0; }
   .section-head { margin-bottom: 32px; }

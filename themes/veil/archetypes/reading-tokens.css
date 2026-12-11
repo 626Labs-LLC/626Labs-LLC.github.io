@@ -1,36 +1,21 @@
 /* ============================================================
-   Theme: solstice-countdown — reading archetype, TOKEN VOCABULARY.
+   Theme: veil - reading archetype, TOKEN VOCABULARY.
 
    Custom-property definitions only (theme-doctor enforces it). Both :root
    blocks copied verbatim from tokens.css: every archetypes.REQUIRED_TOKENS
    name plus the --vl-* treatment block, so the reading group resolves on
    its own.
 
-   AA CONTRAST, computed with scripts/theme-doctor.py's own WCAG 2.1 math
-   (the numbers the gate grades). The 4.5:1 floor applies to every pair.
+   AA CONTRAST: the full table, and the grading rule behind it, live in
+   ../tokens.css; the values here are identical. In short: every ink
+   clears 4.5:1 on --bg-0/-1/-2, on --vl-wash-worst #3D3765 (the head
+   wash, all three masses stacked) and, except --fg-muted, on
+   --vl-glass-worst #474C57. Tightest: --vl-magenta-ink 4.65 on the worst
+   glass. Reversed fills: --ink-950 #05070F on --cyan 11.34, on
+   --magenta 10.86.
 
-   ink / ground       --bg-0 #0A1426  --bg-1 #0E1A2E  --bg-2 #13223A  --vl-dusk #10263A
-   --fg-1 #F1F5F9          16.80:1         15.90:1         14.55:1         14.09:1
-   --fg-2 #C9D3DE          12.14:1         11.49:1         10.52:1         10.19:1
-   --fg-3 #A3B1C0           8.42:1          7.97:1          7.29:1          7.06:1
-   --fg-muted #97A5B6       7.34:1          6.94:1          6.36:1          6.16:1
-   --cyan #17D4FA          10.37:1          9.81:1          8.98:1          8.70:1
-   --cyan-pale #7FE6FC     12.82:1         12.13:1         11.10:1         10.75:1
-   --magenta #FF6FA8        7.09:1          6.71:1          6.14:1          5.95:1
-   --magenta-pale #FF9CC4   9.47:1          8.96:1          8.20:1          7.94:1
-   --ok #3DDC97            10.41:1          9.85:1          9.02:1          8.73:1
-   --warn #F3C77A          11.62:1         11.00:1         10.06:1          9.75:1
-
-   The sweep's lightest text grounds: --vl-umber #3B2817 (--vl-ink 12.76,
-   --vl-ink-2 9.23, --vl-ink-3 6.40) and glass over dusk (#273B4C: ink
-   10.55, ink-2 7.63, ink-3 5.29, muted 4.61). The flagship --vl-flag
-   #0F3042: ink 12.60, ink-2 9.11, cyan 7.78, magenta 5.32. Reversed fills:
-   --ink-950 #04060D on --cyan 11.41, on --magenta 7.80. The band #1B1B26:
-   band-ink 15.57, band-ink-2 11.25. The screen #060B16: screen-ink 11.09.
-
-   NEVER TEXT: --vl-magenta #F22F89 (light only: aurora, bulbs, sparks,
-   rules), and --magenta is never set on glass over the umber ground
-   (4.28:1). --vl-hair and --vl-heavy are BORDER SHORTHANDS.
+   NEVER TEXT: --vl-magenta #F22F89 (light only: the field, rims, pips).
+   --vl-hair and --vl-heavy are BORDER SHORTHANDS.
    ============================================================ */
 :root {
   /* Brand constants. The navy trio and --ink-0 are the 626Labs field
@@ -152,7 +137,7 @@
   --vl-flag:        #0E1530;   /* an opaque smoked fill for set-apart tiles */
 
   /* The band: a quiet surface for the one set-apart section a page has
-     (the founding on home sits on the horizon instead and paints none). */
+     (on home every section is its own glass panel, so it paints none). */
   --vl-band:        #0B0F1E;
   --vl-band-ink:    #F4F7FB;
   --vl-band-ink-2:  #D5DEEA;
