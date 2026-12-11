@@ -5,7 +5,7 @@
     "eyebrow": "626Labs LLC · Fort Worth, TX",
     "headline": "Software you leave running.",
     "headlineAccent": "Imagine Something Else.",
-    "subhead": "RoRoRo, the free Windows multi-launcher for Roblox, has {{live:rororo-dau}} daily users from the Microsoft Store. The same bench ships Sanduhr, which puts your claude.ai limits on the desktop; Celestia 3, an astrology app built on real astronomy; and {{fact:claude_plugins}} open-source Claude Code plugins. One builder.",
+    "subhead": "RoRoRo, the free Windows multi-launcher for Roblox, has {{live:rororo-dau}} daily users from the Microsoft Store. The same bench ships Sanduhr Desk, which puts your claude.ai limits on the desktop; Celestia 3, an astrology app built on real astronomy; and {{fact:claude_plugins}} open-source Claude Code plugins. One builder.",
     "primaryCta": {
       "label": "See the work",
       "href": "#work"
@@ -34,7 +34,7 @@
         "tone": "cyan"
       },
       {
-        "label": "sanduhr · mac + windows",
+        "label": "sanduhr desk · mac + windows",
         "tone": "magenta"
       },
       {
@@ -50,7 +50,7 @@
       "rororo-dau": {
         "source": "store-dau",
         "app": "9NMJCS390KWB",
-        "fallback": "200+"
+        "fallback": "450+"
       }
     }
   },
@@ -775,7 +775,7 @@
               {
                 "type": "panel",
                 "paragraphs": [
-                  "RoRoRo comes from <b>626Labs</b>, one builder in Fort Worth, Texas. The same bench ships <b>Sanduhr</b>, which puts your claude.ai limits on the desktop; <b>Celestia 3</b>, an astrology app built on real astronomy; <b>RBX15</b>, a classic Roblox shirt and pants maker; and a family of open-source <b>Claude Code plugins</b>."
+                  "RoRoRo comes from <b>626Labs</b>, one builder in Fort Worth, Texas. The same bench ships <b>Sanduhr Desk</b>, which puts your claude.ai limits on the desktop; <b>Celestia 3</b>, an astrology app built on real astronomy; <b>RBX15</b>, a classic Roblox shirt and pants maker; and a family of open-source <b>Claude Code plugins</b>."
                 ]
               },
               {
@@ -809,7 +809,7 @@
     },
     {
       "id": "sanduhr",
-      "title": "Sanduhr für Claude",
+      "title": "Sanduhr Desk",
       "description": "On the Mac, your claude.ai usage meters live on the desktop and around the notch: session and weekly limits drawn under your windows with a pace mark and reset time on each, the clock, your next meetings and a daily line in a handwritten face. Since 2.27.0 the Desk can sit under your desktop files. One Settings page reads your whole Claude Code setup per folder and carries it to another Mac as a config pack, with Compare and Undo Import. Homebrew or a notarized .dmg on Mac; free on the Microsoft Store on Windows, with a statusline and MCP server for Claude Code. No telemetry: it talks to claude.ai with your own cookie and checks for its own updates, and the widget catalog and the weather piece go online only when you use them.",
       "tags": [
         {
@@ -843,9 +843,9 @@
       "meta": "Mac: Homebrew or .dmg · Windows: free on the Store",
       "pageSpec": {
         "meta": {
-          "title": "Sanduhr für Claude for Mac: your claude.ai meters on the desktop, and your Claude Code setup carried · 626Labs",
-          "description": "The Mac build of Sanduhr für Claude: your claude.ai usage meters living on the desktop and around the notch, and one Settings page that reads and carries your whole Claude Code setup. Notarized, on Homebrew, macOS 14 or newer.",
-          "ogTitle": "Sanduhr für Claude for Mac",
+          "title": "Sanduhr Desk for Mac: your claude.ai meters on the desktop, and your Claude Code setup carried · 626Labs",
+          "description": "The Mac build of Sanduhr Desk, formerly Sanduhr für Claude: your claude.ai usage meters living on the desktop and around the notch, and one Settings page that reads and carries your whole Claude Code setup. Notarized, on Homebrew, macOS 14 or newer.",
+          "ogTitle": "Sanduhr Desk for Mac",
           "ogDescription": "Your claude.ai usage meters, living on the Mac desktop. And your Claude Code setup, seen in one place and carried to another Mac. By 626Labs.",
           "ogImage": "/sanduhr/screenshot-desk-full.jpg"
         },
@@ -876,9 +876,9 @@
               "alt": "Sanduhr app icon"
             },
             "eyebrow": "On your Mac",
-            "title": "Sanduhr für Claude",
+            "title": "Sanduhr Desk",
             "dek": "Your claude.ai usage meters, living on the desktop and around the notch. And one Settings page that reads your whole Claude Code setup and carries it to another Mac.",
-            "fine": "Native Swift, signed with Developer ID and notarized by Apple. Homebrew or a .dmg. macOS 14 or newer, Apple silicon and Intel. No telemetry.",
+            "fine": "Formerly Sanduhr für Claude. Native Swift, signed with Developer ID and notarized by Apple. Homebrew or a .dmg. macOS 14 or newer, Apple silicon and Intel. No telemetry.",
             "get": {
               "label": "Get it",
               "links": [
@@ -1372,7 +1372,7 @@
               {
                 "type": "callout",
                 "label": "On Windows?",
-                "text": "The Windows build is its own app from the same repo: the widget, a statusline and an MCP server for Claude Code, free on the Microsoft Store. <a href=\"/sanduhr/windows/\">Sanduhr für Claude on Windows</a>."
+                "text": "The Windows build is its own app from the same repo: the widget, a statusline and an MCP server for Claude Code, free on the Microsoft Store. <a href=\"/sanduhr/windows/\">Sanduhr Desk on Windows</a>."
               }
             ]
           },
@@ -1394,8 +1394,8 @@
           }
         ],
         "footer": {
-          "label": "626Labs · Sanduhr für Claude",
-          "disclaimer": "© 2026 626Labs LLC. Independent studio. “Claude” and “claude.ai” are trademarks of Anthropic PBC, “Codex” is a trademark of OpenAI, and “Antigravity” is a trademark of Google LLC, used nominatively to describe integration. Sanduhr für Claude is an independent third-party tool."
+          "label": "626Labs · Sanduhr Desk",
+          "disclaimer": "© 2026 626Labs LLC. Independent studio. “Claude” and “claude.ai” are trademarks of Anthropic PBC, “Codex” is a trademark of OpenAI, and “Antigravity” is a trademark of Google LLC, used nominatively to describe integration. Sanduhr Desk is an independent third-party tool."
         }
       },
       "screenshots": []
@@ -4463,7 +4463,7 @@
               {
                 "type": "callout",
                 "label": "On a Mac?",
-                "text": "The Mac build adds the notch, and carries a Claude Code folder's setup to another Mac as a config pack. <a href=\"/sanduhr/\">Sanduhr für Claude on the Mac</a>."
+                "text": "The Mac build adds the notch, and carries a Claude Code folder's setup to another Mac as a config pack. <a href=\"/sanduhr/\">Sanduhr Desk on the Mac</a>."
               }
             ]
           }
