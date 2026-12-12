@@ -48,6 +48,8 @@ export default defineConfig(({ command }) => {
     },
     test: {
       environment: 'jsdom',
+      // functions/ is a separate Node project tested with `node --test`.
+      exclude: ['**/node_modules/**', 'functions/**'],
       globals: true,
       setupFiles: ['./src/test-setup.ts'],
     },

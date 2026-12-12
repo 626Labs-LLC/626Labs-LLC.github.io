@@ -1,4 +1,6 @@
-# Cloud Function — `logPlay`
+# Cloud Functions — `logPlay` and `tmdbProxy`
+
+## `logPlay`
 
 Anonymous aggregate counter for Birthday Bacon Trail rounds. Receives a single fire-and-forget POST per completed round, atomically increments counters in Firestore. Zero visitor data on the wire.
 
@@ -38,7 +40,7 @@ You'll get back a URL like:
 https://us-central1-guestbuzz-cineperks.cloudfunctions.net/logPlay
 ```
 
-Save that URL as a new GitHub Actions secret named **`VITE_STATS_ENDPOINT`** on this repo. The `build-widget.yml` workflow bakes it into the widget bundle alongside `VITE_TMDB_API_KEY` on the next push.
+Save that URL as a new GitHub Actions secret named **`VITE_STATS_ENDPOINT`** on this repo. The `build-widget.yml` workflow bakes it into the widget bundle on the next push.
 
 ## Firestore security rules
 
@@ -56,9 +58,31 @@ match /stats/{statsDoc} {
 
 Deploy with `firebase deploy --only firestore:rules`.
 
+## `tmdbProxy`
+
+The server side of the widget's two TMDB lookups. The widget used to call TMDB from the browser with the key in its bundle, which published the key; now only this function holds it.
+
+- `GET ?kind=person&id=N` → TMDB `/person/N/movie_credits`; `GET ?kind=movie&id=N` → TMDB `/movie/N/credits`. Anything else is a 400, before TMDB is asked.
+- Answers `{cast: [...]}` with only the fields the widget reads, so it is no use as a general TMDB relay.
+- Caches each answer for a day (in the instance, plus `Cache-Control`), limits each caller to 120 lookups a minute per instance, and runs at most three instances.
+- A TMDB 404 passes through as 404; any other TMDB failure is a 502.
+
+Deploy (you run these; the key never goes in a file):
+
+```sh
+cd apps/widget-bacon-trail/functions
+npm ci
+firebase functions:secrets:set TMDB_API_KEY   # paste the key at the prompt
+firebase deploy --only functions:tmdbProxy
+```
+
+Then set the repo **variable** (not a secret) `VITE_TMDB_PROXY_URL` to `https://us-central1-guestbuzz-cineperks.cloudfunctions.net/tmdbProxy`. `build-widget.yml` refuses to build until that URL answers.
+
+Tests: `npm test` (`node --test`, no emulator). The logic is in `tmdbProxyCore.js`; `index.js` only wires it to the HTTPS function.
+
 ## Source
 
-See `index.js` in this directory. Single file. ~60 lines. No dependencies beyond `firebase-admin` and `firebase-functions`.
+`index.js` wires both functions; `tmdbProxyCore.js` is the proxy's logic. No dependencies beyond `firebase-admin` and `firebase-functions`.
 
 ## Observability
 

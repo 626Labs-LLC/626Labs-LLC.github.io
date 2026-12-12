@@ -5,8 +5,10 @@ import type {
   TMDBPersonCreditsResponse,
 } from '../types';
 
-const TMDB_API_KEY = import.meta.env.VITE_TMDB_API_KEY as string | undefined;
-const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
+// The widget never holds a TMDB key. Its two lookups go through tmdbProxy
+// (apps/widget-bacon-trail/functions), which keeps the key in Secret Manager.
+// A key baked into this bundle was public to anyone who opened the page.
+const TMDB_PROXY_URL = import.meta.env.VITE_TMDB_PROXY_URL as string | undefined;
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p';
 const DEFAULT_IMAGE_SIZE = 'w185';
 
@@ -33,26 +35,25 @@ async function fetchWithRetry(url: string, attempts = 2): Promise<Response> {
   throw lastError;
 }
 
-function assertKey(): string {
-  if (!TMDB_API_KEY) {
+function proxyUrl(kind: 'person' | 'movie', id: number): string {
+  if (!TMDB_PROXY_URL) {
     throw new Error(
-      '[widget-bacon-trail] VITE_TMDB_API_KEY is missing. Set it in .env.local (dev) or the CI secret (prod).'
+      '[widget-bacon-trail] VITE_TMDB_PROXY_URL is missing. Set it in .env.local (dev) or the CI variable (prod).'
     );
   }
-  return TMDB_API_KEY;
+  return `${TMDB_PROXY_URL}?kind=${kind}&id=${id}`;
 }
 
 // Fetch an actor's movie credits, return top N sorted by popularity desc.
 // Default limit is 45 = 5 pages of 9 in the UI's paginated grid. Kept
 // generous because TMDB's `popularity` field can drop classic titles
 // (e.g., X-Men: First Class) below newer lesser ones.
-// `GET /person/{id}/movie_credits`.
+// TMDB `GET /person/{id}/movie_credits`, through the proxy.
 export async function fetchMovieCreditsForActor(
   actorId: number,
   limit = 45
 ): Promise<Movie[]> {
-  const key = assertKey();
-  const url = `${TMDB_BASE_URL}/person/${actorId}/movie_credits?api_key=${key}`;
+  const url = proxyUrl('person', actorId);
   const res = await fetchWithRetry(url);
   const body = (await res.json()) as TMDBPersonCreditsResponse;
 
@@ -78,10 +79,9 @@ export async function fetchMovieCreditsForActor(
 
 // Fetch a movie's cast, return top N by billing order.
 // Default 27 = 3 pages of 9 in the UI's paginated grid.
-// `GET /movie/{id}/credits`.
+// TMDB `GET /movie/{id}/credits`, through the proxy.
 export async function fetchCastForMovie(movieId: number, limit = 27): Promise<Actor[]> {
-  const key = assertKey();
-  const url = `${TMDB_BASE_URL}/movie/${movieId}/credits?api_key=${key}`;
+  const url = proxyUrl('movie', movieId);
   const res = await fetchWithRetry(url);
   const body = (await res.json()) as TMDBMovieCastResponse;
 

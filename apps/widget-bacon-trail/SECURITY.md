@@ -11,31 +11,27 @@ The Birthday Bacon Trail widget is designed to leak nothing. Two deliberate arch
 
 1. **Shard fetch**: `GET /widget-bacon-trail/data/birthdays/{MM-DD}.json` from the same origin as the embedding page. Static JSON; cacheable; public.
 2. **Stats snapshot**: `GET /widget-bacon-trail/data/stats.json` from same origin — nightly-regenerated lifetime counters for ambient display.
-3. **TMDB `GET /person/{id}/movie_credits`**: triggered only when a visitor picks an actor.
-4. **TMDB `GET /movie/{id}/credits`**: triggered only when a visitor picks a film.
+3. **`tmdbProxy?kind=person&id={id}`** (TMDB `/person/{id}/movie_credits`): triggered only when a visitor picks an actor.
+4. **`tmdbProxy?kind=movie&id={id}`** (TMDB `/movie/{id}/credits`): triggered only when a visitor picks a film.
+
+Both go to the `tmdbProxy` Cloud Function (`functions/`), never to TMDB directly.
 5. **TMDB image CDN (`image.tmdb.org`)**: for actor and movie posters as they render.
 6. **Anonymous beacon** (v0.2.0+): `POST` to the `logPlay` Cloud Function on round end. Body is literally `{outcome, filmCount}` — no visitor data. Function validates shape and rejects anything else with a 400. See [`PRIVACY.md`](./PRIVACY.md) for the full story.
 
-No authenticated requests (TMDB v3 accepts an API key as a query param; see below). Every outbound origin is explicit and public.
+No authenticated requests, and no key leaves the server (see below). Every outbound origin is explicit and public.
 
 ## Secrets in the widget bundle
 
-The built `widget.js` contains a single baked value: `VITE_TMDB_API_KEY`, a TMDB v3 read-only API key. TMDB's [terms of use](https://www.themoviedb.org/documentation/api/terms-of-use) explicitly permit client-side distribution of v3 read-only keys. The key:
+None. Until 2026-12-12 the bundle carried the TMDB key (`VITE_TMDB_API_KEY`) and called TMDB from the browser, which published the key to anyone who opened the page. The same key also serves We See You at the Movies, and TMDB's settings page cannot regenerate a legacy key, so a leak could not be undone by rotating.
 
-- Cannot mutate any TMDB data.
-- Is rate-limited per requesting IP, not per key.
-- Is rotatable by Este via [TMDB settings](https://www.themoviedb.org/settings/api); rotation is a one-secret swap + one CI rebuild.
+The key now lives in Secret Manager (`TMDB_API_KEY` in `guestbuzz-cineperks`) and only `tmdbProxy` reads it. The proxy answers the two lookups above for integer ids, returns only the fields the widget reads, caches each answer for a day, and is capped at three instances. `build-widget.yml` fails if `api_key` or `api.themoviedb.org` appears in `widget.js`.
 
-If a TMDB key is ever suspected compromised:
-
-1. Rotate the key in TMDB settings.
-2. Update the `VITE_TMDB_API_KEY` secret in the `626Labs-LLC/626Labs-LLC.github.io` repo.
-3. Trigger the `build-widget.yml` workflow (any push to `apps/widget-bacon-trail/src/` or manual dispatch) to rebuild the bundle with the new key.
+If the key is ever suspected compromised: ask TMDB support to rotate it (the settings page cannot), run `firebase functions:secrets:set TMDB_API_KEY --project guestbuzz-cineperks`, redeploy `tmdbProxy`, and update the CI-only `VITE_TMDB_API_KEY` repo secret that `refresh-game-data.yml` and `refresh-hub-reach.yml` read server-side.
 
 ## Secrets outside the widget bundle
 
 - `FIREBASE_SA_JSON` — Firebase service account for the `guestbuzz-cineperks` project, scoped to `Cloud Datastore User` (read-only). Used only by the nightly shard-refresh Action. Never baked into the widget bundle. Rotate via Firebase console → Service accounts → new key, then update the GitHub secret. As of v0.2.0 the same action reads `stats/play-counters` and writes `widget-bacon-trail/data/stats.json` — same read-only scope.
-- `VITE_STATS_ENDPOINT` (v0.2.0+) — URL of the `logPlay` Cloud Function. Baked into the widget bundle at build time, same pattern as `VITE_TMDB_API_KEY`. A POST-only URL is acceptable to expose client-side because the function rejects anything but the fixed `{outcome, filmCount}` shape; rotation means redeploying the function under a new URL and swapping the secret.
+- `VITE_STATS_ENDPOINT` (v0.2.0+) — URL of the `logPlay` Cloud Function. Baked into the widget bundle at build time, same pattern as `VITE_TMDB_PROXY_URL`. A POST-only URL is acceptable to expose client-side because the function rejects anything but the fixed `{outcome, filmCount}` shape; rotation means redeploying the function under a new URL and swapping the secret.
 
 All secrets live in GitHub Actions repository secrets and are never printed to logs (the workflows echo presence checks without surfacing contents).
 
