@@ -283,10 +283,55 @@ def render_body(results: list[dict], generated: set[str] | None = None,
     return "\n".join(lines) + "\n"
 
 
+def change_comment(old: str, new: str) -> str | None:
+    """The comment to post when the rolling issue's list grows, else None.
+
+    GitHub sends no notification for an issue body edit, so a release landing
+    on an already-open issue went unseen. Only additions earn a comment: a
+    page cleared off the list is the reviewer's own doing. Entries are read
+    per section, so one tag behind on two pages counts on each.
+    """
+    def entries(body: str) -> list[tuple[str, str]]:
+        out, heading = [], ""
+        for line in body.splitlines():
+            if line.startswith("## "):
+                # A moved marker changes "(checked through ...)"; the page has not.
+                heading = re.sub(r" \(checked through `[^`]*`\)$", "", line)
+            elif line.startswith("- ") and heading:
+                out.append((heading, line))
+        return out
+
+    seen = set(entries(old))
+    added = [e for e in entries(new) if e not in seen]
+    if not added:
+        return None
+    n = len(added)
+    lines = [f"{n} new release{'s' if n != 1 else ''} on the list since the last run:", ""]
+    current = None
+    for heading, line in added:
+        if heading != current:
+            if current is not None:
+                lines.append("")
+            lines.append(heading.replace("## ", "**", 1) + "**")
+            current = heading
+        lines.append(line)
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, help="also write the issue body here")
+    ap.add_argument("--compare", nargs=2, type=Path, metavar=("OLD", "NEW"),
+                    help="print the comment for a list that grew from OLD to NEW "
+                         "(nothing when it did not), then exit; reads no releases")
     args = ap.parse_args(argv)
+
+    if args.compare:
+        old, new = (f.read_text(encoding="utf-8") for f in args.compare)
+        comment = change_comment(old, new)
+        if comment:
+            sys.stdout.write(comment)
+        return 0
 
     markers = find_markers()
     if not markers:

@@ -55,7 +55,14 @@ jobs:
           if [ "$BEHIND" -gt 0 ]; then
             title="Product pages are $BEHIND release(s) behind"
             if [ -n "$open" ]; then
+              # A body edit notifies nobody, so a release that joins an open
+              # issue gets a comment too. Additions only; nothing new, no comment.
+              gh issue view "$open" --json body --jq .body > previous.md
+              python scripts/release-review.py --compare previous.md body.md > comment.md
               gh issue edit "$open" --title "$title" --body-file body.md
+              if [ -s comment.md ]; then
+                gh issue comment "$open" --body-file comment.md
+              fi
             else
               gh issue create --title "$title" --label release-review --body-file body.md
             fi
