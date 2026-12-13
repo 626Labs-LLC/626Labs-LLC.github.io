@@ -5,10 +5,15 @@
 // data handled — request body is {outcome, filmCount} only.
 //
 // Deploy: `firebase deploy --only functions:logPlay` (see README.md).
+//
+// Also exports `tmdbProxy`, the server side of the widget's TMDB lookups
+// (logic in tmdbProxyCore.js; deploy: `firebase deploy --only functions:tmdbProxy`).
 
 import { onRequest } from 'firebase-functions/v2/https';
+import { defineSecret } from 'firebase-functions/params';
 import { initializeApp } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import { createCache, createLimiter, handleProxy } from './tmdbProxyCore.js';
 
 initializeApp();
 
@@ -74,3 +79,29 @@ export const logPlay = onRequest({ cors: false, region: 'us-central1' }, async (
     res.status(500).send('write failed');
   }
 });
+
+// ─── tmdbProxy ───────────────────────────────────────────────────────
+//
+// The widget's two TMDB lookups, with the key held in Secret Manager
+// (`firebase functions:secrets:set TMDB_API_KEY`). maxInstances bounds what
+// a flood can cost; the per-instance limiter and cache do the rest.
+
+const tmdbApiKey = defineSecret('TMDB_API_KEY');
+const proxyCache = createCache({ max: 2000, ttlMs: 24 * 60 * 60 * 1000 });
+const proxyLimiter = createLimiter({ limit: 120, windowMs: 60 * 1000 });
+
+export const tmdbProxy = onRequest(
+  { cors: false, region: 'us-central1', secrets: [tmdbApiKey], maxInstances: 3 },
+  async (req, res) => {
+    const result = await handleProxy(
+      { method: req.method, query: req.query, ip: req.ip },
+      { apiKey: tmdbApiKey.value(), fetchImpl: fetch, cache: proxyCache, limiter: proxyLimiter }
+    );
+    Object.entries(result.headers).forEach(([k, v]) => res.setHeader(k, v));
+    if (result.body === null) {
+      res.status(result.status).end();
+      return;
+    }
+    res.status(result.status).json(result.body);
+  }
+);

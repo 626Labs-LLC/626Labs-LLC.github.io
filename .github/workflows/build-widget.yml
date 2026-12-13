@@ -1,9 +1,11 @@
 name: Build Widget (bacon-trail)
 
 # Rebuilds the embedded Birthday Bacon Trail widget whenever its source,
-# Vite config, package.json, or this workflow changes. The build bakes
-# VITE_TMDB_API_KEY into the IIFE bundle from the repo secret so the
-# live widget on 626labs.dev never ships an empty key. Result bundle
+# Vite config, package.json, or this workflow changes. The widget holds no
+# TMDB key: its lookups go through tmdbProxy (apps/widget-bacon-trail/
+# functions), whose URL comes from the VITE_TMDB_PROXY_URL repo variable.
+# The build refuses to run against a proxy that does not answer, and fails
+# if a TMDB key or a direct TMDB API call shows up in the bundle. Result bundle
 # (widget.js + widget.css + sourcemap + copied data/birthdays/) is
 # committed back to `widget-bacon-trail/` at the hub root so GitHub
 # Pages picks it up on the next deploy.
@@ -53,15 +55,37 @@ jobs:
         working-directory: apps/widget-bacon-trail
         run: npm run test
 
+      - name: Check the TMDB proxy answers
+        env:
+          PROXY: ${{ vars.VITE_TMDB_PROXY_URL }}
+        run: |
+          if [[ -z "$PROXY" ]]; then
+            echo "::error::Repo variable VITE_TMDB_PROXY_URL is not set." >&2
+            exit 1
+          fi
+          # Kevin Bacon's film credits: the one lookup every round can reach.
+          code=$(curl -s -o /tmp/proxy.json -w '%{http_code}' "$PROXY?kind=person&id=4724")
+          if [[ "$code" != "200" ]] || ! grep -q '"cast"' /tmp/proxy.json; then
+            echo "::error::TMDB proxy at $PROXY answered $code; deploy tmdbProxy before building." >&2
+            exit 1
+          fi
+
       - name: Build widget bundle
         working-directory: apps/widget-bacon-trail
         env:
-          VITE_TMDB_API_KEY: ${{ secrets.VITE_TMDB_API_KEY }}
+          VITE_TMDB_PROXY_URL: ${{ vars.VITE_TMDB_PROXY_URL }}
           # Optional — widget degrades gracefully if unset (no play
           # counters recorded). Populate after deploying the logPlay
           # Cloud Function.
           VITE_STATS_ENDPOINT: ${{ secrets.VITE_STATS_ENDPOINT }}
         run: npm run build
+
+      - name: Check the bundle carries no TMDB key
+        run: |
+          if grep -Eq 'api_key|api\.themoviedb\.org' widget-bacon-trail/widget.js; then
+            echo "::error::widget.js calls TMDB directly or carries a key. Lookups go through tmdbProxy." >&2
+            exit 1
+          fi
 
       - name: Report bundle size
         working-directory: apps/widget-bacon-trail
