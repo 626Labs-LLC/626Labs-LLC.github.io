@@ -232,3 +232,65 @@ def test_family_labels_read_in_the_issue():
     assert rr.family_label("mac") == "`-mac`"
     assert rr.family_label("vibe-sec-") == "`vibe-sec-v*`"
     assert rr.family_label("vibe-sec-mac") == "`vibe-sec-v*-mac`"
+
+
+def _body(*sections):
+    lines = ["2 releases landed.", ""]
+    for heading, items in sections:
+        lines += [f"## {heading}", ""] + [f"- {i}" for i in items] + [""]
+    return "\n".join(lines)
+
+
+def test_a_grown_list_gets_a_comment_naming_only_the_new_entries():
+    # Body edits send no notification (the Sanduhr 2.50.0 release sat unseen
+    # on an open issue, 2026-12-12), so additions are posted as a comment.
+    old = _body(("`a.html`, o/a", ["v2"]))
+    new = _body(("`a.html`, o/a", ["v2", "v3"]), ("`b.html`, o/b", ["v9"]))
+    comment = rr.change_comment(old, new)
+    assert comment.startswith("2 new releases")
+    assert "- v3" in comment and "- v9" in comment
+    assert "- v2" not in comment
+    assert "**`a.html`, o/a**" in comment and "**`b.html`, o/b**" in comment
+
+
+def test_no_comment_when_nothing_was_added():
+    old = _body(("`a.html`, o/a", ["v2", "v3"]), ("`b.html`, o/b", ["v9"]))
+    assert rr.change_comment(old, old) is None
+    cleared = _body(("`a.html`, o/a", ["v2", "v3"]))
+    assert rr.change_comment(old, cleared) is None
+
+
+def test_the_same_tag_on_a_second_page_is_new():
+    old = _body(("`a.html`, o/r", ["v3"]))
+    new = _body(("`a.html`, o/r", ["v3"]), ("`b.html`, o/r", ["v3"]))
+    comment = rr.change_comment(old, new)
+    assert comment.startswith("1 new release on")
+    assert "`b.html`" in comment and "`a.html`" not in comment
+
+
+def test_compare_mode_prints_the_comment_and_reads_no_releases(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(rr, "fetch_releases", lambda repo: pytest.fail("fetched releases"))
+    old, new = tmp_path / "old.md", tmp_path / "new.md"
+    old.write_text(_body(("`a.html`, o/a", ["v2"])), encoding="utf-8")
+    new.write_text(_body(("`a.html`, o/a", ["v2", "v3"])), encoding="utf-8")
+    assert rr.main(["--compare", str(old), str(new)]) == 0
+    assert "- v3" in capsys.readouterr().out
+    assert rr.main(["--compare", str(old), str(old)]) == 0
+    assert capsys.readouterr().out == ""
+
+
+def test_workflow_comments_when_an_open_issue_grows():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "--compare previous.md body.md" in text
+    assert "gh issue comment" in text
+
+
+def test_a_moved_marker_does_not_make_the_rest_of_its_list_new():
+    rels = [rel("v3", "2026-10-03T00:00:00Z"), rel("v2", "2026-10-02T00:00:00Z")]
+    before = rr.render_body([{"page": "a.html", "repo": "o/r", "tag": "v1", "releases": rels}], generated=set())
+    after = rr.render_body([{"page": "a.html", "repo": "o/r", "tag": "v2", "releases": rels[:1]}], generated=set())
+    assert rr.change_comment(before, after) is None
+    grown = rr.render_body([{"page": "a.html", "repo": "o/r", "tag": "v2",
+                             "releases": [rel("v4", "2026-10-04T00:00:00Z")] + rels[:1]}], generated=set())
+    comment = rr.change_comment(after, grown)
+    assert "`v4`" in comment and "`v3`" not in comment and "checked through" not in comment
