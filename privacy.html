@@ -166,7 +166,7 @@
     <p class="page-meta">
       626Labs LLC <span class="sep">·</span>
       Fort Worth, Texas <span class="sep">·</span>
-      Last updated 2026-12-10
+      Last updated 2026-12-12
     </p>
   </div>
 </header>
@@ -370,18 +370,19 @@
       <strong>Where data lives.</strong> Your Nexus Mods sign-in token is stored at <code>%APPDATA%\ModManagerBuilder\nexus.json</code>, encrypted with Windows DPAPI and tied to your Windows user account; it is never sent to 626Labs. Settings, game registrations, and restore points live under <code>%APPDATA%\ModManagerBuilder\</code>; logs, caches, and update stamps live under <code>%LOCALAPPDATA%\ModManagerBuilder\</code>; profiles, turned-off mods, save snapshots and per-game logs live in a <code>_626mods</code> folder beside each game library (or the data folder you chose for a game). When the launcher removes a mod file from a game folder, it moves the file to a holding area instead of deleting it.
     </p>
     <p>
-      <strong>What touches the network.</strong> Three distinct paths, each with a different destination:
+      <strong>What touches the network.</strong> Four distinct paths, each with a different destination:
     </p>
     <ul>
       <li><strong>Game definitions.</strong> The launcher fetches its game manifest directly from GitHub (the public <code>626-game-manifest</code> repository), verifies the manifest's ECDSA signature against a key pinned in the app before trusting it, and checks at most once every 24 hours, controlled by the auto-update definitions setting. Your IP address goes to GitHub, not to 626Labs.</li>
       <li><strong>CurseForge metadata.</strong> Mod lookups go to <code>626-mod-metadata-proxy.626labs.workers.dev</code>, a Cloudflare Worker we operate for one reason: it holds the CurseForge API key server-side so the key does not ship inside the app. The Worker forwards a fixed allowlist of CurseForge lookup requests and returns the responses. 626Labs does not log and does not retain requests to this proxy: the Worker's code contains no logging or storage, and its Cloudflare observability features are disabled. Cloudflare, as the network provider, processes standard request metadata such as your IP address in transit, under Cloudflare's own privacy policy.</li>
       <li><strong>Nexus Mods.</strong> Signing in to Nexus uses OAuth directly between your machine and Nexus Mods; that traffic and your Nexus account are governed by Nexus Mods' privacy policy.</li>
+      <li><strong>Cover art.</strong> To show a cover for a game you add, the launcher looks the game up by its store id in Steam's public store service or the Microsoft Store's public catalog, and downloads the poster from their image servers. No account is involved and nothing about you is sent beyond the game's id. Your IP address goes to Valve or Microsoft, not to 626Labs.</li>
     </ul>
     <p>
-      The launcher also checks GitHub Releases for its own updates at most once every 24 hours. The Microsoft Store build ships with no plugin feed; the GitHub build can fetch its optional Nexus integration plugin and verifies it before loading.
+      The launcher also checks GitHub Releases for its own updates at most once every 24 hours. Both builds include the Nexus integration; neither downloads plugins.
     </p>
     <p>
-      <strong>Third parties.</strong> GitHub (manifest and update reads), Cloudflare (hosts and carries the proxy's traffic), CurseForge (receives the lookup requests the proxy forwards, under CurseForge's terms), and Nexus Mods (direct OAuth, under Nexus's policy).
+      <strong>Third parties.</strong> GitHub (manifest and update reads), Cloudflare (hosts and carries the proxy's traffic), CurseForge (receives the lookup requests the proxy forwards, under CurseForge's terms), Nexus Mods (direct OAuth, under Nexus's policy), Valve / Steam (cover lookups and images), and Microsoft (Store catalog and images).
     </p>
     <p>
       <strong>Removal.</strong> There is no server-side account or state to delete; everything the launcher stores is on your device. Uninstalling doesn't automatically wipe your stored Nexus token or app data. To remove everything, delete <code>%APPDATA%\ModManagerBuilder\</code> and <code>%LOCALAPPDATA%\ModManagerBuilder\</code> (settings, your game list, the encrypted Nexus token, caches), and the <code>_626mods</code> folder beside each game library, or the data folder you chose for a game. <code>_626mods</code> holds the mods you turned off, so delete it only if you don't want them back. On a Microsoft Store install that never had another copy of the app, the first two may instead live inside the app's package folder, which uninstalling removes.
