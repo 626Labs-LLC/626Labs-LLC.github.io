@@ -4259,6 +4259,33 @@
           },
           {
             "type": "section",
+            "id": "see-them-work",
+            "heading": "See them work",
+            "aside": "3:56 on YouTube",
+            "blocks": [
+              {
+                "type": "showcase",
+                "wide": true,
+                "lazy": true,
+                "src": "/assets/rororo-family/ur-task-walkthrough.jpg",
+                "alt": "Watch on YouTube: I taught an AI to play Roblox. Three Roblox alts in Pet Simulator 99 beside the Ur Task window.",
+                "href": "https://youtu.be/hXA3ou_kLHc",
+                "external": true,
+                "track": "youtube-ur-task-walkthrough"
+              },
+              {
+                "type": "cta",
+                "style": "arrow",
+                "text": "Ur Task records a macro once and plays it on every alt. Ur OCR fires one when something shows up on screen. And through Ur MCP, Claude plays Pet Simulator 99 on its own. The whole walkthrough, in under four minutes.",
+                "label": "Watch the walkthrough on YouTube",
+                "href": "https://youtu.be/hXA3ou_kLHc",
+                "external": true,
+                "track": "youtube-ur-task-walkthrough"
+              }
+            ]
+          },
+          {
+            "type": "section",
             "heading": "Installing a plugin",
             "aside": "two ways in",
             "blocks": [

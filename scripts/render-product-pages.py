@@ -639,11 +639,18 @@ BADGE_ICONS = {
 
 def block_showcase(b: dict, product: dict) -> str:
     """One framed hero image, centered. `wide` runs it the full column (an
-    app's main window), not a phone-sized frame."""
+    app's main window), not a phone-sized frame. `href` makes the image a
+    link (a video's thumbnail out to YouTube: a link, never an embed, so the
+    page loads no player script or third-party cookie); `lazy` is for an
+    image below the fold."""
     wide = " wide" if b.get("wide") else ""
+    lazy = ' loading="lazy"' if b.get("lazy") else ""
+    img = f'<img src="{e(b["src"])}" alt="{e(b["alt"])}"{_size(product, b["src"])}{lazy} />'
+    if b.get("href"):
+        img = f"<a{link_attrs(product, b)}>{img}</a>"
     return (
         f'    <div class="showcase{wide}"><div class="showcase-frame">\n'
-        f'      <img src="{e(b["src"])}" alt="{e(b["alt"])}"{_size(product, b["src"])} />\n'
+        f"      {img}\n"
         "    </div></div>\n"
     )
 

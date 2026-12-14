@@ -617,3 +617,24 @@ def test_rororo_discord_cta_follows_the_invite(invite, present):
     html = rpp.render_page({**_product("rororo"), "_content": content, "_root": ROOT}, "slate-broadsheet")
     assert ('data-track="discord-join"' in html) is present
     assert ("https://discord.gg/abc" in html) is present
+
+
+def test_showcase_can_link_out_lazily(tmp_path):
+    # A video thumbnail on rororo-plugins.html (2026-12-13): a link to
+    # YouTube, never an embed, so the page loads no player or cookie.
+    _png(tmp_path / "assets" / "thumb.png", (160, 90))
+    p = _minimal()
+    p["_root"] = tmp_path
+    show = rpp.block_showcase({"src": "/assets/thumb.png", "alt": "V", "lazy": True,
+                               "href": "https://youtu.be/x", "external": True,
+                               "track": "yt"}, p)
+    assert '<a href="https://youtu.be/x" target="_blank" rel="noopener" data-track="yt">' in show
+    assert 'alt="V" width="160" height="90" loading="lazy" /></a>' in show
+    plain = rpp.block_showcase({"src": "/assets/thumb.png", "alt": "V"}, p)
+    assert "<a " not in plain and "loading" not in plain
+
+
+def test_no_generated_page_embeds_a_youtube_player():
+    for rel in rpp.generated_pages(ROOT):
+        html = _read(rel).lower()
+        assert "youtube.com/embed" not in html and "youtube-nocookie" not in html, rel
