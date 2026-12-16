@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-16T02:40:39.990Z",
+ "fetchedAt": "2026-12-16T17:38:02.943Z",
  "windowDays": 30,
  "apps": {
   "9NMJCS390KWB": {
@@ -207,6 +207,13 @@
      "dailyNewUsers": 109,
      "dailySessionCount": 1517,
      "engagementDurationMinutes": 1781.4
+    },
+    "2026-12-15": {
+     "dailyActiveUsers": 661,
+     "dailyActiveDevices": 654,
+     "dailyNewUsers": 77,
+     "dailySessionCount": 1333,
+     "engagementDurationMinutes": 1387.4
     }
    },
    "installsDaily": {
@@ -296,6 +303,9 @@
     },
     "2026-12-14": {
      "successfulInstallCount": 181
+    },
+    "2026-12-15": {
+     "successfulInstallCount": 157
     }
    },
    "acquisitionsDaily": {
@@ -386,72 +396,75 @@
     "2026-12-14": {
      "acquisitionQuantity": 85
     },
+    "2026-12-15": {
+     "acquisitionQuantity": 76
+    },
     "2026-12-16": {
-     "acquisitionQuantity": 10
+     "acquisitionQuantity": 9
     }
    },
    "installsByMarket": {
-    "US": 2345,
-    "PH": 1143,
-    "BR": 715,
-    "RU": 612,
-    "GB": 506,
-    "PL": 450,
-    "DE": 386,
-    "FR": 383,
-    "IN": 311,
-    "ID": 296,
-    "CA": 294,
-    "AU": 268,
+    "US": 2384,
+    "PH": 1155,
+    "BR": 734,
+    "RU": 618,
+    "GB": 516,
+    "PL": 455,
+    "DE": 394,
+    "FR": 387,
+    "IN": 317,
+    "ID": 303,
+    "CA": 296,
+    "AU": 272,
     "NL": 172,
+    "VN": 170,
     "UA": 168,
-    "VN": 168,
-    "TH": 166,
-    "JP": 130,
-    "MY": 125,
-    "TR": 114,
-    "SG": 113,
-    "CZ": 104,
-    "RO": 94,
+    "TH": 168,
+    "JP": 131,
+    "MY": 126,
+    "TR": 116,
+    "SG": 115,
+    "CZ": 105,
+    "RO": 95,
     "KR": 93,
+    "IT": 86,
     "DK": 85,
-    "IT": 85,
-    "BE": 84,
+    "BE": 85,
     "SE": 83,
-    "TW": 78,
+    "TW": 79,
+    "ES": 70,
     "NO": 69,
-    "ES": 69,
+    "NZ": 65,
     "ZA": 64,
     "PT": 64,
-    "NZ": 63,
-    "PK": 62,
+    "PK": 63,
     "MX": 61,
-    "AR": 55,
+    "AR": 56,
     "HK": 55,
     "KZ": 46,
-    "AE": 45,
+    "AE": 46,
     "BY": 45,
     "SA": 42,
+    "LT": 41,
     "CO": 39,
-    "LT": 39,
-    "BD": 38,
+    "BD": 39,
     "FI": 38,
     "PE": 37,
-    "SK": 35,
+    "SK": 37,
     "IL": 33,
+    "KH": 33,
     "MA": 32,
-    "KH": 32,
-    "NP": 31,
+    "NP": 32,
     "AT": 31,
+    "IE": 27,
     "CH": 26,
-    "IE": 26,
     "EE": 26,
-    "GR": 25,
+    "GR": 26,
     "KE": 25,
     "HU": 24,
     "CL": 24,
     "CN": 23,
-    "BG": 22,
+    "BG": 23,
     "EG": 22,
     "HR": 21,
     "LV": 19,
@@ -465,9 +478,9 @@
     "IQ": 13,
     "BA": 11,
     "MD": 11,
+    "JM": 11,
     "DZ": 10,
     "RS": 10,
-    "JM": 10,
     "MT": 9,
     "KW": 9,
     "BN": 9,
@@ -489,9 +502,9 @@
     "LY": 5,
     "ME": 5,
     "QA": 5,
+    "JO": 5,
     "VI": 4,
     "TT": 4,
-    "JO": 4,
     "AM": 4,
     "PY": 4,
     "NI": 4,
@@ -507,6 +520,7 @@
     "RE": 3,
     "CY": 3,
     "AL": 3,
+    "LB": 3,
     "GT": 2,
     "IS": 2,
     "GA": 2,
@@ -515,7 +529,6 @@
     "ZW": 2,
     "VC": 2,
     "FJ": 2,
-    "LB": 2,
     "NA": 2,
     "GU": 2,
     "GP": 2,
@@ -544,12 +557,13 @@
     "MK": 1,
     "PS": 1,
     "TZ": 1,
-    "LU": 1
+    "LU": 1,
+    "TO": 1
    },
    "campaignsWindow": {
     "site-product": {
-     "clicks": 114,
-     "conversions": 52
+     "clicks": 117,
+     "conversions": 54
     },
     "github-readme": {
      "clicks": 3,
@@ -557,6 +571,28 @@
     }
    },
    "reviews": [
+    {
+     "reviewerName": "ayam",
+     "rating": 5,
+     "reviewTitle": null,
+     "reviewText": null,
+     "market": "ID",
+     "date": "12/15/2026 6:52:58 PM",
+     "packageVersion": "1.42.2.0",
+     "isRevised": false,
+     "id": "fac9dac3-4f7f-fd2a-b3b9-4a5a10c52c64"
+    },
+    {
+     "reviewerName": "Oriana",
+     "rating": 5,
+     "reviewTitle": null,
+     "reviewText": null,
+     "market": "PH",
+     "date": "12/15/2026 4:22:17 PM",
+     "packageVersion": "1.44.0.0",
+     "isRevised": false,
+     "id": "bf8d344f-43a2-8297-1a13-36c92a611608"
+    },
     {
      "reviewerName": "Micah",
      "rating": 5,
@@ -1025,9 +1061,9 @@
     "twoStars": 0,
     "threeStars": 3,
     "fourStars": 4,
-    "fiveStars": 33,
-    "total": 42,
-    "average": 4.57,
+    "fiveStars": 35,
+    "total": 44,
+    "average": 4.59,
     "oneStarWithText": 2
    },
    "failuresWindow": [
@@ -1069,8 +1105,8 @@
     }
    ],
    "unclassifiedHits": {
-    "eventCount": 782,
-    "deviceCount": 582
+    "eventCount": 811,
+    "deviceCount": 596
    }
   },
   "9N53V6RRJK95": {
@@ -1222,6 +1258,13 @@
      "dailyNewUsers": 1,
      "dailySessionCount": 2,
      "engagementDurationMinutes": 1
+    },
+    "2026-12-15": {
+     "dailyActiveUsers": 2,
+     "dailyActiveDevices": 2,
+     "dailyNewUsers": 2,
+     "dailySessionCount": 3,
+     "engagementDurationMinutes": 1.8
     }
    },
    "installsDaily": {
@@ -1305,6 +1348,9 @@
     },
     "2026-12-13": {
      "successfulInstallCount": 8
+    },
+    "2026-12-15": {
+     "successfulInstallCount": 3
     }
    },
    "acquisitionsDaily": {
@@ -1379,10 +1425,13 @@
     },
     "2026-12-13": {
      "acquisitionQuantity": 3
+    },
+    "2026-12-15": {
+     "acquisitionQuantity": 3
     }
    },
    "installsByMarket": {
-    "US": 78,
+    "US": 79,
     "IN": 50,
     "DE": 14,
     "GB": 12,
@@ -1390,8 +1439,8 @@
     "RU": 10,
     "NL": 9,
     "ID": 8,
+    "TR": 8,
     "PL": 7,
-    "TR": 7,
     "ZA": 7,
     "NG": 6,
     "PH": 6,
@@ -1405,10 +1454,10 @@
     "PK": 4,
     "BR": 4,
     "CA": 4,
+    "FR": 4,
     "TW": 3,
     "BE": 3,
     "SE": 3,
-    "FR": 3,
     "IT": 3,
     "CG": 2,
     "CN": 2,
@@ -1637,6 +1686,13 @@
      "dailyNewUsers": 1,
      "dailySessionCount": 3,
      "engagementDurationMinutes": 0.2
+    },
+    "2026-12-15": {
+     "dailyActiveUsers": 2,
+     "dailyActiveDevices": 2,
+     "dailyNewUsers": 1,
+     "dailySessionCount": 3,
+     "engagementDurationMinutes": 0.5
     }
    },
    "installsDaily": {
@@ -1687,6 +1743,9 @@
     },
     "2026-12-12": {
      "successfulInstallCount": 1
+    },
+    "2026-12-15": {
+     "successfulInstallCount": 2
     }
    },
    "acquisitionsDaily": {
@@ -1704,9 +1763,9 @@
     }
    },
    "installsByMarket": {
-    "US": 41,
+    "US": 42,
+    "IN": 9,
     "CN": 8,
-    "IN": 8,
     "ES": 7,
     "BR": 7,
     "GB": 7,
@@ -1981,6 +2040,13 @@
      "dailyNewUsers": 4,
      "dailySessionCount": 10,
      "engagementDurationMinutes": 65.5
+    },
+    "2026-12-15": {
+     "dailyActiveUsers": 3,
+     "dailyActiveDevices": 3,
+     "dailyNewUsers": 0,
+     "dailySessionCount": 3,
+     "engagementDurationMinutes": 10.2
     }
    },
    "installsDaily": {
@@ -2067,6 +2133,9 @@
     },
     "2026-12-14": {
      "successfulInstallCount": 7
+    },
+    "2026-12-15": {
+     "successfulInstallCount": 5
     }
    },
    "acquisitionsDaily": {
@@ -2148,21 +2217,24 @@
     "2026-12-14": {
      "acquisitionQuantity": 7
     },
+    "2026-12-15": {
+     "acquisitionQuantity": 2
+    },
     "2026-12-16": {
      "acquisitionQuantity": 1
     }
    },
    "installsByMarket": {
-    "US": 196,
+    "US": 197,
     "IN": 74,
     "BR": 63,
     "GB": 40,
-    "DE": 38,
+    "DE": 39,
     "ID": 33,
     "PH": 31,
     "CA": 29,
     "ZA": 29,
-    "NG": 25,
+    "NG": 26,
     "AU": 25,
     "RU": 18,
     "PK": 17,
@@ -2175,13 +2247,13 @@
     "MX": 11,
     "IT": 10,
     "BD": 10,
-    "VN": 9,
+    "VN": 10,
     "MY": 9,
     "RO": 8,
     "JP": 8,
     "MA": 7,
+    "PT": 7,
     "ES": 6,
-    "PT": 6,
     "TH": 6,
     "IL": 5,
     "TT": 5,
@@ -2397,6 +2469,13 @@
      "dailyNewUsers": 0,
      "dailySessionCount": 1,
      "engagementDurationMinutes": 0.1
+    },
+    "2026-12-15": {
+     "dailyActiveUsers": 1,
+     "dailyActiveDevices": 1,
+     "dailyNewUsers": 0,
+     "dailySessionCount": 1,
+     "engagementDurationMinutes": 0.3
     }
    },
    "installsDaily": {
