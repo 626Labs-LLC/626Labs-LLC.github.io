@@ -1056,6 +1056,14 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
         <h3>Know when your agent is done</h3>
         <p>Since 2.47.0, Settings &rarr; Notifications sends a macOS notification, a card on the Desk or the notch glow when Claude Code, Codex or the Antigravity CLI finishes a long turn, and when Claude Code is waiting on you. It names the agent, the project and how long the turn ran, never anything that was said. Finished turns shorter than a minute are held back by default, and a switch holds everything back while the agent's app is in front. Claude Code's notices come from its hook, which you update in Settings &rarr; Claude Code: Claude Code hands the hook each prompt, and the hook keeps only the folder and the session. Nothing is sent anywhere.</p>
       </div>
+      <div class="card">
+        <h3>Streamer mode</h3>
+        <p>Since 2.51, one switch in Settings &rarr; Privacy, also in every Sanduhr menu, turns account labels, Claude Code folders, projects, skills, CI runners and the weather city into stable two-word codenames, and meeting titles into Meeting. It covers the widget, the Desk, the notch, notifications, the statusline and Settings; the numbers stay. <strong>Show the real name</strong> per name, <strong>Rename&hellip;</strong> a codename, or <strong>Shuffle codenames&hellip;</strong>. Off by default, and manual: Sanduhr never detects a capture. Exports and what the MCP server tells Claude keep real names, and Privacy lists what it can&rsquo;t hide.</p>
+      </div>
+      <div class="card">
+        <h3>Settings &amp;rarr; Privacy</h3>
+        <p>Since 2.52, <strong>What leaves this Mac</strong> lists each place Sanduhr talks to: claude.ai, Open-Meteo, GitHub, your own git remote and Claude Code, with when, what it carries and where to turn it off. <strong>What agents can change</strong> lists every MCP server tool, whether it is on, asks first or only reads, and where you decide.</p>
+      </div>
     </div>
 
     <div class="gallery-strip align-start">
