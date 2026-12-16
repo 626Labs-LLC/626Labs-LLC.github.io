@@ -1,10 +1,10 @@
 {
   "$comment": "RoRoRo web marketplace data. Catalog identity comes from the same plugins-catalog.json the app reads; version/date/installs come from each plugin repo’s live releases.",
   "host": {
-    "version": "1.44.0.0",
-    "releasedAt": "2026-12-11",
+    "version": "1.45.0.0",
+    "releasedAt": "2026-12-15",
     "storeUrl": "https://apps.microsoft.com/detail/9NMJCS390KWB",
-    "setupUrl": "https://github.com/estevanhernandez-stack-ed/ROROROblox/releases/download/v1.44.0.0/RORORO-win-Setup.exe",
+    "setupUrl": "https://github.com/estevanhernandez-stack-ed/ROROROblox/releases/download/v1.45.0.0/RORORO-win-Setup.exe",
     "releasesUrl": "https://github.com/estevanhernandez-stack-ed/ROROROblox/releases"
   },
   "plugins": [
@@ -16,7 +16,7 @@
       "version": "0.5.2",
       "releasedAt": "2026-07-07",
       "minHostVersion": "1.8.0.0",
-      "installs": 460,
+      "installs": 470,
       "repoUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-afk",
       "installUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-afk/releases/latest/download/",
       "zipUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-afk/releases/latest/download/plugin.zip"
@@ -29,7 +29,7 @@
       "version": "0.5.0",
       "releasedAt": "2026-10-26",
       "minHostVersion": "1.22.0",
-      "installs": 49,
+      "installs": 50,
       "repoUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-mcp",
       "installUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-mcp/releases/latest/download/",
       "zipUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-mcp/releases/latest/download/plugin.zip"
@@ -41,7 +41,7 @@
       "publisher": "626Labs LLC",
       "version": "0.5.1",
       "releasedAt": "2026-12-13",
-      "installs": 110,
+      "installs": 111,
       "repoUrl": "https://github.com/estevanhernandez-stack-ed/Ur-OCR",
       "installUrl": "https://github.com/estevanhernandez-stack-ed/Ur-OCR/releases/latest/download/",
       "zipUrl": "https://github.com/estevanhernandez-stack-ed/Ur-OCR/releases/latest/download/plugin.zip"
@@ -67,7 +67,7 @@
       "version": "0.13.1",
       "releasedAt": "2026-11-26",
       "minHostVersion": "1.19.0",
-      "installs": 434,
+      "installs": 439,
       "repoUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-task",
       "installUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-task/releases/latest/download/",
       "zipUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-task/releases/latest/download/plugin.zip"
