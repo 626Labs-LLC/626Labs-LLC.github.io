@@ -650,7 +650,9 @@
                 "linkLabel": "Install from the marketplace",
                 "icons": {
                   "626labs.ur-afk": "assets/rororo-family/ur-afk.svg",
+                  "626labs.ur-mcp": "assets/rororo-family/ur-mcp.png",
                   "626labs.ur-ocr": "assets/rororo-family/ur-ocr.svg",
+                  "626labs.ur-plug": "assets/rororo-family/ur-plug.png",
                   "626labs.ur-score": "assets/rororo-family/ur-score.png",
                   "626labs.ur-task": "assets/rororo-family/ur-task.svg"
                 },
@@ -4231,11 +4233,13 @@
                 "type": "pluginCatalog",
                 "icons": {
                   "626labs.ur-afk": "assets/rororo-family/ur-afk.svg",
+                  "626labs.ur-mcp": "assets/rororo-family/ur-mcp.png",
                   "626labs.ur-ocr": "assets/rororo-family/ur-ocr.svg",
+                  "626labs.ur-plug": "assets/rororo-family/ur-plug.png",
                   "626labs.ur-score": "assets/rororo-family/ur-score.png",
                   "626labs.ur-task": "assets/rororo-family/ur-task.svg"
                 },
-                "fallback": "Couldn't load the live catalog just now — the plugins themselves are fine. Browse them directly: <a href=\"https://github.com/estevanhernandez-stack-ed/rororo-ur-task/releases\">Ur Task</a> · <a href=\"https://github.com/estevanhernandez-stack-ed/Ur-OCR/releases\">Ur OCR</a> · <a href=\"https://github.com/estevanhernandez-stack-ed/Ur-Score/releases\">Ur Score</a> · <a href=\"https://github.com/estevanhernandez-stack-ed/rororo-ur-afk/releases\">Ur AFK</a>.",
+                "fallback": "Couldn't load the live catalog just now — the plugins themselves are fine. Browse them directly: <a href=\"https://github.com/estevanhernandez-stack-ed/rororo-ur-task/releases\">Ur Task</a> · <a href=\"https://github.com/estevanhernandez-stack-ed/Ur-OCR/releases\">Ur OCR</a> · <a href=\"https://github.com/estevanhernandez-stack-ed/Ur-Score/releases\">Ur Score</a> · <a href=\"https://github.com/estevanhernandez-stack-ed/rororo-ur-afk/releases\">Ur AFK</a> · <a href=\"https://github.com/estevanhernandez-stack-ed/rororo-ur-mcp/releases\">Ur MCP</a> · <a href=\"https://github.com/estevanhernandez-stack-ed/rororo-ur-plug/releases\">Ur Plug</a>.",
                 "meters": {
                   "626labs.ur-afk": {
                     "repo": "estevanhernandez-stack-ed/rororo-ur-afk",
@@ -4287,7 +4291,7 @@
           {
             "type": "section",
             "heading": "Installing a plugin",
-            "aside": "two ways in",
+            "aside": "three ways in",
             "blocks": [
               {
                 "type": "howto",
@@ -4296,9 +4300,11 @@
                     "key": "If your RoRoRo has the Plugins window",
                     "steps": [
                       "Direct-download builds (v1.9+): open <b>Plugins</b> — the marketplace is built in. Pick a plugin, click <b>Install</b>, done.",
+                      "With <b>Ur Plug</b> installed (RoRoRo 1.45+): pick a plugin from its list inside RoRoRo, on any edition that installs plugins by link. Ur Plug only asks. RoRoRo does the install.",
                       "On an older build, or to install anything by hand: click <b>Copy install URL</b> on a card here, then paste it into <b>Plugins → Install</b>.",
                       "RoRoRo fetches the manifest and <b>verifies the SHA-256</b> before unpacking anything, then shows a <b>consent sheet</b> — every capability the plugin wants, itemized, each one yours to allow.",
-                      "<b>Restart RoRoRo.</b> Plugins start with the host, so a fresh install runs after the restart prompt."
+                      "<b>Start it from Plugins.</b> A new plugin is not set to start with RoRoRo, so click <b>Launch</b> on its row.",
+                      "<b>Updates (1.45+):</b> about once a day, RoRoRo checks each plugin installed from a link for a newer version. An update shows its consent sheet before anything downloads. Capabilities you granted before arrive ticked, and new ones arrive unticked. One Settings switch, <b>Check installed plugins for updates</b>, turns it off."
                     ]
                   },
                   {
@@ -4306,6 +4312,7 @@
                     "paragraphs": [
                       "The Microsoft Store edition can't ship the in-app marketplace (Store policy draws the line at downloadable code), so <b>this page is its marketplace</b> — same catalog, same plugins.",
                       "Store users: plugins install the same way — <b>Copy install URL</b> here, paste into <b>Plugins → Install</b> in the app. The SHA-256 check and the consent sheet work identically on every edition.",
+                      "Ur Plug does not change that. It is a plugin you install by link, like any other on this page, not a feature of the Store build. Once it is in, you can pick plugins from its list, and RoRoRo still does every install through its own consent sheet.",
                       "Building your own? A plugin is a separate signed Windows app on the gRPC contract — ship <code>manifest.json</code> + <code>manifest.sha256</code> + <code>plugin.zip</code> as a GitHub release. Start at the <a href=\"https://github.com/estevanhernandez-stack-ed/ROROROblox/blob/main/docs/plugins/AUTHOR_GUIDE.md\">plugin author guide</a>."
                     ]
                   }
