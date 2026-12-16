@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="release-reviewed" content="estevanhernandez-stack-ed/ROROROblox@v1.44.0.0" />
+<meta name="release-reviewed" content="estevanhernandez-stack-ed/ROROROblox@v1.45.0.0" />
 <title>RoRoRo — multi-launcher for Roblox · 626Labs</title>
 <meta name="description" content="Run multiple Roblox clients side by side, each signed in as a different saved account. Native on Windows and macOS, plugin-extensible, free. An independent third-party tool — not affiliated with Roblox Corporation." />
 <link rel="canonical" href="https://626labs.dev/rororo.html" />
@@ -886,7 +886,7 @@ brew install --cask rororo</code>
       <div class="feature">
         <div class="key">11 · PLUGINS</div>
         <h3>Consent-gated plugins</h3>
-        <p>Extend RoRoRo with out-of-process plugins — separate signed apps behind a per-capability consent sheet, SHA-verified at install. The Ur family (Task, OCR, AFK) is live on the <a href="rororo-plugins.html">marketplace</a>.</p>
+        <p>Extend RoRoRo with out-of-process plugins — separate signed apps behind a per-capability consent sheet, SHA-verified at install. The Ur family (Task, OCR, AFK, Score, MCP and Plug) is live on the <a href="rororo-plugins.html">marketplace</a>.</p>
       </div>
       <div class="feature">
         <div class="key">12 · UPDATES</div>
@@ -952,6 +952,11 @@ brew install --cask rororo</code>
         <div class="key">24 · WHY IT DIDN&#x27;T LAND</div>
         <h3>It says why an account didn&#x27;t land</h3>
         <p>Since 1.44, when Roblox stops an account at its human check, the account's row says so within about 30 seconds and says where to clear it: the Roblox app on your phone. A disconnect shows Roblox's own code, a refused join or a lost connection says which, and History keeps the reason. The dropped-out alert says why too, and goes out when the check appears instead of when the window finally closes. While an account is stopped at a check, auto-rejoin, Launch multiple and plugins leave it alone; your own click on Launch still goes through. RoRoRo reads Roblox's own client log for this, read-only, and never clicks or types in the Roblox window.</p>
+      </div>
+      <div class="feature">
+        <div class="key">25 · PLUGIN UPDATES</div>
+        <h3>Plugins say when they have an update</h3>
+        <p>Since 1.45, RoRoRo checks each plugin you installed from a link about once a day. When a newer version is out, a <b>Plugin update</b> button shows, and the update asks on the same consent sheet as an install: capabilities you granted before arrive ticked, new ones unticked. If any step fails, the old version stays. One Settings switch, <b>Check installed plugins for updates</b>, turns it off. A plugin installed before 1.45 needs one reinstall from its link before it is checked.</p>
       </div>
     </div>
   </section>
@@ -1124,7 +1129,7 @@ brew install --cask rororo</code>
           <li>Paste the plugin's <b>GitHub release directory URL</b> into Install — the parent path that holds its <code>manifest.json</code>, <code>manifest.sha256</code>, and <code>plugin.zip</code>.</li>
           <li>RoRoRo fetches the manifest and <b>verifies the SHA-256</b> of the download against it — and refuses to extract on any mismatch.</li>
           <li>Review the <b>consent sheet</b>. Every capability the plugin declared is itemized; toggle each one before it gets access.</li>
-          <li><b>Restart RoRoRo.</b> Plugins start when RoRoRo launches, so a fresh install runs after the restart prompt.</li>
+          <li><b>Start it from Plugins.</b> A new plugin is not set to start with RoRoRo, so click <b>Launch</b> on its row.</li>
         </ol>
       </div>
       <div class="howto-col alt">
@@ -1152,11 +1157,6 @@ brew install --cask rororo</code>
         <span class="tag">In progress</span>
         <h3>Help when Roblox breaks something</h3>
         <p>An FAQ built from what people actually write in, issue forms that say what to include and what never to paste, and a way to get support through the 626Labs Discord without a GitHub account.</p>
-      </div>
-      <div class="card">
-        <span class="tag">In progress</span>
-        <h3>Plugins say when they have an update</h3>
-        <p>A notice when an installed plugin has a newer version, and an update that swaps it in without losing your consent settings. On the direct download first.</p>
       </div>
       <div class="card">
         <span class="tag">In progress</span>

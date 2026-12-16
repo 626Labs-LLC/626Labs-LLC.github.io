@@ -178,7 +178,7 @@
           "ogImage": "/assets/video/rororo/rororo-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/ROROROblox@v1.44.0.0"
+          "estevanhernandez-stack-ed/ROROROblox@v1.45.0.0"
         ],
         "clickTrack": {
           "prefix": "rororo-click/",
@@ -407,7 +407,7 @@
                   {
                     "key": "11 · PLUGINS",
                     "title": "Consent-gated plugins",
-                    "body": "Extend RoRoRo with out-of-process plugins — separate signed apps behind a per-capability consent sheet, SHA-verified at install. The Ur family (Task, OCR, AFK) is live on the <a href=\"rororo-plugins.html\">marketplace</a>."
+                    "body": "Extend RoRoRo with out-of-process plugins — separate signed apps behind a per-capability consent sheet, SHA-verified at install. The Ur family (Task, OCR, AFK, Score, MCP and Plug) is live on the <a href=\"rororo-plugins.html\">marketplace</a>."
                   },
                   {
                     "key": "12 · UPDATES",
@@ -473,6 +473,11 @@
                     "key": "24 · WHY IT DIDN'T LAND",
                     "title": "It says why an account didn't land",
                     "body": "Since 1.44, when Roblox stops an account at its human check, the account's row says so within about 30 seconds and says where to clear it: the Roblox app on your phone. A disconnect shows Roblox's own code, a refused join or a lost connection says which, and History keeps the reason. The dropped-out alert says why too, and goes out when the check appears instead of when the window finally closes. While an account is stopped at a check, auto-rejoin, Launch multiple and plugins leave it alone; your own click on Launch still goes through. RoRoRo reads Roblox's own client log for this, read-only, and never clicks or types in the Roblox window."
+                  },
+                  {
+                    "key": "25 · PLUGIN UPDATES",
+                    "title": "Plugins say when they have an update",
+                    "body": "Since 1.45, RoRoRo checks each plugin you installed from a link about once a day. When a newer version is out, a <b>Plugin update</b> button shows, and the update asks on the same consent sheet as an install: capabilities you granted before arrive ticked, new ones unticked. If any step fails, the old version stays. One Settings switch, <b>Check installed plugins for updates</b>, turns it off. A plugin installed before 1.45 needs one reinstall from its link before it is checked."
                   }
                 ]
               }
@@ -694,7 +699,7 @@
                       "Paste the plugin's <b>GitHub release directory URL</b> into Install — the parent path that holds its <code>manifest.json</code>, <code>manifest.sha256</code>, and <code>plugin.zip</code>.",
                       "RoRoRo fetches the manifest and <b>verifies the SHA-256</b> of the download against it — and refuses to extract on any mismatch.",
                       "Review the <b>consent sheet</b>. Every capability the plugin declared is itemized; toggle each one before it gets access.",
-                      "<b>Restart RoRoRo.</b> Plugins start when RoRoRo launches, so a fresh install runs after the restart prompt."
+                      "<b>Start it from Plugins.</b> A new plugin is not set to start with RoRoRo, so click <b>Launch</b> on its row."
                     ]
                   },
                   {
@@ -744,11 +749,6 @@
                     "tag": "In progress",
                     "title": "Help when Roblox breaks something",
                     "body": "An FAQ built from what people actually write in, issue forms that say what to include and what never to paste, and a way to get support through the 626Labs Discord without a GitHub account."
-                  },
-                  {
-                    "tag": "In progress",
-                    "title": "Plugins say when they have an update",
-                    "body": "A notice when an installed plugin has a newer version, and an update that swaps it in without losing your consent settings. On the direct download first."
                   },
                   {
                     "tag": "In progress",
@@ -922,7 +922,7 @@
           "ogImage": "/sanduhr/screenshot-desk-full.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/Sanduhr_f-r_Claude@v2.50.0-mac"
+          "estevanhernandez-stack-ed/Sanduhr_f-r_Claude@v2.52.0-mac"
         ],
         "nav": [
           {
@@ -1476,7 +1476,7 @@
       "id": "code-wrap",
       "title": "Code-Wrap",
       "tagline": "Your year in code, Wrapped style.",
-      "description": "One command turns the Claude Code, Codex, Gemini CLI and Antigravity logs and the git history already on your machine into story cards: hours with your agents, lines shipped, peak hour, longest streak, top projects and an archetype. Export them as PNGs or a vertical video. Runs on 127.0.0.1 only, nothing is uploaded, and project names stay hidden on exports until you tick them.",
+      "description": "One command turns the Claude Code, Codex, Gemini CLI and Antigravity logs and the git history already on your machine into story cards: hours your agents ran, lines shipped, peak hour, longest streak, top projects and an archetype. Export them as PNGs or a vertical video. Runs on 127.0.0.1 only, nothing is uploaded, and project names stay hidden on exports until you tick them.",
       "tags": [
         {
           "label": "CLI",
@@ -1514,7 +1514,7 @@
           "ogImage": "/assets/code-wrap/og-code-wrap.png"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/code-wrap@v0.1.0"
+          "estevanhernandez-stack-ed/code-wrap@v0.3.0"
         ],
         "nav": [
           {
@@ -1539,7 +1539,7 @@
             "eyebrow": "Command line · Node 20.11+ · runs on your machine",
             "title": "Your year in code.",
             "titleAccent": "Wrapped.",
-            "dek": "<b>Code-Wrap</b> reads the agent logs and git history already on your machine, then plays your year back as story cards: hours with your agents, lines shipped, your peak hour, your longest streak, your top projects. Export the cards as PNGs or a vertical video and share them.",
+            "dek": "<b>Code-Wrap</b> reads the agent logs and git history already on your machine, then plays your year back as story cards: hours your agents ran, lines shipped, your peak hour, your longest streak, your top projects. Export the cards as PNGs or a vertical video and share them.",
             "fine": "One command: <code>npx @626labs/code-wrap</code>. No account, no key, no config. Nothing leaves your machine.",
             "strip": [
               {
@@ -1593,7 +1593,7 @@
                   },
                   {
                     "n": "3",
-                    "text": "<strong>Export.</strong> Pick which project names to show (none, by default), then save the cards as PNGs or a video."
+                    "text": "<strong>Export.</strong> Pick which project names to show (none, by default), then save the cards as PNGs or a video. <code>code-wrap export</code> saves them with no page open, for a scheduled job (it needs Chrome or Edge)."
                   }
                 ]
               }
@@ -1685,7 +1685,7 @@
                   {
                     "key": "GIT",
                     "title": "Your commits, the whole year",
-                    "body": "Commits under your emails, merged pull requests and tags. Lockfiles, generated files and giant commits stay out of the line counts. Git covers the full year even when agent logs don't."
+                    "body": "Commits under your emails, and only the pull requests you merged and the releases you tagged. Lines count from the default branch, so a squashed branch counts once. Lockfiles, generated files and giant commits stay out of the line counts. Git covers the full year even when agent logs don't."
                   }
                 ]
               },
@@ -1730,12 +1730,12 @@
                   {
                     "label": "Names",
                     "title": "Hidden until you tick them",
-                    "body": "Project names are masked in the files Code-Wrap writes, and every export opens on a \"Before you share\" review with names hidden. Tick the ones you want to show."
+                    "body": "Every export opens on a \"Before you share\" review with names hidden. Tick the ones you want to show, or click <b>Hide names</b> to swap them for \"Project A\" on your own screen. The report file and <code>~/.code-wrap</code> can hold real names, so share the cards, not those files."
                   },
                   {
                     "label": "Work",
                     "title": "Employer work, walled off",
-                    "body": "Tag a folder or an agent config as work and it reads \"a work project\" in your personal report, or tag it excluded and it is never read. Separate personal and work reports when you want them."
+                    "body": "Tag a folder or an agent config as work and it reads \"a work project\" in your personal report, or tag it excluded and it is never read. Every run says how many projects have no tag, and <code>code-wrap sources --untagged</code> names them, so you catch employer work before you post. Separate personal and work reports when you want them."
                   },
                   {
                     "label": "Opt-in",
@@ -1798,7 +1798,7 @@
           "links": [
             {
               "label": "Privacy",
-              "href": "privacy.html#privacy-code-wrap"
+              "href": "/privacy.html#privacy-code-wrap"
             }
           ]
         }
@@ -2652,7 +2652,7 @@
           "ogImage": "/assets/video/mod-launcher/mod-launcher-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/626-mod-launcher@v0.30.0"
+          "estevanhernandez-stack-ed/626-mod-launcher@v0.31.0"
         ],
         "nav": [
           {
@@ -4038,7 +4038,7 @@
           "ogImage": "/assets/video/mod-launcher/mod-launcher-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/626-mod-launcher@v0.30.0"
+          "estevanhernandez-stack-ed/626-mod-launcher@v0.31.0"
         ],
         "nav": [
           {

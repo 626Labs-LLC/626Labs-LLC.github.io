@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="release-reviewed" content="estevanhernandez-stack-ed/code-wrap@v0.1.0" />
+<meta name="release-reviewed" content="estevanhernandez-stack-ed/code-wrap@v0.3.0" />
 <title>Code-Wrap · your year in code, Wrapped style · 626Labs</title>
 <meta name="description" content="Code-Wrap reads the Claude Code, Codex, Gemini CLI and Antigravity logs and the git history already on your machine, then plays your year back as story cards you can export as PNGs or a vertical video. Runs locally. Nothing is uploaded." />
 <link rel="canonical" href="https://626labs.dev/code-wrap/" />
@@ -709,7 +709,7 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
   <section class="hero">
     <p class="eyebrow">Command line · Node 20.11+ · runs on your machine</p>
     <h1>Your year in code. <em>Wrapped.</em></h1>
-    <p class="dek"><b>Code-Wrap</b> reads the agent logs and git history already on your machine, then plays your year back as story cards: hours with your agents, lines shipped, your peak hour, your longest streak, your top projects. Export the cards as PNGs or a vertical video and share them.</p>
+    <p class="dek"><b>Code-Wrap</b> reads the agent logs and git history already on your machine, then plays your year back as story cards: hours your agents ran, lines shipped, your peak hour, your longest streak, your top projects. Export the cards as PNGs or a vertical video and share them.</p>
     <p class="fine">One command: <code>npx @626labs/code-wrap</code>. No account, no key, no config. Nothing leaves your machine.</p>
 
     <div class="strip">
@@ -749,7 +749,7 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
     <ul class="stages">
       <li><b>1</b><strong>Run it.</strong> <code>npx @626labs/code-wrap</code> finds Claude Code, Codex, Gemini CLI, Antigravity and your git repos on its own.</li>
       <li><b>2</b><strong>Watch your year.</strong> Your browser opens on a local page. Step through the cards with the arrow keys or the buttons.</li>
-      <li><b>3</b><strong>Export.</strong> Pick which project names to show (none, by default), then save the cards as PNGs or a video.</li>
+      <li><b>3</b><strong>Export.</strong> Pick which project names to show (none, by default), then save the cards as PNGs or a video. <code>code-wrap export</code> saves them with no page open, for a scheduled job (it needs Chrome or Edge).</li>
     </ul>
   </section>
 
@@ -822,7 +822,7 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
       <div class="feature">
         <div class="key">GIT</div>
         <h3>Your commits, the whole year</h3>
-        <p>Commits under your emails, merged pull requests and tags. Lockfiles, generated files and giant commits stay out of the line counts. Git covers the full year even when agent logs don't.</p>
+        <p>Commits under your emails, and only the pull requests you merged and the releases you tagged. Lines count from the default branch, so a squashed branch counts once. Lockfiles, generated files and giant commits stay out of the line counts. Git covers the full year even when agent logs don't.</p>
       </div>
     </div>
 
@@ -861,12 +861,12 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
 
       <div class="trust-row">
         <span class="k">Names</span>
-        <div class="d"><span class="t">Hidden until you tick them</span>Project names are masked in the files Code-Wrap writes, and every export opens on a "Before you share" review with names hidden. Tick the ones you want to show.</div>
+        <div class="d"><span class="t">Hidden until you tick them</span>Every export opens on a "Before you share" review with names hidden. Tick the ones you want to show, or click <b>Hide names</b> to swap them for "Project A" on your own screen. The report file and <code>~/.code-wrap</code> can hold real names, so share the cards, not those files.</div>
       </div>
 
       <div class="trust-row">
         <span class="k">Work</span>
-        <div class="d"><span class="t">Employer work, walled off</span>Tag a folder or an agent config as work and it reads "a work project" in your personal report, or tag it excluded and it is never read. Separate personal and work reports when you want them.</div>
+        <div class="d"><span class="t">Employer work, walled off</span>Tag a folder or an agent config as work and it reads "a work project" in your personal report, or tag it excluded and it is never read. Every run says how many projects have no tag, and <code>code-wrap sources --untagged</code> names them, so you catch employer work before you post. Separate personal and work reports when you want them.</div>
       </div>
 
       <div class="trust-row">
@@ -914,7 +914,7 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
 <footer>
   <span>626Labs · Code-Wrap</span>
   <span class="disclaimer">&quot;Claude&quot; and &quot;Claude Code&quot; are trademarks of Anthropic PBC, &quot;Codex&quot; of OpenAI, &quot;Antigravity&quot; of Google LLC, used here to name the tools whose logs Code-Wrap reads. Code-Wrap is not affiliated with or endorsed by any of them.</span>
-  <span><a href="/">626labs.dev</a> · Imagine Something Else. · <a href="privacy.html#privacy-code-wrap">Privacy</a></span>
+  <span><a href="/">626labs.dev</a> · Imagine Something Else. · <a href="/privacy.html#privacy-code-wrap">Privacy</a></span>
   <a class="site-signature" href="/" aria-label="626Labs, home"></a>
 </footer>
 

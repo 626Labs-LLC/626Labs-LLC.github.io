@@ -39,6 +39,9 @@ jobs:
         # and 2026-12-01 issues were all 503s on links that resolved fine. Fewer
         # parallel requests and patient retries, not accepting 503, which would
         # hide a real outage.
+        # npmjs.com answers every automated request with 403 (2026-12-15,
+        # @626labs/code-wrap, which npm view finds), so it is excluded like the
+        # Store.
         with:
           args: >-
             --cache
@@ -58,6 +61,7 @@ jobs:
             --exclude '^https?://img\.youtube\.com/'
             --exclude '^https?://apps\.microsoft\.com/'
             --exclude '^https?://medium\.com/@'
+            --exclude '^https?://(www\.)?npmjs\.com/'
             --exclude '^https?://github\.com/.*/settings/?$'
             --exclude '^https?://(www\.)?themoviedb\.org/settings/'
             --exclude '^https?://www\.etsy\.com/'
