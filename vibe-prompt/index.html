@@ -8,7 +8,7 @@
   <title>vibe-prompt · Audit the prompts your app ships. · 626Labs</title>
   <meta name="description" content="Claude Code plugin for prompt audit and behavioral evaluation. Scans every prompt site, runs 14 structural smells across 5 dimensions, evals against production, grades for regressions, and routes confident fixes to diffs. By 626Labs." />
   <link rel="canonical" href="https://626labs.dev/vibe-prompt/" />
-  <meta name="release-reviewed" content="estevanhernandez-stack-ed/Vibe-Prompt@v0.8.3" />
+  <meta name="release-reviewed" content="estevanhernandez-stack-ed/Vibe-Prompt@v0.8.4" />
   <link rel="icon" type="image/png" href="/favicon-626.png" />
 
   <meta property="og:title" content="vibe-prompt · Audit the prompts your app ships." />
@@ -1056,7 +1056,7 @@
           <div class="card">
             <span class="cmd">/vibe-prompt:remediate</span>
             <h3>Confidence-routed fix diffs.</h3>
-            <p class="desc">Routes high-confidence findings to ready-to-apply diffs and lower-confidence ones to annotated review files. Backs up every prompt before touching it and keeps rollback explicit.</p>
+            <p class="desc">Stages every diff at 0.70 confidence or above and writes nothing to your source unless you pass <code>--auto-apply</code>, which writes the diffs at 0.90 or above. Lower-confidence findings go to annotated review files. Backs up every prompt before touching it and keeps rollback explicit.</p>
             <p class="reach">Reach for it <em>after audit surfaces issues you want to fix</em>.</p>
           </div>
 
@@ -1099,7 +1099,7 @@
         </div>
         <div class="brain-grid">
           <div>
-            <p>The loop runs left to right: <strong>scan</strong> inventories every prompt site read-only, <strong>audit</strong> applies the F1&ndash;F14 taxonomy statically, <strong>eval</strong> runs behavioral tests against your production model behind a cost gate, <strong>grade</strong> rolls everything into a composite score compared against a monotonic baseline, and <strong>remediate</strong> routes confident fixes to diffs with backup and explicit rollback. Each step is a standalone call &mdash; run the whole loop or drop in at any stage.</p>
+            <p>The loop runs left to right: <strong>scan</strong> inventories every prompt site read-only, <strong>audit</strong> applies the F1&ndash;F14 taxonomy statically, <strong>eval</strong> runs behavioral tests against your production model behind a cost gate, <strong>grade</strong> rolls everything into a composite score compared against a monotonic baseline, and <strong>remediate</strong> stages confident fixes as diffs and writes them only when you ask, with backup and explicit rollback. Each step is a standalone call &mdash; run the whole loop or drop in at any stage.</p>
             <p>The <strong>F1&ndash;F14 taxonomy</strong> covers 14 structural smell classes across five scoring dimensions: schema tightness (are outputs constrained or freeform?), persona consistency (does the assistant's identity hold across turns?), instruction clarity (are directives specific enough to survive model updates?), token efficiency (is the prompt spending tokens on things that matter?), and injection resistance (is user input sanitized before it reaches the model?). F10&ndash;F12 are the injection-surface smells &mdash; when those trigger, vibe-prompt hands off directly to <strong>vibe-sec</strong>, which carries the injection findings through its own security posture loop. The two plugins compose, neither depends on the other. F14 looks past the prompt at the API call around it: disabled or budgeted thinking, forced tool choice, the legacy computer tool, and positional response reads, all of which break on Claude Opus 5.5, Fable 5.1 and Sonnet 5.5. A model ID that is retired or due to retire within 60 days gets flagged with its date.</p>
             <p>The eval step uses a <strong>calibrated LLM-judge</strong>: a secondary model call that scores the primary output against a rubric derived from your audit findings. Calibration means the judge's pass threshold is tuned against known-good and known-bad examples from your own baseline, not a generic rubric &mdash; so the score means something specific to your app. Every eval run costs real tokens; the cost gate ensures you confirm spend before anything goes out.</p>
           </div>
@@ -1267,7 +1267,7 @@
             <span class="fc-mark" aria-hidden="true"><img src="/assets/brand/plugins/vibe-runbook-icon-transparent-512.png" alt="" /></span>
             <div>
               <div class="name">vibe-runbook</div>
-              <div class="role">runbook author and verifier, read-only</div>
+              <div class="role">runbook author and verifier</div>
             </div>
           </a>
           <a href="/vibe-recall/" class="family-card">

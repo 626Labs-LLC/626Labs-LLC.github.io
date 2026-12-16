@@ -6,20 +6,20 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/SpaceGrotesk-Variable.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/Inter-Variable.woff2" crossorigin />
   <title>vibe-runbook · A runbook that checks itself against the running system. · 626Labs</title>
-  <meta name="description" content="Claude Code plugin for runbooks. Drafts one from what your repo can prove, classifies every claim, then walks the machine-checkable ones against an environment you name. Read-only, never spends, honest about what it could not check. MIT. By 626Labs." />
+  <meta name="description" content="Claude Code plugin for runbooks. Drafts one from what your repo can prove, classifies every claim, then walks the machine-checkable ones against an environment you name. Shows every command before it runs, honest about what it could not check. MIT. By 626Labs." />
   <link rel="canonical" href="https://626labs.dev/vibe-runbook/" />
-  <meta name="release-reviewed" content="estevanhernandez-stack-ed/Vibe-Runbook@v0.2.2" />
+  <meta name="release-reviewed" content="estevanhernandez-stack-ed/Vibe-Runbook@v0.2.3" />
   <link rel="icon" type="image/png" href="/favicon-626.png" />
 
   <meta property="og:title" content="vibe-runbook · A runbook that checks itself against the running system." />
-  <meta property="og:description" content="Claude Code plugin for runbooks. Drafts one from what your repo can prove, classifies every claim, then walks the machine-checkable ones against an environment you name. Read-only, never spends, honest about what it could not check. MIT. By 626Labs." />
+  <meta property="og:description" content="Claude Code plugin for runbooks. Drafts one from what your repo can prove, classifies every claim, then walks the machine-checkable ones against an environment you name. Shows every command before it runs, honest about what it could not check. MIT. By 626Labs." />
   <meta property="og:url" content="https://626labs.dev/vibe-runbook/" />
   <meta property="og:image" content="https://626labs.dev/assets/brand/plugins/vibe-runbook-banner-1280x640.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="626Labs" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="vibe-runbook · A runbook that checks itself against the running system." />
-  <meta name="twitter:description" content="Claude Code plugin for runbooks. Drafts one from what your repo can prove, classifies every claim, then walks the machine-checkable ones against an environment you name. Read-only, never spends, honest about what it could not check. MIT. By 626Labs." />
+  <meta name="twitter:description" content="Claude Code plugin for runbooks. Drafts one from what your repo can prove, classifies every claim, then walks the machine-checkable ones against an environment you name. Shows every command before it runs, honest about what it could not check. MIT. By 626Labs." />
   <meta name="twitter:image" content="https://626labs.dev/assets/brand/plugins/vibe-runbook-banner-1280x640.png" />
 
   <script type="application/ld+json">
@@ -28,7 +28,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://626labs.dev/vibe-runbook/#software",
   "name": "vibe-runbook",
-  "description": "Claude Code plugin for runbooks. Drafts one from what your repo can prove, classifies every claim, then walks the machine-checkable ones against an environment you name. Read-only, never spends, honest about what it could not check. MIT. By 626Labs.",
+  "description": "Claude Code plugin for runbooks. Drafts one from what your repo can prove, classifies every claim, then walks the machine-checkable ones against an environment you name. Shows every command before it runs, honest about what it could not check. MIT. By 626Labs.",
   "url": "https://626labs.dev/vibe-runbook/",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Claude Code",
@@ -977,7 +977,7 @@
           <div class="hero-left">
             <span class="eyebrow">626Labs · Claude Code plugin</span>
             <h1>A runbook that checks itself against the running system.</h1>
-            <p class="hero-subhead">A runbook says do X and you will see W. Nothing checks whether that is still true. vibe-runbook writes one by inspecting your app, then walks its claims against a running system &mdash; read-only, never spends, and honest about what it could not check. Every report says <em>checked N of M enumerated</em>.</p>
+            <p class="hero-subhead">A runbook says do X and you will see W. Nothing checks whether that is still true. vibe-runbook writes one by inspecting your app, then walks its claims against a running system &mdash; it shows you every command before it runs, and it is honest about what it could not check. Every report says <em>checked N of M enumerated</em>.</p>
             <div class="hero-ctas">
               <a href="#install" class="btn btn-primary">Install plugin</a><a href="https://github.com/estevanhernandez-stack-ed/Vibe-Runbook" class="btn btn-ghost">View on GitHub</a>
             </div>
@@ -1018,7 +1018,7 @@
         <div class="section-head">
           <span class="eyebrow">01 · What it does</span>
           <h2>Seven commands, from drafting a runbook to keeping it true.</h2>
-          <p class="lead">Scan reads, walk checks, remediate rewrites, author drafts. The walk is read-only and never spends; the rewrite diffs by default and backs up every file it touches.</p>
+          <p class="lead">Scan reads, walk checks, remediate rewrites, author drafts. The walk lists its commands and waits for your yes; the rewrite diffs by default and backs up every file it touches.</p>
         </div>
 
         <div class="cards-grid">
@@ -1032,7 +1032,7 @@
           <div class="card">
             <span class="cmd">/vibe-runbook:walk</span>
             <h3>Check it against a named environment.</h3>
-            <p class="desc">Walks the machine-checkable claims with six verdicts: PASS, FAIL, BLOCKED, SPENDS, HUMAN, QUESTION. Read-only, never spends, and <code>--env</code> is required. A missing credential hard-stops as BLOCKED with the exact ask instead of quietly walking your local machine.</p>
+            <p class="desc">Walks the machine-checkable claims with six verdicts: PASS, FAIL, BLOCKED, SPENDS, HUMAN, QUESTION. It lists its commands and runs them only after your yes, and <code>--env</code> is required. A step whose heading says it spends is reported as SPENDS and not run. A missing credential hard-stops as BLOCKED with the exact ask instead of quietly walking your local machine.</p>
             <p class="reach">Reach for it <em>when you want to know which lines of the runbook are still true today</em>.</p>
           </div>
 
@@ -1083,12 +1083,12 @@
         <div class="brain-grid">
           <div>
             <p>A document that says it tested 17 rooms is not lying when there are now 12. So <strong>a receipt is reported and never failed</strong>: past-tense coverage records drift because the world moved. Pins are different. A pin is a value that identifies the running system, and the walk checks it. Enumeration is mechanical and exhaustive, never sampled, and every report states <strong>checked N of M enumerated</strong>.</p>
-            <p>Four invariants hold on every walk. <strong>Credential preflight hard-stops.</strong> <strong>Nothing spends:</strong> a billable check is reported as SPENDS with what a full walk would cost, and never run. <strong>No secret is printed:</strong> shapes, statuses and counts only. <strong>The contract source beats the guess:</strong> when the runbook is ambiguous about an interface, it reads the route table or client definition.</p>
+            <p>Four invariants hold on every walk. <strong>Credential preflight hard-stops.</strong> <strong>A step marked as spending is skipped:</strong> when its heading says it spends, it is reported as SPENDS and never run. The check reads headings only, so a cost stated anywhere else is yours to catch in the command list. <strong>No secret is printed:</strong> shapes, statuses and counts only, and your token goes only to the environment you named. <strong>The contract source beats the guess:</strong> when the runbook is ambiguous about an interface, it reads the route table or client definition.</p>
             <p>It earned those on a real service. Walked read-only against a live Cloud Run service's hand-written smoke list, it returned 5 claims PASS, 3 FAIL, and 8 of 8 numbered steps unreachable. The write-guard probe sent a request that fails validation against a resource that does not exist, and found six routes answering 422 with the missing field name instead of 401. All six were fixed the same day and re-walked.</p>
             <p>The author is just as plain about its limits. Run against two real applications that already carry hand-written runbooks, it fabricated nothing: it wrote only what it could verify, asked for the rest by name, and listed what it failed to gather. Expect questions, not a finished document. Most of a real operations runbook is not in the repository.</p>
           </div>
           <div>
-            <div class="callout">Read-only, never spends, never prints a secret. No telemetry, and no outbound calls beyond the walk you named.</div>
+            <div class="callout">Asks before it runs, skips a step marked as spending, never prints a secret. No telemetry, and no outbound calls beyond the walk you named.</div>
           </div>
         </div>
       </div>
@@ -1112,7 +1112,7 @@
             </div>
           </div>
         </div>
-        <p class="install-note">Read-only walk, and &lt;code&gt;--env&lt;/code&gt; is required. Remediate diffs by default and backs up before &lt;code&gt;--apply&lt;/code&gt; writes. Node engine with no runtime dependencies.</p>
+        <p class="install-note">The walk asks before it runs anything, and &lt;code&gt;--env&lt;/code&gt; is required. Remediate diffs by default and backs up before &lt;code&gt;--apply&lt;/code&gt; writes. Node engine with no runtime dependencies.</p>
       </div>
     </section>
 
@@ -1241,7 +1241,7 @@
             <span class="fc-mark" aria-hidden="true"><img src="/assets/brand/plugins/vibe-runbook-icon-transparent-512.png" alt="" /></span>
             <div>
               <div class="name">vibe-runbook</div>
-              <div class="role">runbook author and verifier, read-only</div>
+              <div class="role">runbook author and verifier</div>
             <div class="you">You are here</div>
             </div>
           </a>
