@@ -1,17 +1,10 @@
 {
- "fetchedAt": "2026-12-17T13:50:24.925Z",
+ "fetchedAt": "2026-12-18T13:26:54.872Z",
  "windowDays": 30,
  "apps": {
   "9NMJCS390KWB": {
    "name": "RoRoRo",
    "usageDaily": {
-    "2026-11-17": {
-     "dailyActiveUsers": 364,
-     "dailyActiveDevices": 361,
-     "dailyNewUsers": 63,
-     "dailySessionCount": 773,
-     "engagementDurationMinutes": 883
-    },
     "2026-11-18": {
      "dailyActiveUsers": 351,
      "dailyActiveDevices": 348,
@@ -214,12 +207,16 @@
      "dailyNewUsers": 91,
      "dailySessionCount": 1524,
      "engagementDurationMinutes": 2076.4
+    },
+    "2026-12-17": {
+     "dailyActiveUsers": 681,
+     "dailyActiveDevices": 670,
+     "dailyNewUsers": 91,
+     "dailySessionCount": 1502,
+     "engagementDurationMinutes": 1690.8
     }
    },
    "installsDaily": {
-    "2026-11-17": {
-     "successfulInstallCount": 98
-    },
     "2026-11-18": {
      "successfulInstallCount": 94
     },
@@ -306,12 +303,12 @@
     },
     "2026-12-16": {
      "successfulInstallCount": 189
+    },
+    "2026-12-17": {
+     "successfulInstallCount": 164
     }
    },
    "acquisitionsDaily": {
-    "2026-11-17": {
-     "acquisitionQuantity": 39
-    },
     "2026-11-18": {
      "acquisitionQuantity": 42
     },
@@ -397,52 +394,52 @@
      "acquisitionQuantity": 76
     },
     "2026-12-16": {
-     "acquisitionQuantity": 2
+     "acquisitionQuantity": 87
     },
-    "2026-12-17": {
-     "acquisitionQuantity": 48
+    "2026-12-18": {
+     "acquisitionQuantity": 37
     }
    },
    "installsByMarket": {
-    "US": 2419,
-    "PH": 1188,
-    "BR": 747,
-    "RU": 624,
-    "GB": 523,
-    "PL": 460,
-    "DE": 401,
-    "FR": 391,
-    "IN": 320,
-    "ID": 316,
-    "CA": 299,
-    "AU": 276,
-    "VN": 176,
-    "NL": 175,
-    "TH": 171,
-    "UA": 168,
+    "US": 2457,
+    "PH": 1210,
+    "BR": 760,
+    "RU": 631,
+    "GB": 528,
+    "PL": 462,
+    "DE": 406,
+    "FR": 393,
+    "IN": 326,
+    "ID": 320,
+    "CA": 300,
+    "AU": 284,
+    "VN": 181,
+    "NL": 178,
+    "TH": 175,
+    "UA": 170,
     "JP": 132,
-    "MY": 129,
+    "MY": 130,
+    "SG": 120,
     "TR": 118,
-    "SG": 118,
     "CZ": 107,
-    "RO": 95,
-    "KR": 95,
+    "RO": 97,
+    "KR": 96,
     "BE": 88,
     "IT": 87,
-    "DK": 85,
+    "DK": 86,
     "SE": 84,
     "TW": 80,
-    "ES": 70,
-    "NO": 69,
-    "NZ": 69,
-    "ZA": 65,
-    "PT": 65,
+    "ES": 71,
+    "NO": 71,
+    "NZ": 71,
+    "PT": 67,
+    "ZA": 66,
+    "MX": 64,
     "PK": 63,
-    "MX": 63,
-    "AR": 57,
-    "HK": 55,
+    "AR": 58,
+    "HK": 56,
+    "AE": 47,
     "KZ": 46,
-    "AE": 46,
     "BY": 45,
     "SA": 43,
     "LT": 41,
@@ -453,17 +450,17 @@
     "SK": 37,
     "IL": 33,
     "KH": 33,
+    "NP": 33,
     "MA": 32,
-    "NP": 32,
     "AT": 32,
     "IE": 27,
     "CH": 27,
-    "EE": 26,
+    "EE": 27,
+    "HU": 27,
     "GR": 26,
     "KE": 25,
-    "HU": 25,
     "CL": 25,
-    "CN": 24,
+    "CN": 25,
     "BG": 23,
     "EG": 22,
     "HR": 21,
@@ -472,23 +469,23 @@
     "SI": 16,
     "MN": 16,
     "GE": 16,
-    "NG": 15,
+    "NG": 16,
+    "IQ": 14,
     "EC": 13,
     "UY": 13,
-    "IQ": 13,
+    "JM": 13,
     "BA": 11,
     "MD": 11,
-    "JM": 11,
     "DZ": 11,
-    "RS": 10,
+    "RS": 11,
+    "PR": 10,
     "MT": 9,
     "KW": 9,
     "BN": 9,
-    "PR": 9,
     "UZ": 8,
     "MM": 8,
+    "TN": 8,
     "AZ": 7,
-    "TN": 7,
     "VE": 7,
     "BH": 7,
     "CR": 6,
@@ -509,6 +506,7 @@
     "PY": 4,
     "NI": 4,
     "CI": 4,
+    "BB": 4,
     "CG": 3,
     "MO": 3,
     "SV": 3,
@@ -516,11 +514,11 @@
     "PA": 3,
     "CM": 3,
     "BS": 3,
-    "BB": 3,
     "RE": 3,
     "CY": 3,
     "AL": 3,
     "LB": 3,
+    "TG": 3,
     "GT": 2,
     "IS": 2,
     "GA": 2,
@@ -532,7 +530,6 @@
     "NA": 2,
     "GU": 2,
     "GP": 2,
-    "TG": 2,
     "AW": 2,
     "MK": 2,
     "BM": 1,
@@ -558,12 +555,13 @@
     "PS": 1,
     "TZ": 1,
     "LU": 1,
-    "TO": 1
+    "TO": 1,
+    "MC": 1
    },
    "campaignsWindow": {
     "site-product": {
-     "clicks": 112,
-     "conversions": 52
+     "clicks": 106,
+     "conversions": 49
     },
     "github-readme": {
      "clicks": 3,
@@ -571,6 +569,28 @@
     }
    },
    "reviews": [
+    {
+     "reviewerName": "Jacob",
+     "rating": 5,
+     "reviewTitle": null,
+     "reviewText": null,
+     "market": "US",
+     "date": "12/18/2026 12:03:41 AM",
+     "packageVersion": "1.45.0.0",
+     "isRevised": false,
+     "id": "9236ed14-baf8-9659-8ead-2c3f69deae48"
+    },
+    {
+     "reviewerName": "Sebastian",
+     "rating": 5,
+     "reviewTitle": null,
+     "reviewText": null,
+     "market": "PL",
+     "date": "12/17/2026 6:39:38 PM",
+     "packageVersion": "1.44.0.0",
+     "isRevised": false,
+     "id": "4e07c098-d488-c413-bce1-af48cdd26c40"
+    },
     {
      "reviewerName": "ayam",
      "rating": 5,
@@ -1061,9 +1081,9 @@
     "twoStars": 0,
     "threeStars": 3,
     "fourStars": 4,
-    "fiveStars": 35,
-    "total": 44,
-    "average": 4.59,
+    "fiveStars": 37,
+    "total": 46,
+    "average": 4.61,
     "oneStarWithText": 2
    },
    "failuresWindow": [
@@ -1072,12 +1092,6 @@
      "failureHash": "bac8dbe3-eb0a-9cb0-8e8e-7158ff79b9bb",
      "eventCount": 4,
      "deviceCount": 4
-    },
-    {
-     "failureName": "CLR_EXCEPTION_80070005_626LabsLLC.RoRoRoBlox_ROROROblox!unknown_function",
-     "failureHash": "fa9b1f4c-7880-94ae-a61f-bc2232336fe8",
-     "eventCount": 3,
-     "deviceCount": 3
     },
     {
      "failureName": "CLR_EXCEPTION_80263001_626LabsLLC.RoRoRoBlox_ROROROblox!unknown_function",
@@ -1102,23 +1116,22 @@
      "failureHash": "c89e29b7-4695-9130-229b-6972fd043d66",
      "eventCount": 1,
      "deviceCount": 1
+    },
+    {
+     "failureName": "CLR_EXCEPTION_80070005_626LabsLLC.RoRoRoBlox_ROROROblox!unknown_function",
+     "failureHash": "fa9b1f4c-7880-94ae-a61f-bc2232336fe8",
+     "eventCount": 1,
+     "deviceCount": 1
     }
    ],
    "unclassifiedHits": {
-    "eventCount": 816,
-    "deviceCount": 598
+    "eventCount": 842,
+    "deviceCount": 614
    }
   },
   "9N53V6RRJK95": {
    "name": "626 Mod Launcher",
    "usageDaily": {
-    "2026-11-17": {
-     "dailyActiveUsers": 2,
-     "dailyActiveDevices": 2,
-     "dailyNewUsers": 1,
-     "dailySessionCount": 4,
-     "engagementDurationMinutes": 1.5
-    },
     "2026-11-19": {
      "dailyActiveUsers": 1,
      "dailyActiveDevices": 1,
@@ -1265,12 +1278,16 @@
      "dailyNewUsers": 1,
      "dailySessionCount": 3,
      "engagementDurationMinutes": 4
+    },
+    "2026-12-17": {
+     "dailyActiveUsers": 1,
+     "dailyActiveDevices": 1,
+     "dailyNewUsers": 1,
+     "dailySessionCount": 2,
+     "engagementDurationMinutes": 1.8
     }
    },
    "installsDaily": {
-    "2026-11-17": {
-     "successfulInstallCount": 3
-    },
     "2026-11-18": {
      "successfulInstallCount": 2
     },
@@ -1351,12 +1368,12 @@
     },
     "2026-12-16": {
      "successfulInstallCount": 2
+    },
+    "2026-12-17": {
+     "successfulInstallCount": 2
     }
    },
    "acquisitionsDaily": {
-    "2026-11-17": {
-     "acquisitionQuantity": 1
-    },
     "2026-11-18": {
      "acquisitionQuantity": 1
     },
@@ -1425,6 +1442,12 @@
     },
     "2026-12-15": {
      "acquisitionQuantity": 3
+    },
+    "2026-12-16": {
+     "acquisitionQuantity": 1
+    },
+    "2026-12-18": {
+     "acquisitionQuantity": 1
     }
    },
    "installsByMarket": {
@@ -1452,10 +1475,11 @@
     "BR": 4,
     "CA": 4,
     "FR": 4,
+    "IT": 4,
     "TW": 3,
     "BE": 3,
     "SE": 3,
-    "IT": 3,
+    "EG": 3,
     "CG": 2,
     "CN": 2,
     "KZ": 2,
@@ -1463,7 +1487,6 @@
     "PE": 2,
     "BD": 2,
     "SA": 2,
-    "EG": 2,
     "AR": 2,
     "AT": 2,
     "RS": 2,
@@ -1687,9 +1710,6 @@
     }
    },
    "installsDaily": {
-    "2026-11-17": {
-     "successfulInstallCount": 2
-    },
     "2026-11-18": {
      "successfulInstallCount": 1
     },
@@ -1737,6 +1757,9 @@
     },
     "2026-12-15": {
      "successfulInstallCount": 2
+    },
+    "2026-12-17": {
+     "successfulInstallCount": 2
     }
    },
    "acquisitionsDaily": {
@@ -1754,7 +1777,7 @@
     }
    },
    "installsByMarket": {
-    "US": 42,
+    "US": 44,
     "IN": 9,
     "CN": 8,
     "ES": 7,
@@ -1829,13 +1852,6 @@
   "9MV9G4XFJ8S0": {
    "name": "RBX15 Classic Shirt and Pants Maker",
    "usageDaily": {
-    "2026-11-17": {
-     "dailyActiveUsers": 4,
-     "dailyActiveDevices": 4,
-     "dailyNewUsers": 0,
-     "dailySessionCount": 19,
-     "engagementDurationMinutes": 146.4
-    },
     "2026-11-18": {
      "dailyActiveUsers": 4,
      "dailyActiveDevices": 4,
@@ -2038,12 +2054,16 @@
      "dailyNewUsers": 3,
      "dailySessionCount": 6,
      "engagementDurationMinutes": 64.6
+    },
+    "2026-12-17": {
+     "dailyActiveUsers": 6,
+     "dailyActiveDevices": 6,
+     "dailyNewUsers": 3,
+     "dailySessionCount": 15,
+     "engagementDurationMinutes": 20.9
     }
    },
    "installsDaily": {
-    "2026-11-17": {
-     "successfulInstallCount": 1
-    },
     "2026-11-18": {
      "successfulInstallCount": 1
     },
@@ -2127,6 +2147,9 @@
     },
     "2026-12-16": {
      "successfulInstallCount": 8
+    },
+    "2026-12-17": {
+     "successfulInstallCount": 6
     }
    },
    "acquisitionsDaily": {
@@ -2208,13 +2231,16 @@
     "2026-12-15": {
      "acquisitionQuantity": 2
     },
-    "2026-12-17": {
-     "acquisitionQuantity": 3
+    "2026-12-16": {
+     "acquisitionQuantity": 9
+    },
+    "2026-12-18": {
+     "acquisitionQuantity": 2
     }
    },
    "installsByMarket": {
-    "US": 197,
-    "IN": 74,
+    "US": 198,
+    "IN": 75,
     "BR": 64,
     "GB": 40,
     "DE": 39,
@@ -2222,8 +2248,8 @@
     "PH": 31,
     "CA": 29,
     "ZA": 29,
-    "NG": 27,
-    "AU": 25,
+    "NG": 29,
+    "AU": 26,
     "RU": 18,
     "PK": 17,
     "NL": 17,
@@ -2251,13 +2277,13 @@
     "TN": 5,
     "GR": 5,
     "NP": 5,
+    "BW": 5,
     "AZ": 4,
     "DZ": 4,
     "HU": 4,
     "SE": 4,
     "IQ": 4,
     "AE": 4,
-    "BW": 4,
     "TZ": 4,
     "UA": 4,
     "ZW": 4,
@@ -2367,13 +2393,6 @@
   "9NH3NK2RGCF5": {
    "name": "Sanduhr für Claude",
    "usageDaily": {
-    "2026-11-17": {
-     "dailyActiveUsers": 1,
-     "dailyActiveDevices": 1,
-     "dailyNewUsers": 0,
-     "dailySessionCount": 1,
-     "engagementDurationMinutes": 0.1
-    },
     "2026-11-19": {
      "dailyActiveUsers": 1,
      "dailyActiveDevices": 1,
@@ -2457,12 +2476,16 @@
      "dailyNewUsers": 0,
      "dailySessionCount": 1,
      "engagementDurationMinutes": 0.3
+    },
+    "2026-12-17": {
+     "dailyActiveUsers": 1,
+     "dailyActiveDevices": 1,
+     "dailyNewUsers": 0,
+     "dailySessionCount": 1,
+     "engagementDurationMinutes": 0.1
     }
    },
    "installsDaily": {
-    "2026-11-17": {
-     "successfulInstallCount": 1
-    },
     "2026-12-03": {
      "successfulInstallCount": 1
     },
