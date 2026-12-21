@@ -638,3 +638,23 @@ def test_no_generated_page_embeds_a_youtube_player():
     for rel in rpp.generated_pages(ROOT):
         html = _read(rel).lower()
         assert "youtube.com/embed" not in html and "youtube-nocookie" not in html, rel
+
+
+def test_roadmap_page_collects_every_next_section():
+    """roadmap.html owns no roadmap copy: each product's `next` cards appear
+    on both the product page and the collected page, so they cannot differ."""
+    content = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
+    collected = _read("roadmap.html")
+    found = 0
+    for p in content["products"]:
+        for s in (p.get("pageSpec") or {}).get("sections") or []:
+            if s.get("id") != "next":
+                continue
+            found += 1
+            assert f'<div class="roadmap" id="{p["id"]}">' in collected
+            own = _read(rpp.output_rel(p))
+            for b in s["blocks"]:
+                for c in b.get("items", []):
+                    assert c["body"] in collected and c["body"] in own, c["title"]
+    assert found == collected.count('<div class="roadmap" id=')
+    assert found >= 3

@@ -312,6 +312,10 @@ h1{ text-shadow: var(--page-bloom); }
 /* A lead paragraph that follows a grid needs air above it. */
 .cards + p.lead, .stats + p.lead{ margin-top:24px; }
 
+/* ---------- Collected roadmaps (roadmap.html) ---------- */
+.roadmap + .roadmap{ margin-top:56px; }
+.roadmap-more{ margin:18px 0 0; font-size:14px; }
+
 /* ---------- Get-it strip (hero) ---------- */
 .get-strip{
   margin: 18px 0 0;
@@ -913,6 +917,55 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
       </div>
 
     </div>
+  </section>
+
+  <section id="next">
+    <div class="section-hd">
+      <p class="eyebrow">What&#x27;s next</p>
+      <h2>Where 626 goes from here</h2>
+    </div>
+
+    <p class="lead">The next releases are about fewer steps between finding a mod and playing with it, and plainer answers when a loader or a game update gets in the way.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Desktop icons, modded or vanilla</h3>
+        <p>One icon starts the game with your mods, another starts it without them, whatever state you left it in.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Nexus&#x27;s Mod Manager Download button</h3>
+        <p>Press it on Nexus Mods and the file arrives in 626.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Shareable loadouts</h3>
+        <p>Export a game's mod set and send it to a friend, so everyone in the group plays with the same mods.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Known issues, per game</h3>
+        <p>When a game update breaks a loader, 626 tells you which one and what to wait for.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Why a loader didn&#x27;t load</h3>
+        <p>626 reads the loader's own log and names the reason, instead of only saying it did not run.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Find Game Pass installs</h3>
+        <p>Add game finds your Game Pass games, so you don't have to point it at the folder.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Later</span>
+        <h3>Thunderstore</h3>
+        <p>Mods for BepInEx games such as Lethal Company and R.E.P.O., from the place they are published.</p>
+      </div>
+    </div>
+
+    <p class="lead">The order can change. Nothing here is a date. When one ships, it joins the features above. <a href="/roadmap.html">See what's next across the lab</a>.</p>
   </section>
 
   <section id="install">
