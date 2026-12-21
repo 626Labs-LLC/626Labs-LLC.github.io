@@ -312,6 +312,10 @@ h1{ text-shadow: var(--page-bloom); }
 /* A lead paragraph that follows a grid needs air above it. */
 .cards + p.lead, .stats + p.lead{ margin-top:24px; }
 
+/* ---------- Collected roadmaps (roadmap.html) ---------- */
+.roadmap + .roadmap{ margin-top:56px; }
+.roadmap-more{ margin:18px 0 0; font-size:14px; }
+
 /* ---------- Get-it strip (hero) ---------- */
 .get-strip{
   margin: 18px 0 0;
@@ -1083,6 +1087,50 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
         <div class="caption"><strong>Notch</strong> &middot; each wing your pick, the pill for a Mac without one</div>
       </div>
     </div>
+  </section>
+
+  <section id="next">
+    <div class="section-hd">
+      <p class="eyebrow">What&#x27;s next</p>
+      <h2>Where the Mac app goes from here</h2>
+    </div>
+
+    <p class="lead">The next releases are about the Desk itself: more of it is yours to arrange, keep and hand to Claude.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="tag">In progress</span>
+        <h3>A launcher on the Desk</h3>
+        <p>Open your apps from buttons on the Desk, and keep the launcher when a design brings one.</p>
+      </div>
+      <div class="card">
+        <span class="tag">In progress</span>
+        <h3>Save your Desk designs</h3>
+        <p>Keep up to 10 designs by name, switch between them and pin the ones you want to hold on to.</p>
+      </div>
+      <div class="card">
+        <span class="tag">In progress</span>
+        <h3>Ink that suits your wallpaper</h3>
+        <p>A design from Claude can ask for light, dark or automatic ink, and automatic picks the one that reads on your wallpaper.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>A Desk that follows the widget</h3>
+        <p>The widget can already match the Desk. This is the other direction: change the widget's theme and the Desk goes with it.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Settings that every tool can read</h3>
+        <p>Every control in Settings gets a name and a value that VoiceOver can speak.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Later</span>
+        <h3>Set up your Desk with Claude</h3>
+        <p>A design session that starts with questions and ends with a widget of your own.</p>
+      </div>
+    </div>
+
+    <p class="lead">The order can change. Nothing here is a date. When one ships, it joins the features above. <a href="/roadmap.html">See what's next across the lab</a>.</p>
   </section>
 
   <section id="install">

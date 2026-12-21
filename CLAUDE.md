@@ -347,6 +347,10 @@ the static page. **Repo meters a script builds later go in a `<template>`
 in the page, never in the script:** `refresh-repo-activity.mjs` finds the
 repos it tracks by scanning root HTML for `data-repo=`. Watch pages carry
 `meta.ogType`, `meta.video` (og:video) and `jsonLd` (the VideoObject).
+**`roadmap.html` holds no roadmap copy of its own:** its `roadmaps` block
+collects the section with `"id": "next"` from every product's `pageSpec`, so
+an item is added, moved or dropped on the product's page only, and a product
+joins by gaining that section. Public roadmap copy carries no dates.
 The page still needs its line in
 `content/page-archetypes.json` (`product`); five readers parse that file
 directly. Run it BEFORE `render-hub.py`: the sitemap is drawn from the page

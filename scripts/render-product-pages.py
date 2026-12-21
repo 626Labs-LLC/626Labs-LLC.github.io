@@ -1060,6 +1060,42 @@ def block_watch(b: dict, product: dict) -> str:
     )
 
 
+def _next_section(product: dict) -> dict | None:
+    """A product page's "What's next" section: the one whose id is `next`."""
+    for s in (product.get("pageSpec") or {}).get("sections") or []:
+        if s.get("id") == "next":
+            return s
+    return None
+
+
+def block_roadmaps(b: dict, product: dict) -> str:
+    """Every product's "What's next", collected (roadmap.html). The copy stays
+    on the product page: this reads each product's `next` section, so an item
+    is written, moved or dropped in one place. It takes the section's first
+    lead and its cards; the closing note about order is the page's to say
+    once. `roadmapTitle` on the section overrides the product title, for a
+    product whose page covers one platform."""
+    out = []
+    for p in _products(product.get("_content") or {}):
+        s = _next_section(p)
+        if s is None:
+            continue
+        leads = [x for x in s["blocks"] if x["type"] == "lead"]
+        cards = [x for x in s["blocks"] if x["type"] == "cards"]
+        if not cards:
+            raise ValueError(f"{p['id']}: its `next` section has no cards to collect")
+        out.append(
+            f'    <div class="roadmap" id="{e(p["id"])}">\n'
+            + section_head({"heading": s.get("roadmapTitle") or p["title"]})
+            + "".join(block_lead(x, p) for x in leads[:1])
+            + "".join(block_cards(x, p) for x in cards)
+            + f'      <p class="roadmap-more"><a href="{e(p["productPage"])}">'
+            f'What {e(p["title"])} does today</a></p>\n'
+            "    </div>\n"
+        )
+    return "\n".join(out)
+
+
 def _video_has_langs(b: dict) -> bool:
     return bool(b.get("langs"))
 
@@ -1115,6 +1151,7 @@ BLOCKS = {
     "stats": block_stats,
     "shots": block_shots,
     "reachMap": block_reach_map,
+    "roadmaps": block_roadmaps,
 }
 
 

@@ -105,6 +105,9 @@ dates, cards that move to "What it does" at release review. Mod Launcher first (
 RoRoRo, page shipped 12-11, screenshots being recaptured in mod-launcher #456). Content only; the
 existing blocks fit. Gate: the product's roadmap is ratified and public.
 
+**Mod Launcher and Sanduhr Mac added 2026-12-21**, with `roadmap.html`, which collects every
+product's `next` section. A new product joins that page by gaining the section; nothing else is wired.
+
 ### 9. Measure what the site sends to the Store (S to M)
 
 - Give every Store link its own `cid` per page and placement (today `site-home`, `site-product`

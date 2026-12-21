@@ -751,11 +751,6 @@
                     "body": "An FAQ built from what people actually write in, issue forms that say what to include and what never to paste, and a way to get support through the 626Labs Discord without a GitHub account."
                   },
                   {
-                    "tag": "In progress",
-                    "title": "Lighter while it sits idle",
-                    "body": "Measure what RoRoRo costs with nothing running and with eight clients open, then cut what the numbers name."
-                  },
-                  {
                     "tag": "Planned",
                     "title": "Arrange your windows",
                     "body": "One action that lays your running clients out in a grid on a monitor, instead of dragging each one into place."
@@ -780,7 +775,7 @@
               {
                 "type": "lead",
                 "paragraphs": [
-                  "The order can change. Nothing here is a date. When one ships, it moves up into What it does."
+                  "The order can change. Nothing here is a date. When one ships, it moves up into What it does. <a href=\"/roadmap.html\">See what's next across the lab</a>."
                 ]
               }
             ]
@@ -1417,6 +1412,62 @@
                     "alt": "Sanduhr Settings, Notch, on a Mac without a notch: the preview says the island draws as a pill at the top center, with a Test Glow button; the island around the camera and Top-center island on screens without a notch both switched on; Text beside the camera on, the left wing set to Next meeting or the time, the right wing to Claude meters, text under the camera off",
                     "caption": "<strong>Notch</strong> &middot; each wing your pick, the pill for a Mac without one"
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "eyebrow": "What's next",
+            "heading": "Where the Mac app goes from here",
+            "id": "next",
+            "roadmapTitle": "Sanduhr Desk for Mac",
+            "blocks": [
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "The next releases are about the Desk itself: more of it is yours to arrange, keep and hand to Claude."
+                ]
+              },
+              {
+                "type": "cards",
+                "items": [
+                  {
+                    "tag": "In progress",
+                    "title": "A launcher on the Desk",
+                    "body": "Open your apps from buttons on the Desk, and keep the launcher when a design brings one."
+                  },
+                  {
+                    "tag": "In progress",
+                    "title": "Save your Desk designs",
+                    "body": "Keep up to 10 designs by name, switch between them and pin the ones you want to hold on to."
+                  },
+                  {
+                    "tag": "In progress",
+                    "title": "Ink that suits your wallpaper",
+                    "body": "A design from Claude can ask for light, dark or automatic ink, and automatic picks the one that reads on your wallpaper."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "A Desk that follows the widget",
+                    "body": "The widget can already match the Desk. This is the other direction: change the widget's theme and the Desk goes with it."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "Settings that every tool can read",
+                    "body": "Every control in Settings gets a name and a value that VoiceOver can speak."
+                  },
+                  {
+                    "tag": "Later",
+                    "title": "Set up your Desk with Claude",
+                    "body": "A design session that starts with questions and ends with a widget of your own."
+                  }
+                ]
+              },
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "The order can change. Nothing here is a date. When one ships, it joins the features above. <a href=\"/roadmap.html\">See what's next across the lab</a>."
                 ]
               }
             ]
@@ -2923,6 +2974,66 @@
           },
           {
             "type": "section",
+            "eyebrow": "What's next",
+            "heading": "Where 626 goes from here",
+            "id": "next",
+            "blocks": [
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "The next releases are about fewer steps between finding a mod and playing with it, and plainer answers when a loader or a game update gets in the way."
+                ]
+              },
+              {
+                "type": "cards",
+                "items": [
+                  {
+                    "tag": "Planned",
+                    "title": "Desktop icons, modded or vanilla",
+                    "body": "One icon starts the game with your mods, another starts it without them, whatever state you left it in."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "Nexus's Mod Manager Download button",
+                    "body": "Press it on Nexus Mods and the file arrives in 626."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "Shareable loadouts",
+                    "body": "Export a game's mod set and send it to a friend, so everyone in the group plays with the same mods."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "Known issues, per game",
+                    "body": "When a game update breaks a loader, 626 tells you which one and what to wait for."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "Why a loader didn't load",
+                    "body": "626 reads the loader's own log and names the reason, instead of only saying it did not run."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "Find Game Pass installs",
+                    "body": "Add game finds your Game Pass games, so you don't have to point it at the folder."
+                  },
+                  {
+                    "tag": "Later",
+                    "title": "Thunderstore",
+                    "body": "Mods for BepInEx games such as Lethal Company and R.E.P.O., from the place they are published."
+                  }
+                ]
+              },
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "The order can change. Nothing here is a date. When one ships, it joins the features above. <a href=\"/roadmap.html\">See what's next across the lab</a>."
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
             "id": "install",
             "eyebrow": "Install",
             "heading": "Two ways to get it",
@@ -4032,6 +4143,79 @@
     }
   ],
   "pages": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "productPage": "roadmap.html",
+      "pageSpec": {
+        "meta": {
+          "title": "Roadmap · 626Labs",
+          "description": "What 626Labs is building next, app by app: RoRoRo, Sanduhr Desk for Mac and 626 Mod Launcher. In progress, planned and later, with no dates.",
+          "ogTitle": "What 626Labs is building next",
+          "ogDescription": "What's in progress, planned and later for each app, in one place.",
+          "ogImage": "/assets/brand/banner-1200x630.png"
+        },
+        "nav": [
+          {
+            "label": "The lab",
+            "href": "/"
+          },
+          {
+            "label": "Discord",
+            "href": "@community.discordInvite",
+            "external": true,
+            "cta": true
+          }
+        ],
+        "sections": [
+          {
+            "type": "hero",
+            "eyebrow": "Roadmap",
+            "title": "What's next",
+            "titleAccent": "across the lab.",
+            "dek": "What each app is getting, in one place. <b>In progress</b> is being built now, <b>Planned</b> is agreed and waiting its turn, and <b>Later</b> is a bigger bet.",
+            "fine": "The order can change · no dates"
+          },
+          {
+            "type": "section",
+            "blocks": [
+              {
+                "type": "roadmaps"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "heading": "Everything else",
+            "blocks": [
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "The other apps, the games and the <a href=\"/plugins/\">Claude Code plugins</a> don't have a published roadmap yet. They still get releases, and the <a href=\"/\">home page</a> lists them all."
+                ]
+              },
+              {
+                "type": "cta",
+                "text": "Want something that isn't here? Tell us in #issues.",
+                "label": "Join the Discord",
+                "href": "@community.discordInvite",
+                "external": true
+              }
+            ]
+          }
+        ],
+        "footer": {
+          "label": "626Labs · Roadmap",
+          "disclaimer": "\"Roblox\" is a trademark of Roblox Corporation. RoRoRo and 626 Mod Launcher are independent tools, not affiliated with any game or platform they work with.",
+          "links": [
+            {
+              "label": "Privacy",
+              "href": "privacy.html"
+            }
+          ]
+        }
+      }
+    },
     {
       "id": "mod-launcher-games",
       "title": "626 Mod Launcher",
