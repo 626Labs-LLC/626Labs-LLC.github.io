@@ -735,3 +735,28 @@ def test_roadmap_page_collects_every_next_section():
                     assert c["body"] in collected and c["body"] in own, c["title"]
     assert found == collected.count('<div class="roadmap" id=')
     assert found >= 3
+
+
+# ---- /testers/ page ----
+
+def test_testers_page_is_generated_at_its_own_url():
+    assert "testers/index.html" in rpp.generated_pages(ROOT)
+    html = _read("testers/index.html")
+    assert '<link rel="canonical" href="https://626labs.dev/testers/" />' in html
+    apps = SITE["testers"]["apps"]
+    assert html.count('class="tester-card') == len(apps) >= 9
+    for a in apps:
+        assert f'id="{a["id"]}"' in html
+        assert f'href="{a["discordThread"]}"' in html and f'href="{a["githubIssue"]}"' in html
+
+
+def test_testers_page_reads_the_one_discord_invite():
+    assert f'href="{SITE["community"]["discordInvite"]}"' in _read("testers/index.html")
+    raw = (ROOT / "content" / "site.json").read_text(encoding="utf-8")
+    assert raw.count("discord.gg/") == 1
+
+
+def test_every_theme_home_links_testers():
+    assert 'href="/testers/"' in _read("index.html")
+    for shell in (ROOT / "themes").glob("*/archetypes/home.html"):
+        assert 'href="/testers/"' in shell.read_text(encoding="utf-8"), shell
