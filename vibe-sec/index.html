@@ -1019,7 +1019,7 @@
         <div class="section-head">
           <span class="eyebrow">01 · What it does</span>
           <h2>The predictable fingerprint of an AI-built app — found and fixed.</h2>
-          <p class="lead">When an LLM builds your app, it optimizes for a working demo. vibe-sec classifies the gap between that and a deployable system, then works through it systematically &mdash; deferring to gitleaks, OSV-Scanner, and Semgrep when they're installed, and falling back to an in-house baseline when they're not.</p>
+          <p class="lead">When an LLM builds your app, it optimizes for a working demo. vibe-sec classifies the gap between that and a deployable system, then works through it systematically &mdash; deferring to gitleaks, OSV-Scanner, and Semgrep when they're installed, and having Claude read your repo against the same rules when they're not. The report says which one did the looking.</p>
         </div>
 
         <div class="cards-grid">
@@ -1049,8 +1049,8 @@
 
           <div class="card">
             <span class="cmd">/vibe-sec:gate</span>
-            <h3>CI pass/fail gate.</h3>
-            <p class="desc">Exit codes 0/1/2 against your app's tier, with GitHub Actions annotations. Reads your last audit: no audit from the past 24 hours, or no tier, is exit 2, never a pass. A Critical secret finding fails every tier.</p>
+            <h3>Pass/fail gate.</h3>
+            <p class="desc">Holds your last audit to your app's tier and gives a verdict. No audit from the past 24 hours, or no tier, is an error, never a pass. A Critical secret finding fails every tier. Claude applies the rules in your session; to block a CI build on leaked secrets, use the standalone CLI below.</p>
           </div>
 
           <div class="card">
