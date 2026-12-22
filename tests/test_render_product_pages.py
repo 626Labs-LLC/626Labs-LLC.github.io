@@ -694,3 +694,44 @@ def test_testers_no_way_in_raises():
 def test_testers_escapes_pitch():
     html = rpp.block_testers(_TB, _testers_ctx([_app(pitch="Fast & <small>")]))
     assert "Fast &amp; &lt;small&gt;" in html
+
+
+def test_showcase_can_link_out_lazily(tmp_path):
+    # A video thumbnail on rororo-plugins.html (2026-12-13): a link to
+    # YouTube, never an embed, so the page loads no player or cookie.
+    _png(tmp_path / "assets" / "thumb.png", (160, 90))
+    p = _minimal()
+    p["_root"] = tmp_path
+    show = rpp.block_showcase({"src": "/assets/thumb.png", "alt": "V", "lazy": True,
+                               "href": "https://youtu.be/x", "external": True,
+                               "track": "yt"}, p)
+    assert '<a href="https://youtu.be/x" target="_blank" rel="noopener" data-track="yt">' in show
+    assert 'alt="V" width="160" height="90" loading="lazy" /></a>' in show
+    plain = rpp.block_showcase({"src": "/assets/thumb.png", "alt": "V"}, p)
+    assert "<a " not in plain and "loading" not in plain
+
+
+def test_no_generated_page_embeds_a_youtube_player():
+    for rel in rpp.generated_pages(ROOT):
+        html = _read(rel).lower()
+        assert "youtube.com/embed" not in html and "youtube-nocookie" not in html, rel
+
+
+def test_roadmap_page_collects_every_next_section():
+    """roadmap.html owns no roadmap copy: each product's `next` cards appear
+    on both the product page and the collected page, so they cannot differ."""
+    content = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
+    collected = _read("roadmap.html")
+    found = 0
+    for p in content["products"]:
+        for s in (p.get("pageSpec") or {}).get("sections") or []:
+            if s.get("id") != "next":
+                continue
+            found += 1
+            assert f'<div class="roadmap" id="{p["id"]}">' in collected
+            own = _read(rpp.output_rel(p))
+            for b in s["blocks"]:
+                for c in b.get("items", []):
+                    assert c["body"] in collected and c["body"] in own, c["title"]
+    assert found == collected.count('<div class="roadmap" id=')
+    assert found >= 3

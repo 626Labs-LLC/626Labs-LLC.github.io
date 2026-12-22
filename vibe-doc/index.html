@@ -8,7 +8,7 @@
   <title>vibe-doc · Close the documentation vacuum · 626Labs</title>
   <meta name="description" content="AI-powered doc gap analyzer for Claude Code. Scan your project, identify missing ADRs, runbooks, and specs, and generate them from your existing artifacts." />
   <link rel="canonical" href="https://626labs.dev/vibe-doc/" />
-  <meta name="release-reviewed" content="estevanhernandez-stack-ed/Vibe-Doc@v0.8.2" />
+  <meta name="release-reviewed" content="estevanhernandez-stack-ed/Vibe-Doc@v0.8.3" />
   <link rel="icon" type="image/png" href="/favicon-626.png" />
 
   <meta property="og:title" content="vibe-doc · Close the documentation vacuum" />
@@ -45,7 +45,7 @@
     "name": "626Labs",
     "url": "https://626labs.dev/"
   },
-  "softwareVersion": "0.8.2",
+  "softwareVersion": "0.8.3",
   "license": "https://opensource.org/licenses/MIT"
 }
   </script>
@@ -982,7 +982,7 @@
               <a href="#install" class="btn btn-primary">Install plugin</a><a href="https://github.com/estevanhernandez-stack-ed/Vibe-Doc" class="btn btn-ghost">View on GitHub</a>
             </div>
             <div class="hero-meta">
-              <span>v0.8.2</span><span>·</span><span>5 commands</span><span>·</span><span>MIT</span>
+              <span>v0.8.3</span><span>·</span><span>5 commands</span><span>·</span><span>MIT</span>
             </div>
             <p class="hero-caps"><span class="captag">Includes</span>5 commands &middot; 7 skills &middot; 3 agents</p>
             <p class="hero-validated"><span class="vtag">Validated</span>Scanned the 626 hub.</p>
@@ -1036,13 +1036,13 @@
           <div class="card">
             <span class="cmd">/vibe-doc:generate</span>
             <h3>Generate missing docs.</h3>
-            <p class="desc">Reads scan results, then fills autonomously from your READMEs, CI configs, SKILL files, schemas, and git history &mdash; asking only for the sections that genuinely need human judgment. Outputs to docs/generated/; promotion is your call.</p>
+            <p class="desc">Reads scan results, then fills autonomously from your READMEs, CI configs, SKILL files, schemas, and git history &mdash; asking only for the sections that genuinely need human judgment. It states only what it read: a guess from a file name becomes a note in the section for you to confirm. Outputs to docs/generated/; promotion is your call.</p>
           </div>
 
           <div class="card">
             <span class="cmd">/vibe-doc:check</span>
             <h3>Validate deployment readiness.</h3>
-            <p class="desc">CI-safe validation that all Required-tier docs exist and haven't gone stale relative to recent commits. Exits 0 or 1 &mdash; drop it into any pipeline as a documentation gate.</p>
+            <p class="desc">CI-safe validation that all Required-tier docs exist, hold no unfilled <code>NEEDS INPUT</code> markers, and haven't gone stale against the commits made since each was generated. Exits 0 or 1 &mdash; drop it into any pipeline as a documentation gate, with <code>fetch-depth: 0</code> on checkout so it can read the history.</p>
           </div>
 
           <div class="card">
@@ -1219,7 +1219,7 @@
             <span class="fc-mark" aria-hidden="true"><img src="/assets/brand/plugins/vibe-runbook-icon-transparent-512.png" alt="" /></span>
             <div>
               <div class="name">vibe-runbook</div>
-              <div class="role">runbook author and verifier, read-only</div>
+              <div class="role">runbook author and verifier</div>
             </div>
           </a>
           <a href="/vibe-recall/" class="family-card">

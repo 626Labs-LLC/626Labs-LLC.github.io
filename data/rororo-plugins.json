@@ -1,10 +1,10 @@
 {
   "$comment": "RoRoRo web marketplace data. Catalog identity comes from the same plugins-catalog.json the app reads; version/date/installs come from each plugin repo’s live releases.",
   "host": {
-    "version": "1.42.2.0",
-    "releasedAt": "2026-12-07",
+    "version": "1.45.0.0",
+    "releasedAt": "2026-12-15",
     "storeUrl": "https://apps.microsoft.com/detail/9NMJCS390KWB",
-    "setupUrl": "https://github.com/estevanhernandez-stack-ed/ROROROblox/releases/download/v1.42.2.0/RORORO-win-Setup.exe",
+    "setupUrl": "https://github.com/estevanhernandez-stack-ed/ROROROblox/releases/download/v1.45.0.0/RORORO-win-Setup.exe",
     "releasesUrl": "https://github.com/estevanhernandez-stack-ed/ROROROblox/releases"
   },
   "plugins": [
@@ -16,7 +16,7 @@
       "version": "0.5.2",
       "releasedAt": "2026-07-07",
       "minHostVersion": "1.8.0.0",
-      "installs": 414,
+      "installs": 553,
       "repoUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-afk",
       "installUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-afk/releases/latest/download/",
       "zipUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-afk/releases/latest/download/plugin.zip"
@@ -29,7 +29,7 @@
       "version": "0.5.0",
       "releasedAt": "2026-10-26",
       "minHostVersion": "1.22.0",
-      "installs": 46,
+      "installs": 56,
       "repoUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-mcp",
       "installUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-mcp/releases/latest/download/",
       "zipUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-mcp/releases/latest/download/plugin.zip"
@@ -39,12 +39,25 @@
       "name": "RoRoRo Ur OCR",
       "description": "Watches user-defined screen regions for text or color triggers and fires keybinds when they match. Pairs with Ur Task over the action bridge for perception-to-action.",
       "publisher": "626Labs LLC",
-      "version": "0.4.0",
-      "releasedAt": "2026-07-03",
-      "installs": 88,
+      "version": "0.5.1",
+      "releasedAt": "2026-12-13",
+      "installs": 118,
       "repoUrl": "https://github.com/estevanhernandez-stack-ed/Ur-OCR",
       "installUrl": "https://github.com/estevanhernandez-stack-ed/Ur-OCR/releases/latest/download/",
       "zipUrl": "https://github.com/estevanhernandez-stack-ed/Ur-OCR/releases/latest/download/plugin.zip"
+    },
+    {
+      "id": "626labs.ur-plug",
+      "name": "RoRoRo Ur Plug",
+      "description": "Browse RoRoRo's plugins, see what each one asks for, and install through RoRoRo's own consent sheet. Ur Plug never installs anything itself.",
+      "publisher": "626Labs LLC",
+      "version": "0.2.0",
+      "releasedAt": "2026-12-16",
+      "minHostVersion": "1.45.0.0",
+      "installs": 16,
+      "repoUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-plug",
+      "installUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-plug/releases/latest/download/",
+      "zipUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-plug/releases/latest/download/plugin.zip"
     },
     {
       "id": "626labs.ur-score",
@@ -54,7 +67,7 @@
       "version": "0.7.0",
       "releasedAt": "2026-10-06",
       "minHostVersion": "1.28.0.0",
-      "installs": 45,
+      "installs": 50,
       "repoUrl": "https://github.com/estevanhernandez-stack-ed/Ur-Score",
       "installUrl": "https://github.com/estevanhernandez-stack-ed/Ur-Score/releases/latest/download/",
       "zipUrl": "https://github.com/estevanhernandez-stack-ed/Ur-Score/releases/latest/download/plugin.zip"
@@ -67,7 +80,7 @@
       "version": "0.13.1",
       "releasedAt": "2026-11-26",
       "minHostVersion": "1.19.0",
-      "installs": 407,
+      "installs": 480,
       "repoUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-task",
       "installUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-task/releases/latest/download/",
       "zipUrl": "https://github.com/estevanhernandez-stack-ed/rororo-ur-task/releases/latest/download/plugin.zip"

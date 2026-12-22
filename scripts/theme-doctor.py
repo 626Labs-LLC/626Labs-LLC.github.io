@@ -489,6 +489,53 @@ def check_theme_names_itself(
     ]
 
 
+_IMPRINT_COMMENT_RE = re.compile(r"<!--.*?-->|/\*.*?\*/", re.S)
+# "Theme:" then the printed name, up to the first separator the imprints
+# use: a middle dot as an entity, a literal, or a CSS escape, a tag, or the
+# end of a CSS string. A `</span>` straight after the label is skipped.
+_IMPRINT_RE = re.compile(
+    r"Theme:\s*(?:</span>\s*)?(?P<name>[^<\"\n]*?)\s*(?:&middot;|\u00b7|\\00B7|<|\")",
+    re.I,
+)
+
+
+def check_imprint_names_the_theme(tdir: Path, theme_meta: dict) -> list[str]:
+    """Every "Theme: <name>" imprint a theme hardcodes must print the name in
+    its own theme.json.
+
+    A theme prints its name in up to three places: the home shell's
+    wayfinding line and footer imprint (archetypes/home.html), and the
+    generated-content imprint on press.html and privacy.html
+    (archetypes/utility.css, `.footer-inner::after`). All three are text the
+    theme author types. A theme copied from last month's and retokenized
+    keeps last month's name in them, and nothing else reads them:
+    `check_theme_references_only_itself` looks at paths, not prose, and
+    generated content never reaches a DOM text check. Veil was copied from
+    Solstice Countdown (2026-12-10) and its utility.css said "Theme:
+    Solstice Countdown" until a read-through caught it.
+
+    Comments are stripped first: a header that records lineage ("built on
+    Solstice Countdown's home dress") is history, not an imprint. A theme
+    with no name is `check_theme_names_itself`'s finding, not this one's."""
+    name = theme_meta.get("name")
+    if not (isinstance(name, str) and name.strip()):
+        return []
+    want = " ".join(name.split())
+    errors: list[str] = []
+    files = sorted((tdir / "archetypes").glob("*.html")) + sorted(tdir.glob("**/*.css"))
+    for f in files:
+        text = _IMPRINT_COMMENT_RE.sub("", f.read_text(encoding="utf-8"))
+        for m in _IMPRINT_RE.finditer(text):
+            got = " ".join(m.group("name").split())
+            if got != want:
+                rel = f.relative_to(tdir).as_posix()
+                errors.append(
+                    f"{rel}: imprint prints \"Theme: {got}\" but theme.json's "
+                    f"name is \"{want}\" (copied from another theme?)"
+                )
+    return errors
+
+
 # Utility vocabulary that has to be STYLED, not merely present in the shell's
 # markup. `_check_archetype` feeds the utility check the theme's own
 # archetypes/utility.html, which carries class="wrap" and class="nav-inner"
@@ -2641,6 +2688,8 @@ def main(argv: list[str]) -> int:
     errors += check_theme_names_itself(
         slug, theme_meta, [registry["active"], *registry.get("queue", [])]
     )
+    # ...and every imprint it hardcodes has to print THAT name.
+    errors += check_imprint_names_the_theme(tdir, theme_meta)
     # The token-variable contract (final review Fix 1 / archetypes.
     # REQUIRED_TOKENS): themes.html reads tokens.css directly; press.html/
     # privacy.html read archetypes/utility.css; thesis.html/workflow.html

@@ -9,7 +9,8 @@
  * v1 auth: /oauth2/token with `resource`, NOT the v2 `scope` endpoint — the wrong pair
  * mints a token that authenticates fine and is rejected by every call.
  *
- * Endpoints (all verified live 2026-09-11): usagedaily, installs, appacquisitions,
+ * Endpoints (all verified live 2026-09-11; appchannelconversions 2026-12-11): usagedaily,
+ * installs, appacquisitions, appchannelconversions (campaign cids),
  * ratings, failurehits. Rows come back segmented (market x deviceType x packageVersion),
  * so daily metrics are summed client-side per date. The API rate-limits aggressively
  * (429s observed between rapid calls), so every request is paced — the whole run is
@@ -21,6 +22,7 @@
 
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { SERIES_PATH, mergeSeries, serializeSeries } from "./store-series.mjs";
+import { byCampaign } from "./store-campaigns.mjs";
 
 const APPS = {
   "9NMJCS390KWB": "RoRoRo",
@@ -230,6 +232,19 @@ const main = async () => {
       } else {
         errors.push(`${name} installs/market: ${e.message}`);
       }
+    }
+    await sleep(PACE_MS);
+
+    // Clicks and conversions per Store-link cid over the 30-day window (see
+    // store-campaigns.mjs for what these are and are not). Soft-failed like the
+    // geography: null means "not fetched this run", {} means "no campaign
+    // traffic". A window, so nothing is carried forward on failure.
+    app.campaignsWindow = null;
+    try {
+      const conv = await pull(tok, "appchannelconversions", id, "&groupby=customCampaignId");
+      app.campaignsWindow = byCampaign(conv);
+    } catch (e) {
+      errors.push(`${name} campaigns: ${e.message}`);
     }
     await sleep(PACE_MS);
 

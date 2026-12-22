@@ -8,7 +8,7 @@
   <title>vibe-walk · Tours your users actually finish. · 626Labs</title>
   <meta name="description" content="Claude Code plugin that reads your app, names the aha moment, and builds a spotlight tour you own — Driver.js, anchor codemod, six analytics events. Honest about fit when a tour won&#x27;t help. By 626Labs." />
   <link rel="canonical" href="https://626labs.dev/vibe-walk/" />
-  <meta name="release-reviewed" content="estevanhernandez-stack-ed/Vibe-Walk@v0.3.0" />
+  <meta name="release-reviewed" content="estevanhernandez-stack-ed/Vibe-Walk@v0.3.1" />
   <link rel="icon" type="image/png" href="/favicon-626.png" />
 
   <meta property="og:title" content="vibe-walk · Tours your users actually finish." />
@@ -45,7 +45,7 @@
     "name": "626Labs",
     "url": "https://626labs.dev/"
   },
-  "softwareVersion": "0.3.0",
+  "softwareVersion": "0.3.1",
   "license": "https://opensource.org/licenses/MIT"
 }
   </script>
@@ -982,7 +982,7 @@
               <a href="#install" class="btn btn-primary">Install plugin</a><a href="https://github.com/estevanhernandez-stack-ed/Vibe-Walk" class="btn btn-ghost">View on GitHub</a>
             </div>
             <div class="hero-meta">
-              <span>v0.3.0</span><span>·</span><span>walkthrough mode</span><span>·</span><span>Driver.js</span><span>·</span><span>MIT</span>
+              <span>v0.3.1</span><span>·</span><span>walkthrough mode</span><span>·</span><span>Driver.js</span><span>·</span><span>MIT</span>
             </div>
             <p class="hero-caps"><span class="captag">Includes</span>9 skills &middot; 3 agents</p>
             <p class="hero-validated"><span class="vtag">Validated</span>Celestia3 — cycle #16, A/B against the hand-built version.</p>
@@ -1075,7 +1075,7 @@
           <div>
             <p>When the verdict is <strong>build</strong>, Phase 2 emits a drop-in TypeScript module: a <strong>spotlightSteps.ts</strong> config array and a <strong>spotlightTour.ts</strong> runner with <code>start(onDone)</code>, SSR guard, progress indicator (&ldquo;3 of 5&rdquo;), and persistent replay export. Same ownership model as shadcn &mdash; you own the generated code from day one.</p>
             <p>The anchor-injection pass adds <strong>data-tour="&lt;kebab-semantic-name&gt;"</strong> attributes via a jscodeshift codemod, auto-injecting only the provably safe subset and routing everything ambiguous to a <strong>REVIEW_NEEDED.md</strong> with per-item reason codes. Phase 2 halts until you resolve that list. <strong>Six analytics events</strong> &mdash; tour_started, tour_step_viewed, tour_step_advanced, tour_skipped, tour_completed, tour_replayed &mdash; wire to Driver.js substrate hooks and emit into your existing analytics system. The success criterion is downstream activation, not completion. Completion is a trap metric.</p>
-            <p>Steps are capped at 5 (default 3&ndash;4). The shape of the completion cliff is consistent across sources and grounded in cognitive-load theory &mdash; stated honestly as a conservative guardrail below a single-vendor observed curve, not a proven constant. Dogfooded against the Celestia3 webapp, where the first run caught a real bug the test suite missed.</p>
+            <p>Steps default to 3&ndash;4 and stop at 5: a longer tour needs your explicit yes, after the plugin tells you the cost. The shape of the completion cliff is consistent across sources and grounded in cognitive-load theory &mdash; stated honestly as a conservative guardrail below a single-vendor observed curve, not a proven constant. Dogfooded against the Celestia3 webapp, where the first run caught a real bug the test suite missed.</p>
           </div>
           <div>
             <div class="callout">No telemetry. Session and friction data stays in ~/.claude/plugins/data/vibe-walk/ — inspect or delete at any time.</div>
@@ -1241,7 +1241,7 @@
             <span class="fc-mark" aria-hidden="true"><img src="/assets/brand/plugins/vibe-runbook-icon-transparent-512.png" alt="" /></span>
             <div>
               <div class="name">vibe-runbook</div>
-              <div class="role">runbook author and verifier, read-only</div>
+              <div class="role">runbook author and verifier</div>
             </div>
           </a>
           <a href="/vibe-recall/" class="family-card">

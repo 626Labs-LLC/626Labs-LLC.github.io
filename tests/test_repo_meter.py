@@ -11,6 +11,8 @@ import importlib.util
 import json
 import re
 import sys
+
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -179,3 +181,36 @@ def test_bot_workflow_runs_the_script_and_commits_only_the_data_file():
     assert "git add data/repo-activity.json" in yml
     assert "render-hub.py" not in yml and "render-plugin-pages.py" not in yml
     assert "git pull --rebase origin main" in yml
+
+
+# ── the grid's date range, run for real ───────────────────────────────────
+
+_METER_HARNESS = r"""
+const fs = require("fs");
+const src = fs.readFileSync(process.argv[process.argv.length - 1], "utf8");
+const day = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+const days = {}; days[day(0)] = 3; days[day(1)] = 2; days[day(6)] = 1;
+const attrs = { "data-repo": "o/r" };
+const el = { innerHTML: "", getAttribute: (k) => attrs[k] ?? null,
+  setAttribute: (k, v) => { attrs[k] = v; }, hasAttribute: (k) => k in attrs && k !== "data-repo" };
+global.window = {};
+global.document = { querySelectorAll: () => [el] };
+global.fetch = () => Promise.resolve({ ok: true, json: () => ({ repos: { "o/r": { days, total: 6, lastCommit: day(0) } } }) });
+eval(src);
+setTimeout(() => process.stdout.write(attrs["aria-label"] || ""), 50);
+"""
+
+
+def test_meter_grid_counts_the_last_seven_days():
+    """The grid's first column is pulled back to a Sunday. Before 2026-12-10
+    that shift also pulled the LAST column back, so up to six of the most
+    recent days were never drawn or counted: a repo whose commits all fell in
+    the last few days (code-wrap, three days old) read '0 commits'. Run the
+    real script under node against commits today, yesterday and six days ago."""
+    import shutil, subprocess
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+    out = subprocess.run([node, "-e", _METER_HARNESS, str(METER_JS)],
+                         capture_output=True, text=True, timeout=30, check=True).stdout
+    assert ": 6 commits in 26 weeks" in out, out

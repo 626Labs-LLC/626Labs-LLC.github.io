@@ -111,14 +111,14 @@ Pushing to `main` triggers one of two workflows, both of which commit artifacts 
 
 | Trigger | Workflow | What happens |
 |---|---|---|
-| `apps/widget-bacon-trail/src/**`, `package.json`, `vite.config.ts`, etc. | [`build-widget.yml`](../../.github/workflows/build-widget.yml) | `npm ci` → typecheck → test → build with `VITE_TMDB_API_KEY` from repo secrets → bundle-size gate (≤150 KB gz js, ≤20 KB gz css) → commit `widget-bacon-trail/widget.{js,css}` |
+| `apps/widget-bacon-trail/src/**`, `package.json`, `vite.config.ts`, etc. | [`build-widget.yml`](../../.github/workflows/build-widget.yml) | `npm ci` → typecheck → test → proxy health check → build with `VITE_TMDB_PROXY_URL` from repo variables → no-key bundle check → bundle-size gate (≤150 KB gz js, ≤20 KB gz css) → commit `widget-bacon-trail/widget.{js,css}` |
 | Daily cron (06:00 UTC) + manual dispatch | [`refresh-bacon-shards.yml`](../../.github/workflows/refresh-bacon-shards.yml) | `firebase-admin` reads Firestore → regenerates 366 shards → content-diff commit (no-op if Firestore hasn't changed) |
 
 ## Secrets
 
 The widget has no runtime secrets. At build time:
 
-- `VITE_TMDB_API_KEY` — TMDB v3 read-only key. Local dev reads from `.env.local`; CI reads from GitHub Actions secret of the same name. Baked into the built bundle (which is public — TMDB's terms permit client-side use of read-only v3 keys).
+- `VITE_TMDB_PROXY_URL` — URL of the `tmdbProxy` Cloud Function (`functions/`). Not a secret. Local dev reads from `.env.local`; CI reads the repo variable of the same name. The widget holds no TMDB key; the proxy keeps it in Secret Manager.
 
 The nightly shard job has one secret:
 

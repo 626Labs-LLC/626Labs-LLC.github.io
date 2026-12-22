@@ -76,6 +76,19 @@
   src: url('/fonts/Archivo-Italic-Variable.woff2') format('woff2');
 }
 
+/* Bricolage Grotesque (Mathieu Triay, SIL OFL): the Veil's display face
+   (2027-01). Three axes, opsz 12-96, wght 200-800, wdth 75-100; roman only.
+   font-optical-sizing is auto by default, so heads pick up the large cut
+   from their size with no per-rule setting. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url('/fonts/BricolageGrotesque-Variable.woff2') format('woff2');
+}
+
 /* EsteFont Pro: Este's own handwriting (626Labs LLC, not OFL; used here by
    its owner). Static Regular + Bold, shipped as built woff2 from the 3.000
    release (2026-10-06), so scripts/build-fonts.py does not touch it.

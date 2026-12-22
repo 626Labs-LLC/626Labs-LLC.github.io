@@ -58,6 +58,20 @@ EXCLUDED_FILES = {
     "admin-dashboard.html",  # internal tool, never themed
 }
 
+# Redirect stubs: old URLs Google already knows, kept answering with an
+# instant meta refresh + canonical to where the page lives now (GitHub Pages
+# can't send a 301). Not pages, so never themed or mapped. Each one's target
+# is pinned by tests/test_redirect_stubs.py. Add one here when a public URL
+# moves or is retired; Search Console reports the old URL as "Not found (404)"
+# otherwise (it did, 2026-12-13).
+REDIRECT_STUBS = {
+    # retired 2026-06-26, superseded by the first 626 Day note
+    "editorial/2026-06-19-vibe-plugins-thirteen/index.html": "/editorial/2026-06-26-the-first-626-day/",
+    # retitled 2026-09-28; the old slug sat in sitemap.xml for a few hours
+    "editorial/2026-09-28-containment-after-mythos/index.html": "/editorial/2026-09-28-containment-for-frontier-ai/",
+}
+EXCLUDED_FILES |= set(REDIRECT_STUBS)
+
 # The per-archetype vocabulary. Each set is the REQUIRED floor: the real
 # class names a theme's CSS can count on finding in that archetype's
 # markup today. A theme is free to vary CSS and structural arrangement

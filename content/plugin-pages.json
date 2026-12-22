@@ -14,10 +14,10 @@
     { "id": "thesis-engine", "name": "thesis-engine", "role": "research feeder", "href": "/thesis-engine/", "beat": "Does the cold-start research before you can write &mdash; ranked topics, sourced notes, a ready bibliography. Feeds directly into vibe-thesis; the drafting stays there." },
     { "id": "vibe-thesis", "name": "vibe-thesis", "role": "thesis authoring", "href": "/vibe-thesis/", "beat": "Scaffolds and co-authors thesis-shaped writing toward a rendered PDF. The voice pipeline &mdash; capture, smooth, guard &mdash; keeps Claude in the loop without losing your voice." },
     { "id": "vibe-prompt", "name": "vibe-prompt", "role": "prompt audit + behavioral eval", "href": "/vibe-prompt/", "beat": "Closes the prompt loop for apps that ship LLM features &mdash; scan, audit, eval, grade, remediate. Hands injection findings straight to vibe-sec instead of guessing at severity." },
-    { "id": "vibe-lingual", "name": "vibe-lingual", "role": "i18n retrofit, codemod-safe", "href": "/vibe-lingual/", "beat": "Classifies every user-facing string, audits the stack for i18n gotchas, then localizes with per-file backups. Deep on next-intl and App Router, honest about the rest." },
+    { "id": "vibe-lingual", "name": "vibe-lingual", "role": "i18n retrofit, codemod-safe", "href": "/vibe-lingual/", "beat": "Classifies every user-facing string, then localizes with per-file backups. Writes for Next.js, WPF and WinUI 3, honest about the rest." },
     { "id": "vibe-access", "name": "vibe-access", "role": "agent access layer, manifest-first", "href": "/vibe-access/", "beat": "Scans your routes and auth, maps every callable surface into a manifest, scaffolds the missing affordances behind dev gates, then proves it with a cold-agent verify." },
     { "id": "vibe-glow", "name": "vibe-glow", "role": "gated UI beautification campaigns", "href": "/vibe-glow/", "beat": "Invents a design language, audits every surface with a skeptic pass, ships fix batches, then reveals the flagship. One stage per yes." },
-    { "id": "vibe-runbook", "name": "vibe-runbook", "role": "runbook author and verifier, read-only", "href": "/vibe-runbook/", "beat": "Drafts an operations runbook from what your repo can prove, then walks its claims against a named environment. Read-only, never spends, says what it could not check." },
+    { "id": "vibe-runbook", "name": "vibe-runbook", "role": "runbook author and verifier", "href": "/vibe-runbook/", "beat": "Drafts an operations runbook from what your repo can prove, then walks its claims against a named environment. Asks before it runs anything, says what it could not check." },
     { "id": "vibe-recall", "name": "vibe-recall", "role": "prior art from your own repos", "href": "/vibe-recall/", "beat": "Indexes your estate into shallow cards, ranks them against what you're about to spec, then verifies the hit at current HEAD before it claims anything." }
   ],
   "thesis": {
@@ -213,8 +213,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Find your direction no matter where you start.",
       "subhead": "Start from a raw idea and eight spec-driven commands walk it to a shipped app. Start from anything else, a backlog, a security findings report, a plan someone else wrote, or nothing at all, and <strong>/take</strong> plans what needs planning, then runs the list the way you would. It knows your builder profile, and it gets sharper every run.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-cartographer@v1.13.3"],
-      "heroMeta": ["v1.13.3", "{{fact:cmd_vibe-cartographer}} commands", "MIT", "Level 3.5"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-cartographer@v1.13.4"],
+      "heroMeta": ["v1.13.4", "{{fact:cmd_vibe-cartographer}} commands", "MIT", "Level 3.5"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/vibe-cartographer" }
@@ -370,8 +370,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Close the documentation vacuum.",
       "subhead": "vibe-doc scans your codebase, classifies your project type, finds the documentation holes, and generates professional docs from the artifacts you already have. For builders shipping fast who don't have time to write docs by hand &mdash; and can't afford to skip them.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Doc@v0.8.2"],
-      "heroMeta": ["v0.8.2", "5 commands", "MIT"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Doc@v0.8.3"],
+      "heroMeta": ["v0.8.3", "5 commands", "MIT"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/Vibe-Doc" }
@@ -402,8 +402,8 @@
           "lead": "vibe-doc walks your project, cross-references what you've built against a seven-doc standard, hands back a prioritized gap report — then generates the missing docs from your own artifacts, autonomous-first.",
           "cards": [
             { "command": "/vibe-doc:scan", "title": "Scan for documentation gaps.", "desc": "Walks your codebase, classifies your project type, and produces a tiered gap report &mdash; Required, Recommended, Optional &mdash; with risk callouts. Saves to .vibe-doc/state.json for the downstream commands." },
-            { "command": "/vibe-doc:generate", "title": "Generate missing docs.", "desc": "Reads scan results, then fills autonomously from your READMEs, CI configs, SKILL files, schemas, and git history &mdash; asking only for the sections that genuinely need human judgment. Outputs to docs/generated/; promotion is your call." },
-            { "command": "/vibe-doc:check", "title": "Validate deployment readiness.", "desc": "CI-safe validation that all Required-tier docs exist and haven't gone stale relative to recent commits. Exits 0 or 1 &mdash; drop it into any pipeline as a documentation gate." },
+            { "command": "/vibe-doc:generate", "title": "Generate missing docs.", "desc": "Reads scan results, then fills autonomously from your READMEs, CI configs, SKILL files, schemas, and git history &mdash; asking only for the sections that genuinely need human judgment. It states only what it read: a guess from a file name becomes a note in the section for you to confirm. Outputs to docs/generated/; promotion is your call." },
+            { "command": "/vibe-doc:check", "title": "Validate deployment readiness.", "desc": "CI-safe validation that all Required-tier docs exist, hold no unfilled <code>NEEDS INPUT</code> markers, and haven't gone stale against the commits made since each was generated. Exits 0 or 1 &mdash; drop it into any pipeline as a documentation gate, with <code>fetch-depth: 0</code> on checkout so it can read the history." },
             { "command": "/vibe-doc:evolve-doc", "title": "Reflect and propose improvements.", "desc": "Reads your session history and friction log, weights patterns across three tracks, and proposes concrete edits to SKILL files or the classifier. Nothing applies without your explicit yes." }
           ]
         },
@@ -433,8 +433,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Tests your app actually needs.",
       "subhead": "vibe-test reads your app, classifies it by type and deployment risk, and generates the tests proportional to that risk &mdash; not a boilerplate dump, not a pass/fail coverage meter. For builders who shipped vibe-coded apps with thin-to-zero coverage and no clear path to fixing that.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-test@vibe-test-v0.4.1"],
-      "heroMeta": ["v0.4.1", "7 commands", "JS / TS", "626Labs"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-test@vibe-test-v0.4.2"],
+      "heroMeta": ["v0.4.2", "7 commands", "JS / TS", "626Labs"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/vibe-test" }
@@ -469,7 +469,7 @@
             { "command": "/vibe-test:generate", "title": "Confidence-tiered test generation.", "desc": "Generates in three lanes: high-confidence auto-writes to tests/, medium stages for batch review, low shows inline for accept/reject. Matches your framework idioms." },
             { "command": "/vibe-test:fix", "title": "Diagnose and repair broken tests.", "desc": "Distinguishes harness-level breaks from test-logic breaks and routes repairs by confidence. Rolls back generated tests to pending when they're the source of CI breakage." },
             { "command": "/vibe-test:coverage", "title": "Honest-denominator coverage.", "desc": "Detects cherry-picked denominators and proposes &mdash; never silently applies &mdash; the adapter diff to fix them. Emits a CI-friendly JSON sidecar." },
-            { "command": "/vibe-test:gate", "title": "CI pass/fail enforcement.", "desc": "Applies the tier-appropriate threshold and exits 0/1/2. Detects CI mode and emits GitHub Actions annotations plus a summary." },
+            { "command": "/vibe-test:gate", "title": "CI pass/fail enforcement.", "desc": "Applies the tier-appropriate threshold and exits 0/1/2. Detects CI mode and emits GitHub Actions annotations plus a summary. When coverage can't be measured it exits 2 and names the cause, and a report missing more than a quarter of your source files is never a pass." },
             { "command": "/vibe-test:posture", "title": "Ambient posture summary.", "desc": "Read-only. Renders classification, weighted score vs target, gap counts, and last-run timestamps in under 40 lines. Suggests next commands as questions." }
           ]
         },
@@ -489,7 +489,7 @@
         "stableBlurb": "Tagged releases via the Vibe Plugins marketplace. CLI for CI: @esthernandez/vibe-test-cli.",
         "canary": "/plugin marketplace add estevanhernandez-stack-ed/vibe-test\n/plugin install vibe-test",
         "canaryBlurb": "Tracks the solo repo's main branch — faster feedback, occasional breakage.",
-        "note": "JS/TS today (React, Next, Vite, Express, Firebase). Python/Go on the roadmap."
+        "note": "JS/TS today (React, Next, Vite, Express, Firebase). A vitest project needs @vitest/coverage-v8 or @vitest/coverage-istanbul, in the same major version as vitest. Python/Go on the roadmap."
       }
     },
 
@@ -527,13 +527,13 @@
           "type": "cards",
           "eyebrow": "01 · What it does",
           "heading": "The predictable fingerprint of an AI-built app — found and fixed.",
-          "lead": "When an LLM builds your app, it optimizes for a working demo. vibe-sec classifies the gap between that and a deployable system, then works through it systematically &mdash; deferring to gitleaks, OSV-Scanner, and Semgrep when they're installed, and falling back to an in-house baseline when they're not.",
+          "lead": "When an LLM builds your app, it optimizes for a working demo. vibe-sec classifies the gap between that and a deployable system, then works through it systematically &mdash; deferring to gitleaks, OSV-Scanner, and Semgrep when they're installed, and having Claude read your repo against the same rules when they're not. The report says which one did the looking.",
           "cards": [
             { "command": "/vibe-sec:scan", "title": "Fast secret scan.", "desc": "Scans the whole working tree, uncommitted files included, and merges in gitleaks findings when it's installed. Classifies the app first so every finding is weighted by deployment tier, not an abstract ideal." },
             { "command": "/vibe-sec:audit", "title": "Full tier-calibrated audit.", "desc": "One pass across all twelve concerns &mdash; secrets, dependencies, supply chain, config posture, crypto/PII, auth, the OWASP top 10, rate-limiting, license compliance, and data posture &mdash; resolved into a single report across four severity bands." },
             { "command": "/vibe-sec:deps", "title": "Dependency + supply-chain check.", "desc": "CVE cross-reference against direct and transitive deps, lockfile integrity, pinned-vs-floating audit, and typosquat detection &mdash; fast enough to run on every change." },
             { "command": "/vibe-sec:fix", "title": "Confidence-routed remediation.", "desc": "Shows every change as a diff and applies it only after your yes: gitignore entries, security headers, secrets out of source. Guided templates for architectural issues. A bare run lists what it would change and changes nothing." },
-            { "command": "/vibe-sec:gate", "title": "CI pass/fail gate.", "desc": "Exit codes 0/1/2 against your app's tier, with GitHub Actions annotations. Reads your last audit: no audit from the past 24 hours, or no tier, is exit 2, never a pass. A Critical secret finding fails every tier." },
+            { "command": "/vibe-sec:gate", "title": "Pass/fail gate.", "desc": "Holds your last audit to your app's tier and gives a verdict. No audit from the past 24 hours, or no tier, is an error, never a pass. A Critical secret finding fails every tier. Claude applies the rules in your session; to block a CI build on leaked secrets, use the standalone CLI below." },
             { "command": "/vibe-sec:threat-model", "title": "Threat-model synthesis.", "desc": "STRIDE / DREAD analysis from your app's real surface area. Outputs a Mermaid diagram plus Threat Dragon JSON you can open and edit." }
           ],
           "mini": {
@@ -573,8 +573,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Research feeder for vibe-thesis.",
       "subhead": "thesis-engine does the cold-start work that's painful before you can write: it scans the field for live, low-competition topics, pulls primary sources across five research axes, and emits vibe-thesis-shaped notes plus a BibTeX bibliography ready to drop into ThesisStudio.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/Thesis-Engine@v0.2.3"],
-      "heroMeta": ["v0.2.3", "4 commands", "3 stages", "MIT"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/Thesis-Engine@v0.2.4"],
+      "heroMeta": ["v0.2.4", "4 commands", "3 stages", "MIT"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/Thesis-Engine" }
@@ -699,8 +699,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Tours your users actually finish.",
       "subhead": "vibe-walk reads your app, names the aha moment, and builds a spotlight tour you own outright &mdash; Driver.js module, anchor codemod, six analytics events wired to track what actually lands. And it's honest about fit: if a tour won't help, it tells you before you build one.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Walk@v0.3.0"],
-      "heroMeta": ["v0.3.0", "walkthrough mode", "Driver.js", "MIT"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Walk@v0.3.1"],
+      "heroMeta": ["v0.3.1", "walkthrough mode", "Driver.js", "MIT"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/Vibe-Walk" }
@@ -752,7 +752,7 @@
           "paragraphs": [
             "When the verdict is <strong>build</strong>, Phase 2 emits a drop-in TypeScript module: a <strong>spotlightSteps.ts</strong> config array and a <strong>spotlightTour.ts</strong> runner with <code>start(onDone)</code>, SSR guard, progress indicator (&ldquo;3 of 5&rdquo;), and persistent replay export. Same ownership model as shadcn &mdash; you own the generated code from day one.",
             "The anchor-injection pass adds <strong>data-tour=\"&lt;kebab-semantic-name&gt;\"</strong> attributes via a jscodeshift codemod, auto-injecting only the provably safe subset and routing everything ambiguous to a <strong>REVIEW_NEEDED.md</strong> with per-item reason codes. Phase 2 halts until you resolve that list. <strong>Six analytics events</strong> &mdash; tour_started, tour_step_viewed, tour_step_advanced, tour_skipped, tour_completed, tour_replayed &mdash; wire to Driver.js substrate hooks and emit into your existing analytics system. The success criterion is downstream activation, not completion. Completion is a trap metric.",
-            "Steps are capped at 5 (default 3&ndash;4). The shape of the completion cliff is consistent across sources and grounded in cognitive-load theory &mdash; stated honestly as a conservative guardrail below a single-vendor observed curve, not a proven constant. Dogfooded against the Celestia3 webapp, where the first run caught a real bug the test suite missed."
+            "Steps default to 3&ndash;4 and stop at 5: a longer tour needs your explicit yes, after the plugin tells you the cost. The shape of the completion cliff is consistent across sources and grounded in cognitive-load theory &mdash; stated honestly as a conservative guardrail below a single-vendor observed curve, not a proven constant. Dogfooded against the Celestia3 webapp, where the first run caught a real bug the test suite missed."
           ],
           "callout": "No telemetry. Session and friction data stays in ~/.claude/plugins/data/vibe-walk/ — inspect or delete at any time."
         }
@@ -775,8 +775,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Take it with you.",
       "subhead": "Move a feature between repos without copy-paste archaeology. vibe-taker captures a feature out of one codebase as a portable bundle &mdash; architecture, contract surface, the prompts that built it, a verbatim source snapshot, and the gotchas &mdash; then plants it into another repo with stack-aware adaptation.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-taker@v0.2.1"],
-      "heroMeta": ["v0.2.1", "3 commands", "local-only", "MIT"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-taker@v0.2.2"],
+      "heroMeta": ["v0.2.2", "3 commands", "local-only", "MIT"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/vibe-taker" }
@@ -901,8 +901,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Audit the prompts your app ships.",
       "subhead": "Close the prompt loop: scan, audit, eval, grade, fix. vibe-prompt is the prompt-audit and behavioral-testing layer for vibe-coded apps that ship LLM features &mdash; running 14 structural smell checks across 5 dimensions, evaluating against your production model with a calibrated LLM-judge, and routing confident fixes to ready-to-apply diffs.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Prompt@v0.8.3"],
-      "heroMeta": ["v0.8.3", "9 commands", "F1-F14 smells", "MIT"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Prompt@v0.8.4"],
+      "heroMeta": ["v0.8.4", "9 commands", "F1-F14 smells", "MIT"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/Vibe-Prompt" }
@@ -935,7 +935,7 @@
             { "command": "/vibe-prompt:audit", "title": "Run 14 structural smell checks.", "desc": "Applies the F1&ndash;F14 taxonomy across five dimensions &mdash; schema tightness, persona consistency, instruction clarity, token efficiency, and injection resistance. It also flags API calls that break on newer Claude models, and model IDs that are retired or about to be. No model calls, no cost.", "reach": "Reach for it <em>before an eval run, or any time you change a prompt</em>." },
             { "command": "/vibe-prompt:eval", "title": "Behavioral test against production.", "desc": "Runs test cases against your real model with a calibrated LLM-judge. Cost-gated &mdash; you confirm spend before any call goes out. Surfaces behavioral drift that static checks can't catch.", "reach": "Reach for it <em>when you need ground truth on how the prompt behaves, not just how it reads</em>." },
             { "command": "/vibe-prompt:grade", "title": "Composite grade + regression check.", "desc": "Rolls scan, audit, and eval signals into a composite grade and compares it against your monotonic baseline &mdash; so regressions show up as deltas, not surprises.", "reach": "Reach for it <em>on every PR that touches a prompt</em>." },
-            { "command": "/vibe-prompt:remediate", "title": "Confidence-routed fix diffs.", "desc": "Routes high-confidence findings to ready-to-apply diffs and lower-confidence ones to annotated review files. Backs up every prompt before touching it and keeps rollback explicit.", "reach": "Reach for it <em>after audit surfaces issues you want to fix</em>." },
+            { "command": "/vibe-prompt:remediate", "title": "Confidence-routed fix diffs.", "desc": "Stages every diff at 0.70 confidence or above and writes nothing to your source unless you pass <code>--auto-apply</code>, which writes the diffs at 0.90 or above. Lower-confidence findings go to annotated review files. Backs up every prompt before touching it and keeps rollback explicit.", "reach": "Reach for it <em>after audit surfaces issues you want to fix</em>." },
             { "command": "/vibe-prompt:iterate", "title": "Propose new AI features.", "desc": "Reads your product and audit history, then proposes concrete AI feature candidates grounded in what your current prompt surface already handles well.", "reach": "Reach for it <em>when you want to extend your LLM surface, not just maintain it</em>." },
             { "command": "/vibe-prompt:radar", "title": "Model-news digest.", "desc": "Pulls a digest of model releases, capability changes, and pricing shifts relevant to your current stack. No eval calls &mdash; read-only.", "reach": "Reach for it <em>when a model update lands and you want to know if anything breaks</em>." },
             { "command": "/vibe-prompt:evolve-prompt", "title": "L3 self-improvement.", "desc": "Reads vibe-prompt's own session and friction logs, then proposes concrete edits to its own SKILLs and evaluation templates. Never auto-applies.", "reach": "Reach for it <em>when the audit keeps missing something you're catching manually</em>." },
@@ -947,7 +947,7 @@
           "eyebrow": "02 · How it's built",
           "heading": "Scan, audit, eval, grade, fix — in that order.",
           "paragraphs": [
-            "The loop runs left to right: <strong>scan</strong> inventories every prompt site read-only, <strong>audit</strong> applies the F1&ndash;F14 taxonomy statically, <strong>eval</strong> runs behavioral tests against your production model behind a cost gate, <strong>grade</strong> rolls everything into a composite score compared against a monotonic baseline, and <strong>remediate</strong> routes confident fixes to diffs with backup and explicit rollback. Each step is a standalone call &mdash; run the whole loop or drop in at any stage.",
+            "The loop runs left to right: <strong>scan</strong> inventories every prompt site read-only, <strong>audit</strong> applies the F1&ndash;F14 taxonomy statically, <strong>eval</strong> runs behavioral tests against your production model behind a cost gate, <strong>grade</strong> rolls everything into a composite score compared against a monotonic baseline, and <strong>remediate</strong> stages confident fixes as diffs and writes them only when you ask, with backup and explicit rollback. Each step is a standalone call &mdash; run the whole loop or drop in at any stage.",
             "The <strong>F1&ndash;F14 taxonomy</strong> covers 14 structural smell classes across five scoring dimensions: schema tightness (are outputs constrained or freeform?), persona consistency (does the assistant's identity hold across turns?), instruction clarity (are directives specific enough to survive model updates?), token efficiency (is the prompt spending tokens on things that matter?), and injection resistance (is user input sanitized before it reaches the model?). F10&ndash;F12 are the injection-surface smells &mdash; when those trigger, vibe-prompt hands off directly to <strong>vibe-sec</strong>, which carries the injection findings through its own security posture loop. The two plugins compose, neither depends on the other. F14 looks past the prompt at the API call around it: disabled or budgeted thinking, forced tool choice, the legacy computer tool, and positional response reads, all of which break on Claude Opus 5.5, Fable 5.1 and Sonnet 5.5. A model ID that is retired or due to retire within 60 days gets flagged with its date.",
             "The eval step uses a <strong>calibrated LLM-judge</strong>: a secondary model call that scores the primary output against a rubric derived from your audit findings. Calibration means the judge's pass threshold is tuned against known-good and known-bad examples from your own baseline, not a generic rubric &mdash; so the score means something specific to your app. Every eval run costs real tokens; the cost gate ensures you confirm spend before anything goes out."
           ],
@@ -964,16 +964,16 @@
       "name": "vibe-lingual",
       "metaTitle": "vibe-lingual · Localize your app's UI without corrupting its logic. · 626Labs",
       "ogTitle": "vibe-lingual · Localize your app's UI without corrupting its logic.",
-      "metaDescription": "Claude Code plugin for i18n retrofits. Classifies every user-facing string by kind, audits the stack for localization gotchas, then runs a confidence-routed extract → wire → translate → guard loop that mutates only with per-file backups. Deep on next-intl + App Router. By 626Labs.",
+      "metaDescription": "Claude Code plugin for i18n retrofits. Classifies every user-facing string by kind, audits the stack for localization gotchas, then runs a confidence-routed extract → wire → translate → guard loop that mutates only with per-file backups. Writes for Next.js App Router, WPF and WinUI 3. By 626Labs.",
       "ogImage": "/assets/brand/plugins/vibe-lingual-banner-1280x640.png",
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Localize your app's UI without corrupting its logic.",
-      "subhead": "vibe-lingual is the i18n-retrofit layer for vibe-coded apps. It classifies every user-facing string by kind, audits the stack for the gotchas that bite localization retrofits, then runs a confidence-routed extract &rarr; wire &rarr; translate &rarr; guard loop that mutates only with per-file backups and idempotent re-runs &mdash; deep on next-intl + App Router, honest about the rest.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Lingual@v0.1.1"],
+      "subhead": "vibe-lingual is the i18n-retrofit layer for vibe-coded apps. It classifies every user-facing string by kind, audits the stack for the gotchas that bite localization retrofits, then runs a confidence-routed extract &rarr; wire &rarr; translate &rarr; guard loop that mutates only with per-file backups and idempotent re-runs. It writes for Next.js App Router, WPF and WinUI 3, and is honest about the rest.",
+      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Lingual@v0.2.0"],
       "heroMeta": [
-        "v0.1.1",
+        "v0.2.0",
         "5 commands",
-        "next-intl",
+        "Next.js · WPF · WinUI 3",
         "MIT"
       ],
       "ctas": {
@@ -1015,20 +1015,20 @@
             {
               "command": "/vibe-lingual:audit",
               "title": "Catch the i18n gotchas first.",
-              "desc": "Audits the stack for the traps that bite retrofits: firebase-admin in SSR, structural-vs-presentational Intl, the timeZone decision, RTL surfaces, dynamic-route guard globs. Names them before they corrupt a render.",
+              "desc": "For Next.js apps. Audits the stack for the traps that bite retrofits: firebase-admin in SSR, structural-vs-presentational Intl, the timeZone decision, RTL surfaces, dynamic-route guard globs. Names them before they corrupt a render.",
               "reach": "Reach for it <em>when the stack is non-trivial and you want the landmines mapped</em>."
             },
             {
               "command": "/vibe-lingual:localize",
               "title": "Extract, wire, translate, guard.",
-              "desc": "The confidence-routed mutation loop: extracts strings to catalogs, wires the components, translates, and guards the result. Mutates only with per-file backups; re-runs are idempotent. Deep on next-intl + App Router.",
+              "desc": "The confidence-routed mutation loop: extracts strings to catalogs, wires the components, translates, and guards the result. On WPF the text moves to <code>.resx</code> files, on WinUI 3 to <code>.resw</code>. A dry run writes nothing, every real run backs up each file it changes, and <code>--rollback</code> restores the exact bytes.",
               "reach": "Reach for it <em>when the scan looks right and you're ready to move strings safely</em>."
             },
             {
               "command": "/vibe-lingual:vitals",
-              "title": "Health-check the localization.",
-              "desc": "Catalog parity, the jsx-no-literals ratchet, and the guards that keep the localization honest as the app grows &mdash; so a new untranslated string shows up as a failed check, not a shipped bug.",
-              "reach": "Reach for it <em>on every PR after the first localization pass lands</em>."
+              "title": "Check the plugin itself.",
+              "desc": "A structural self-test of the plugin install, so you know its commands and engine are in place before a run. Read-only; it never touches your app.",
+              "reach": "Reach for it <em>when a command misbehaves, or right after an install</em>."
             },
             {
               "command": "/vibe-lingual",
@@ -1043,17 +1043,18 @@
           "eyebrow": "02 · How it's built",
           "heading": "Scan, audit, localize, guard — codemod-safe.",
           "paragraphs": [
-            "The loop runs left to right: <strong>scan</strong> classifies every user-facing string read-only and writes a six-block readiness brief, <strong>audit</strong> names the stack-specific gotchas that corrupt i18n retrofits, <strong>localize</strong> runs the confidence-routed extract &rarr; wire &rarr; translate &rarr; guard codemod, and <strong>vitals</strong> holds the line afterward with catalog-parity and jsx-no-literals guards. Every mutation writes a per-file backup first, and every re-run is idempotent &mdash; run it twice and nothing doubles.",
-            "It is <strong>deep on next-intl + App Router</strong>: cookie-driven locale, a catalog parity guard, a jsx-no-literals ratchet that tightens as you translate, and the ESM jest patch the stack needs. For everything else there is a real <strong>adapter seam</strong> that reports an honest <em>not-yet-implemented</em> rather than mishandling a stack it doesn't fully understand &mdash; a decline you can trust beats a silent corruption.",
-            "It earned that trust by <strong>dogfooding on Celestia3</strong>: localizing most of a live app &mdash; 720 strings across ~67 components &mdash; surfaced four of vibe-lingual's own codemod bugs, and the safety rails caught every one before it reached a green branch. <em>Structural-green &ne; works</em> is the throughline &mdash; the tests passing is necessary, not sufficient; the dogfood on a real app was the truth at every scale."
+            "The loop runs left to right: <strong>scan</strong> classifies every user-facing string read-only and writes a six-block readiness brief, <strong>audit</strong> names the stack-specific gotchas that corrupt i18n retrofits, <strong>localize</strong> runs the confidence-routed extract &rarr; wire &rarr; translate &rarr; guard codemod, and on Next.js it leaves catalog-parity and jsx-no-literals guards in your app to hold the line afterward. On a desktop app the arc is shorter, scan then localize, because the audit rules are Next.js rules. Every mutation writes a per-file backup first, and every re-run is idempotent &mdash; run it twice and nothing doubles.",
+            "It writes for <strong>three stacks</strong>. On <strong>Next.js App Router</strong>, next-intl: cookie-driven locale, a catalog parity guard, a jsx-no-literals ratchet that tightens as you translate, and the ESM jest patch the stack needs. On <strong>WPF</strong>, each string becomes a reference to a <code>.resx</code> entry, and a wrong key is a build error, not a blank label. On <strong>WinUI 3</strong>, each element gets an <code>x:Uid</code> and its text moves to <code>.resw</code>. Every other stack gets an honest <em>not-yet-implemented</em>: a decline you can trust beats a silent corruption.",
+          "Know two limits before a desktop run. The WPF writer has <strong>no live language switch</strong>: a new language applies on the next start. And the writers read XAML, not C#: on RoRoRo, the XAML held 480 of the 1,017 keys the finished app needed. On WinUI 3, look at the converted screens, since a key that misses its element shows as empty text and no build catches it.",
+            "It earned that trust by <strong>dogfooding on Celestia3</strong>: localizing most of a live app &mdash; 720 strings across ~67 components &mdash; surfaced four of vibe-lingual's own codemod bugs, and the safety rails caught every one before it reached a green branch. <em>Structural-green &ne; works</em> is the throughline &mdash; the tests passing is necessary, not sufficient; the dogfood on a real app was the truth at every scale. The desktop writers ran the same way: RoRoRo took 477 keys across 29 files and 626 Mod Launcher 466 across 27, each building with 0 errors after."
           ],
-          "callout": "Mutates only with per-file backups and idempotent re-runs. Deep on next-intl + App Router; an honest not-yet-implemented for the rest, never a silent mishandle."
+          "callout": "Mutates only with per-file backups and idempotent re-runs. Next.js App Router, WPF and WinUI 3; an honest not-yet-implemented for the rest, never a silent mishandle."
         }
       ],
       "install": {
         "stable": "/plugin marketplace add estevanhernandez-stack-ed/vibe-plugins\n/plugin install vibe-lingual@vibe-plugins",
         "canary": "/plugin marketplace add estevanhernandez-stack-ed/Vibe-Lingual\n/plugin install vibe-lingual",
-        "note": "Read-only scan + audit by default; the localize codemod mutates only with per-file backups and idempotent re-runs. Deep on next-intl + App Router; honest not-yet-implemented for other stacks."
+        "note": "Read-only scan + audit by default; the localize codemod mutates only with per-file backups and idempotent re-runs. Next.js App Router, WPF and WinUI 3; honest not-yet-implemented for other stacks. Needs Node 20 or later."
       }
     },
     "vibe-access": {
@@ -1180,9 +1181,9 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Take an app from working to wanted.",
       "subhead": "vibe-glow runs a repeatable, gated beautification campaign: a measuring stick first, a skeptic-verified findings register next, then fix batches re-reviewed until clean, then the flagship release. Go app-wide with an invented design language, or scoped to one area with a goal in your own words. Consent is per stage, so one yes runs one stage.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-glow@v0.2.0"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-glow@v0.2.1"],
       "heroMeta": [
-        "v0.2.0",
+        "v0.2.1",
         "6 commands",
         "WinUI + web",
         "MIT"
@@ -1275,14 +1276,14 @@
       "name": "vibe-runbook",
       "metaTitle": "vibe-runbook · A runbook that checks itself against the running system. · 626Labs",
       "ogTitle": "vibe-runbook · A runbook that checks itself against the running system.",
-      "metaDescription": "Claude Code plugin for runbooks. Drafts one from what your repo can prove, classifies every claim, then walks the machine-checkable ones against an environment you name. Read-only, never spends, honest about what it could not check. MIT. By 626Labs.",
+      "metaDescription": "Claude Code plugin for runbooks. Drafts one from what your repo can prove, classifies every claim, then walks the machine-checkable ones against an environment you name. Shows every command before it runs, honest about what it could not check. MIT. By 626Labs.",
       "ogImage": "/assets/brand/plugins/vibe-runbook-banner-1280x640.png",
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "A runbook that checks itself against the running system.",
-      "subhead": "A runbook says do X and you will see W. Nothing checks whether that is still true. vibe-runbook writes one by inspecting your app, then walks its claims against a running system &mdash; read-only, never spends, and honest about what it could not check. Every report says <em>checked N of M enumerated</em>.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Runbook@v0.2.2"],
+      "subhead": "A runbook says do X and you will see W. Nothing checks whether that is still true. vibe-runbook writes one by inspecting your app, then walks its claims against a running system &mdash; it shows you every command before it runs, and it is honest about what it could not check. Every report says <em>checked N of M enumerated</em>.",
+      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Runbook@v0.2.3"],
       "heroMeta": [
-        "v0.2.2",
+        "v0.2.3",
         "7 commands",
         "Node",
         "MIT"
@@ -1315,7 +1316,7 @@
           "type": "cards",
           "eyebrow": "01 · What it does",
           "heading": "Seven commands, from drafting a runbook to keeping it true.",
-          "lead": "Scan reads, walk checks, remediate rewrites, author drafts. The walk is read-only and never spends; the rewrite diffs by default and backs up every file it touches.",
+          "lead": "Scan reads, walk checks, remediate rewrites, author drafts. The walk lists its commands and waits for your yes; the rewrite diffs by default and backs up every file it touches.",
           "cards": [
             {
               "command": "/vibe-runbook:scan",
@@ -1326,7 +1327,7 @@
             {
               "command": "/vibe-runbook:walk",
               "title": "Check it against a named environment.",
-              "desc": "Walks the machine-checkable claims with six verdicts: PASS, FAIL, BLOCKED, SPENDS, HUMAN, QUESTION. Read-only, never spends, and <code>--env</code> is required. A missing credential hard-stops as BLOCKED with the exact ask instead of quietly walking your local machine.",
+              "desc": "Walks the machine-checkable claims with six verdicts: PASS, FAIL, BLOCKED, SPENDS, HUMAN, QUESTION. It lists its commands and runs them only after your yes, and <code>--env</code> is required. A step whose heading says it spends is reported as SPENDS and not run. A missing credential hard-stops as BLOCKED with the exact ask instead of quietly walking your local machine.",
               "reach": "Reach for it <em>when you want to know which lines of the runbook are still true today</em>."
             },
             {
@@ -1367,16 +1368,16 @@
           "heading": "Honest about what it could not check.",
           "paragraphs": [
             "A document that says it tested 17 rooms is not lying when there are now 12. So <strong>a receipt is reported and never failed</strong>: past-tense coverage records drift because the world moved. Pins are different. A pin is a value that identifies the running system, and the walk checks it. Enumeration is mechanical and exhaustive, never sampled, and every report states <strong>checked N of M enumerated</strong>.",
-            "Four invariants hold on every walk. <strong>Credential preflight hard-stops.</strong> <strong>Nothing spends:</strong> a billable check is reported as SPENDS with what a full walk would cost, and never run. <strong>No secret is printed:</strong> shapes, statuses and counts only. <strong>The contract source beats the guess:</strong> when the runbook is ambiguous about an interface, it reads the route table or client definition.",
+            "Four invariants hold on every walk. <strong>Credential preflight hard-stops.</strong> <strong>A step marked as spending is skipped:</strong> when its heading says it spends, it is reported as SPENDS and never run. The check reads headings only, so a cost stated anywhere else is yours to catch in the command list. <strong>No secret is printed:</strong> shapes, statuses and counts only, and your token goes only to the environment you named. <strong>The contract source beats the guess:</strong> when the runbook is ambiguous about an interface, it reads the route table or client definition.",
             "It earned those on a real service. Walked read-only against a live Cloud Run service's hand-written smoke list, it returned 5 claims PASS, 3 FAIL, and 8 of 8 numbered steps unreachable. The write-guard probe sent a request that fails validation against a resource that does not exist, and found six routes answering 422 with the missing field name instead of 401. All six were fixed the same day and re-walked.",
             "The author is just as plain about its limits. Run against two real applications that already carry hand-written runbooks, it fabricated nothing: it wrote only what it could verify, asked for the rest by name, and listed what it failed to gather. Expect questions, not a finished document. Most of a real operations runbook is not in the repository."
           ],
-          "callout": "Read-only, never spends, never prints a secret. No telemetry, and no outbound calls beyond the walk you named."
+          "callout": "Asks before it runs, skips a step marked as spending, never prints a secret. No telemetry, and no outbound calls beyond the walk you named."
         }
       ],
       "install": {
         "stable": "/plugin marketplace add estevanhernandez-stack-ed/vibe-plugins\n/plugin install vibe-runbook@vibe-plugins",
-        "note": "Read-only walk, and <code>--env</code> is required. Remediate diffs by default and backs up before <code>--apply</code> writes. Node engine with no runtime dependencies."
+        "note": "The walk asks before it runs anything, and <code>--env</code> is required. Remediate diffs by default and backs up before <code>--apply</code> writes. Node engine with no runtime dependencies."
       }
     },
     "vibe-recall": {
@@ -1388,9 +1389,9 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Have you already built this? Check your own repos first.",
       "subhead": "vibe-recall indexes the repos you've already written and answers one question while you spec the next feature: have I built something like this? It ranks shallow cards against your phrase or spec file, then re-reads the winning hit live at its current HEAD before it says anything about the source. A stale card can point. Only a live read can claim.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Recall@v0.1.4"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Recall@v0.1.5"],
       "heroMeta": [
-        "v0.1.4",
+        "v0.1.5",
         "6 commands",
         "Node",
         "MIT"

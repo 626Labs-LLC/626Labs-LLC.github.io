@@ -8,7 +8,7 @@
   <title>vibe-test · Tests your app actually needs · 626Labs</title>
   <meta name="description" content="Claude Code plugin that audits, classifies, and generates tier-appropriate tests for vibe-coded JS/TS apps — and catches the broken harnesses other tools assume away." />
   <link rel="canonical" href="https://626labs.dev/vibe-test/" />
-  <meta name="release-reviewed" content="estevanhernandez-stack-ed/vibe-test@vibe-test-v0.4.1" />
+  <meta name="release-reviewed" content="estevanhernandez-stack-ed/vibe-test@vibe-test-v0.4.2" />
   <link rel="icon" type="image/png" href="/favicon-626.png" />
 
   <meta property="og:title" content="vibe-test · Tests your app actually needs" />
@@ -45,7 +45,7 @@
     "name": "626Labs",
     "url": "https://626labs.dev/"
   },
-  "softwareVersion": "0.4.1"
+  "softwareVersion": "0.4.2"
 }
   </script>
 
@@ -981,7 +981,7 @@
               <a href="#install" class="btn btn-primary">Install plugin</a><a href="https://github.com/estevanhernandez-stack-ed/vibe-test" class="btn btn-ghost">View on GitHub</a>
             </div>
             <div class="hero-meta">
-              <span>v0.4.1</span><span>·</span><span>7 commands</span><span>·</span><span>JS / TS</span><span>·</span><span>626Labs</span>
+              <span>v0.4.2</span><span>·</span><span>7 commands</span><span>·</span><span>JS / TS</span><span>·</span><span>626Labs</span>
             </div>
             <p class="hero-caps"><span class="captag">Includes</span>8 commands &middot; 14 skills</p>
             <p class="hero-validated"><span class="vtag">Validated</span>WeSeeYouAtTheMovies — three real findings reproduced live on the real codebase.</p>
@@ -1059,7 +1059,7 @@
           <div class="card">
             <span class="cmd">/vibe-test:gate</span>
             <h3>CI pass/fail enforcement.</h3>
-            <p class="desc">Applies the tier-appropriate threshold and exits 0/1/2. Detects CI mode and emits GitHub Actions annotations plus a summary.</p>
+            <p class="desc">Applies the tier-appropriate threshold and exits 0/1/2. Detects CI mode and emits GitHub Actions annotations plus a summary. When coverage can't be measured it exits 2 and names the cause, and a report missing more than a quarter of your source files is never a pass.</p>
           </div>
 
           <div class="card">
@@ -1116,7 +1116,7 @@
             </div>
           </div>
         </div>
-        <p class="install-note">JS/TS today (React, Next, Vite, Express, Firebase). Python/Go on the roadmap.</p>
+        <p class="install-note">JS/TS today (React, Next, Vite, Express, Firebase). A vitest project needs @vitest/coverage-v8 or @vitest/coverage-istanbul, in the same major version as vitest. Python/Go on the roadmap.</p>
       </div>
     </section>
 
@@ -1246,7 +1246,7 @@
             <span class="fc-mark" aria-hidden="true"><img src="/assets/brand/plugins/vibe-runbook-icon-transparent-512.png" alt="" /></span>
             <div>
               <div class="name">vibe-runbook</div>
-              <div class="role">runbook author and verifier, read-only</div>
+              <div class="role">runbook author and verifier</div>
             </div>
           </a>
           <a href="/vibe-recall/" class="family-card">

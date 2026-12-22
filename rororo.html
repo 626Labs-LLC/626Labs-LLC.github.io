@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="release-reviewed" content="estevanhernandez-stack-ed/ROROROblox@v1.42.1.0" />
-<title>RoRoRo — multi-launcher for Roblox · 626Labs</title>
-<meta name="description" content="Run multiple Roblox clients side by side, each signed in as a different saved account. Native on Windows and macOS, plugin-extensible, free. An independent third-party tool — not affiliated with Roblox Corporation." />
+<meta name="release-reviewed" content="estevanhernandez-stack-ed/ROROROblox@v1.45.0.0" />
+<title>RoRoRo: run multiple Roblox instances at once | 626Labs</title>
+<meta name="description" content="Run multiple Roblox instances at once, each signed in to a different saved account. Free, for Windows and macOS, with plugins. An independent third-party tool — not affiliated with Roblox Corporation." />
 <link rel="canonical" href="https://626labs.dev/rororo.html" />
-<meta property="og:title" content="RoRoRo — multi-launcher for Roblox" />
-<meta property="og:description" content="Windows + macOS native multi-launcher. Run multiple Roblox clients side by side, each signed in as a saved account. Plugin-extensible. Free." />
+<meta property="og:title" content="RoRoRo: run multiple Roblox instances at once" />
+<meta property="og:description" content="Run multiple Roblox instances side by side, each signed in to its own saved account. Free, for Windows and macOS, with plugins." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://626labs.dev/rororo.html" />
 <meta property="og:image" content="https://626labs.dev/assets/video/rororo/rororo-launch-poster.jpg" />
@@ -311,6 +311,10 @@ h1{ text-shadow: var(--page-bloom); }
 }
 /* A lead paragraph that follows a grid needs air above it. */
 .cards + p.lead, .stats + p.lead{ margin-top:24px; }
+
+/* ---------- Collected roadmaps (roadmap.html) ---------- */
+.roadmap + .roadmap{ margin-top:56px; }
+.roadmap-more{ margin:18px 0 0; font-size:14px; }
 
 /* ---------- Get-it strip (hero) ---------- */
 .get-strip{
@@ -747,7 +751,7 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
   <section class="hero">
     <p class="eyebrow">626Labs · Product · Roblox tooling</p>
     <h1>Run multiple Roblox clients. <em>Side by side, one machine.</em></h1>
-    <p class="dek"><em>RoRoRo</em> is a native multi-launcher for Roblox — spawn several clients at once, each signed in as a different saved account, one click each. Native on Windows and macOS, plugin-extensible, free. No injection, no client modification — it holds a singleton lock before launch and starts the official client unmodified.</p>
+    <p class="dek"><em>RoRoRo</em> is a native multi-launcher for Roblox. Run multiple Roblox instances at once, each signed in as a different saved account, one click each. Native on Windows and macOS, plugin-extensible, free. No injection, no client modification — it holds a singleton lock before launch and starts the official client unmodified.</p>
 
     <div class="strip">
       <div>
@@ -839,7 +843,7 @@ brew install --cask rororo</code>
       <div class="card">
         <span class="tag">PC games · Windows</span>
         <h3>626 Mod Launcher</h3>
-        <p>Turn mods on and off for Bethesda, Unreal, FromSoft, BepInEx and Stardew games. A disabled mod moves to a holding folder instead of being deleted, so every toggle is reversible. No ads, no telemetry, no account. <a href="mod-launcher-games.html" data-track="lab-mod-launcher">See the supported games</a></p>
+        <p>Turn mods on and off for Bethesda, Unreal, FromSoft, BepInEx and Stardew games. A disabled mod moves to a holding folder instead of being deleted, so every toggle is reversible. No ads, no telemetry, no account. <a href="mod-launcher.html" data-track="lab-mod-launcher">See the launcher</a></p>
       </div>
       <div class="card">
         <span class="tag">In your browser</span>
@@ -862,7 +866,7 @@ brew install --cask rororo</code>
       <div class="feature">
         <div class="key">01 · MULTI-INSTANCE</div>
         <h3>One-click multi-instance</h3>
-        <p>A tray toggle holds the Roblox singleton lock so multiple clients run side by side. The official client, unmodified — no injection, no DevTools, no registry edits. The tray ring reads at a glance: cyan on, slate off, magenta error.</p>
+        <p>A tray toggle holds the Roblox singleton lock so multiple Roblox instances run side by side. The official client, unmodified — no injection, no DevTools, no registry edits. The tray ring reads at a glance: cyan on, slate off, magenta error.</p>
       </div>
       <div class="feature">
         <div class="key">02 · VAULT</div>
@@ -912,7 +916,7 @@ brew install --cask rororo</code>
       <div class="feature">
         <div class="key">11 · PLUGINS</div>
         <h3>Consent-gated plugins</h3>
-        <p>Extend RoRoRo with out-of-process plugins — separate signed apps behind a per-capability consent sheet, SHA-verified at install. The Ur family (Task, OCR, AFK) is live on the <a href="rororo-plugins.html">marketplace</a>.</p>
+        <p>Extend RoRoRo with out-of-process plugins — separate signed apps behind a per-capability consent sheet, SHA-verified at install. The Ur family (Task, OCR, AFK, Score, MCP and Plug) is live on the <a href="rororo-plugins.html">marketplace</a>.</p>
       </div>
       <div class="feature">
         <div class="key">12 · UPDATES</div>
@@ -952,27 +956,37 @@ brew install --cask rororo</code>
       <div class="feature">
         <div class="key">19 · LANGUAGES</div>
         <h3>Speaks your language</h3>
-        <p>The whole app — screens and messages alike — in French, German, Russian, Portuguese (Brazil), Polish, or Spanish. Follows your Windows language, or pick one in Settings and it switches instantly. The launch trailer below speaks all six too.</p>
+        <p>The whole app — screens and messages alike — in French, German, Russian, Portuguese (Brazil), Polish, Spanish, Turkish or Indonesian, the last two since 1.43. Follows your Windows language, or pick one in Settings and it switches instantly. The launch trailer below speaks the first six.</p>
       </div>
       <div class="feature">
         <div class="key">20 · AUTO-REJOIN</div>
         <h3>Alts that drop out come back</h3>
-        <p>Turn on Rejoin if it drops out for any alt. When its Roblox window is open but it has been out of the game for 3 minutes — an idle kick, a failed join, a verification page — RoRoRo closes it and joins again. At most 3 rejoins an hour, your Stop always wins, and it never answers Roblox's verification page for you.</p>
+        <p>Turn on Rejoin if it drops out for any alt. When its Roblox window is open but it has been out of the game for 3 minutes — an idle kick, a failed join, a verification page — RoRoRo closes it and joins again. At most 3 rejoins an hour, your Stop always wins, and it never answers Roblox's verification page for you. Since 1.44, an account stopped at Roblox's human check is held instead of relaunched into it, until it joins a game again.</p>
       </div>
       <div class="feature">
         <div class="key">21 · KNOWN ISSUES</div>
         <h3>When it&#x27;s Roblox, not RoRoRo</h3>
-        <p>Known Roblox issues lists problems in Roblox itself: what happens, what to do, and a button to the RoRoRo feature that helps. The list is signed and updates without an app update, and nothing about you is sent to fetch it. Since 1.41, one line at the top of the main window shows the most pressing of: a serious known issue, a problem Roblox reports on its status page, or a Roblox update waiting. The status page is hosted by Status.io, and RoRoRo sends it nothing about you. When nothing is wrong, the line takes no space, and one switch in Settings turns off the status read and the player counts.</p>
+        <p>Known Roblox issues lists problems in Roblox itself: what happens, what to do, and a button to the RoRoRo feature that helps. The list is signed and updates without an app update, and nothing about you is sent to fetch it. Since 1.41, one line at the top of the main window shows the most pressing of: a serious known issue, a problem Roblox reports on its status page, or a Roblox update waiting. The status page is hosted by Status.io, and RoRoRo sends it nothing about you. When nothing is wrong, the line takes no space, and one switch in Settings turns off the status read and the player counts. Since 1.43.1, when Roblox's own client refuses the sign-in on your PC (Error Code: 403), the line says so, and one button resets Roblox's saved sign-in and launches again, while the games you have open keep running. A setting, off until you turn it on, runs that reset by itself when no game is open.</p>
       </div>
       <div class="feature">
         <div class="key">22 · ITS OWN WINDOW</div>
         <h3>Every launch in its own window</h3>
-        <p>Roblox keeps a small helper in the tray after a game closes and hands the next launch to it. Since 1.42, while another Roblox game is running, RoRoRo leaves the helper Roblox names alone and follows that account's launch into it, so it opens in its own named window and stays on its row. Any other leftover background Roblox with no window closes on its own after two minutes, and a game, or an account still loading, is never touched. Since 1.42.1, if that helper would run a different account's launch, RoRoRo holds the launch and the line at the top of the window says which account to launch first; if a launch still crashes at start, the line says which accounts' windows to close when it can tell, or to close every Roblox window. RoRoRo also asks Windows to bring it back if it closes unexpectedly or the Store updates it (after a crash, only while Windows Error Reporting is on, as it is by default), and picks the open games back up without waiting on a dialog. Since 1.38, the next start after a crash says so, with a button to Diagnostics, where you can save a support bundle. Nothing is sent unless you send it.</p>
+        <p>Roblox keeps a small helper in the tray after a game closes and hands the next launch to it. Since 1.43, every launch Roblox hands to that helper gets a fresh one first, started for the account you picked, so it opens in its own named window and stays on its row. That launch takes about four seconds longer. Any other leftover background Roblox with no window closes on its own after two minutes, and a game, or an account still loading, is never touched. If RoRoRo can't set up the fresh helper, it holds the launch and the line at the top of the window says so; if a launch still crashes at start, the line says which accounts' windows to close when it can tell, or to close every Roblox window. RoRoRo also asks Windows to bring it back if it closes unexpectedly or the Store updates it (after a crash, only while Windows Error Reporting is on, as it is by default), and picks the open games back up without waiting on a dialog, keeping the helper those games rely on. Since 1.38, the next start after a crash says so, with a button to Diagnostics, where you can save a support bundle. Nothing is sent unless you send it.</p>
       </div>
       <div class="feature">
         <div class="key">23 · ACCOUNT AT A GLANCE</div>
         <h3>Every account, at a glance</h3>
         <p>Each row shows its Robux, a Plus badge, how many friends are online and a note you write yourself. Open an account for its recent games, favourites and private servers, and play any of them in one click. When an account can't launch, a badge says why (Session expired, Needs verification or Limited by Roblox) and one click starts the fix. Since 1.38, a launch that fails for another reason says which one, in your language: no internet, Roblox slow to answer, Roblox asking RoRoRo to slow down, or Roblox having trouble, each with what to do next. Since 1.42, RoRoRo stops asking Roblox about a refused account and checks back at growing gaps, up to once an hour. Since 1.42.1, an account Roblox keeps refusing says <b>Sign in again</b>, and Launch opens the sign-in. RoRoRo reads the facts from Roblox with that account's own login, about every ten minutes, and keeps them in the same encrypted file as your accounts. Streamer mode hides the numbers and the note.</p>
+      </div>
+      <div class="feature">
+        <div class="key">24 · WHY IT DIDN&#x27;T LAND</div>
+        <h3>It says why an account didn&#x27;t land</h3>
+        <p>Since 1.44, when Roblox stops an account at its human check, the account's row says so within about 30 seconds and says where to clear it: the Roblox app on your phone. A disconnect shows Roblox's own code, a refused join or a lost connection says which, and History keeps the reason. The dropped-out alert says why too, and goes out when the check appears instead of when the window finally closes. While an account is stopped at a check, auto-rejoin, Launch multiple and plugins leave it alone; your own click on Launch still goes through. RoRoRo reads Roblox's own client log for this, read-only, and never clicks or types in the Roblox window.</p>
+      </div>
+      <div class="feature">
+        <div class="key">25 · PLUGIN UPDATES</div>
+        <h3>Plugins say when they have an update</h3>
+        <p>Since 1.45, RoRoRo checks each plugin you installed from a link about once a day. When a newer version is out, a <b>Plugin update</b> button shows, and the update asks on the same consent sheet as an install: capabilities you granted before arrive ticked, new ones unticked. If any step fails, the old version stays. One Settings switch, <b>Check installed plugins for updates</b>, turns it off. A plugin installed before 1.45 needs one reinstall from its link before it is checked.</p>
       </div>
     </div>
   </section>
@@ -1103,7 +1117,7 @@ brew install --cask rororo</code>
     </div>
 
     <div class="plugin-list">
-      <div class="live-plugins" data-href="rororo-plugins.html" data-icons="{&quot;626labs.ur-afk&quot;: &quot;assets/rororo-family/ur-afk.svg&quot;, &quot;626labs.ur-ocr&quot;: &quot;assets/rororo-family/ur-ocr.svg&quot;, &quot;626labs.ur-score&quot;: &quot;assets/rororo-family/ur-score.png&quot;, &quot;626labs.ur-task&quot;: &quot;assets/rororo-family/ur-task.svg&quot;}" data-label="Install from the marketplace" style="display:contents">
+      <div class="live-plugins" data-href="rororo-plugins.html" data-icons="{&quot;626labs.ur-afk&quot;: &quot;assets/rororo-family/ur-afk.svg&quot;, &quot;626labs.ur-mcp&quot;: &quot;assets/rororo-family/ur-mcp.png&quot;, &quot;626labs.ur-ocr&quot;: &quot;assets/rororo-family/ur-ocr.svg&quot;, &quot;626labs.ur-plug&quot;: &quot;assets/rororo-family/ur-plug.png&quot;, &quot;626labs.ur-score&quot;: &quot;assets/rororo-family/ur-score.png&quot;, &quot;626labs.ur-task&quot;: &quot;assets/rororo-family/ur-task.svg&quot;}" data-label="Install from the marketplace" style="display:contents">
         <noscript>
           <div class="plugin live">
             <div class="pl-l">
@@ -1145,7 +1159,7 @@ brew install --cask rororo</code>
           <li>Paste the plugin's <b>GitHub release directory URL</b> into Install — the parent path that holds its <code>manifest.json</code>, <code>manifest.sha256</code>, and <code>plugin.zip</code>.</li>
           <li>RoRoRo fetches the manifest and <b>verifies the SHA-256</b> of the download against it — and refuses to extract on any mismatch.</li>
           <li>Review the <b>consent sheet</b>. Every capability the plugin declared is itemized; toggle each one before it gets access.</li>
-          <li><b>Restart RoRoRo.</b> Plugins start when RoRoRo launches, so a fresh install runs after the restart prompt.</li>
+          <li><b>Start it from Plugins.</b> A new plugin is not set to start with RoRoRo, so click <b>Launch</b> on its row.</li>
         </ol>
       </div>
       <div class="howto-col alt">
@@ -1158,6 +1172,45 @@ brew install --cask rororo</code>
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="next">
+    <div class="section-hd">
+      <p class="eyebrow">What&#x27;s next</p>
+      <h2>Where RoRoRo goes from here</h2>
+    </div>
+
+    <p class="lead">The next releases are about launches that explain themselves and an app that holds up on the day Roblox changes something, ahead of anything new on the screen.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="tag">In progress</span>
+        <h3>Help when Roblox breaks something</h3>
+        <p>An FAQ built from what people actually write in, issue forms that say what to include and what never to paste, and a way to get support through the 626Labs Discord without a GitHub account.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Arrange your windows</h3>
+        <p>One action that lays your running clients out in a grid on a monitor, instead of dragging each one into place.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Find a server</h3>
+        <p>Pick a public server by how many players are in it and join it with any account.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Update Roblox from the notice</h3>
+        <p>When Roblox is out of date, one action runs Roblox's own installer, waits for it to finish and picks your launch back up.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Alerts when a number stops</h3>
+        <p>Phone alerts already fire when a number crosses a line. The next kind fires when a number stops moving or stops arriving.</p>
+      </div>
+    </div>
+
+    <p class="lead">The order can change. Nothing here is a date. When one ships, it moves up into What it does. <a href="/roadmap.html">See what's next across the lab</a>.</p>
   </section>
 
   <section id="safe">
@@ -1180,6 +1233,11 @@ brew install --cask rororo</code>
       <div class="trust-row">
         <span class="k">The risk</span>
         <div class="d"><span class="t">No injection — but the risk isn&#x27;t zero</span>RoRoRo doesn't inject into or modify the Roblox client. It holds a Windows mutex name (or a POSIX semaphore on macOS) before launch, then starts the official client. Roblox has stated that multi-instancing "may be considered malicious behavior," so the risk of a ban appears low but is non-zero — and the README says exactly that. Don't run this on accounts you can't afford to lose.</div>
+      </div>
+
+      <div class="trust-row">
+        <span class="k">The lines</span>
+        <div class="d"><span class="t">What it will never do</span>No "safe", "undetectable" or ban-proof claims. No telemetry. No automation against roblox.com. The Store build never synthesizes input or injects into the client: extra power arrives as a plugin you consent to, or not at all. No FastFlag editing, no client mods, no silent cookie refresh, no version pinning.</div>
       </div>
 
       <div class="trust-row">
@@ -1213,7 +1271,7 @@ brew install --cask rororo</code>
     </div>
 
     <div class="panel">
-      <p>RoRoRo comes from <b>626Labs</b>, one builder in Fort Worth, Texas. The same bench ships <b>Sanduhr</b>, which puts your claude.ai limits on the desktop; <b>Celestia 3</b>, an astrology app built on real astronomy; <b>RBX15</b>, a classic Roblox shirt and pants maker; and a family of open-source <b>Claude Code plugins</b>.</p>
+      <p>RoRoRo comes from <b>626Labs</b>, one builder in Fort Worth, Texas. The same bench ships <b>Sanduhr Desk</b>, which puts your claude.ai limits on the desktop; <b>Celestia 3</b>, an astrology app built on real astronomy; <b>RBX15</b>, a classic Roblox shirt and pants maker; and a family of open-source <b>Claude Code plugins</b>.</p>
     </div>
 
     <div class="cta-arrow">

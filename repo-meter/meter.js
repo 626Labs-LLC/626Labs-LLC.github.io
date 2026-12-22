@@ -31,9 +31,10 @@
   function render(el, rec) {
     var now = new Date();
     var end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-    // The last column ends on today; the first column starts on a Sunday.
-    var start = new Date(end.getTime() - (WEEKS * 7 - 1) * DAY);
-    start = new Date(start.getTime() - start.getUTCDay() * DAY);
+    // The last column is this week (Sunday to Saturday, days after today
+    // drawn "off"); the first column starts WEEKS - 1 Sundays before it.
+    // Anchoring on the start instead dropped up to six of the newest days.
+    var start = new Date(end.getTime() - (end.getUTCDay() + (WEEKS - 1) * 7) * DAY);
     var days = rec ? rec.days || {} : {}, lv = levels(days);
     var html = "", total = 0, cells = 0;
     for (var d = new Date(start.getTime()); cells < WEEKS * 7; d = new Date(d.getTime() + DAY), cells++) {

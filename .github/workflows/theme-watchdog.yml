@@ -17,7 +17,9 @@ name: Theme rotation watchdog
 #
 # Two crons because this job is scheduled too, and can be dropped the same way.
 # The second firing finds the first one's dispatch and stands down. Never
-# commits to this repo.
+# commits to this repo. A dispatch is also reported to the 626 dashboard as a
+# stalled `rotation` ship (scripts/report-ship.mjs; skipped without
+# SHIP_REPORTER_KEY).
 
 on:
   schedule:
@@ -28,6 +30,7 @@ on:
 permissions:
   actions: write
   issues: write
+  contents: read  # the sparse checkout of scripts/report-ship.mjs
 
 concurrency:
   group: theme-watchdog
@@ -69,3 +72,25 @@ jobs:
 
           Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           gh issue create --title "$title" --body "$body"
+
+      - name: Check out the ship reporter
+        if: steps.runs.outputs.count == '0'
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/report-ship.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Report the missed rotation to the 626 dashboard
+        # A stalled ship, waiting on the retry the step above dispatched. The
+        # rotation's own report moves it to shipped when that run lands.
+        # Never fails the job.
+        if: steps.runs.outputs.count == '0'
+        continue-on-error: true
+        env:
+          SHIP_REPORTER_KEY: ${{ secrets.SHIP_REPORTER_KEY }}
+        run: >-
+          node scripts/report-ship.mjs --state stalled --waiting-on retry
+          --month "$(date -u +%Y-%m)"
+          --title "Theme rotation for $(date -u +'%B %Y')"
+          --detail "The rotation never started on the 1st; the watchdog dispatched it"
+          --url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

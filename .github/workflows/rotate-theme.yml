@@ -64,7 +64,18 @@ jobs:
           # after the 1st) made "yesterday" the 1st of the new month, and on
           # 2026-12-02 Cyan Fade froze as 2026-12 instead of 2026-11. A
           # write-once archive month must not depend on which day the job ran.
-          echo "archive_month=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)" >> "$GITHUB_OUTPUT"
+          #
+          # A DRY RUN rehearses the NEXT 1st, not the last one: on that day the
+          # month being archived is the one we are in now. Mid-month, "the
+          # month before" is the month the PREVIOUS rotation already froze, and
+          # freeze() is write-once, so every dry run after #330 failed at the
+          # freeze step (run 48697650752, 2026-12-11: archive 2026-11 exists).
+          # A real run is unchanged.
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "archive_month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+          else
+            echo "archive_month=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Read the registry
         id: queue
@@ -100,6 +111,21 @@ jobs:
             --body "Rotation ran on $(date -u +%F) with nothing queued. The site is unchanged."
 
       # ── everything below only runs when there's a theme queued ──────────
+
+      - name: Report the empty queue to the 626 dashboard
+        # A stalled ship (email, Discord #ships, phone push): the month has no
+        # theme to rotate to until someone queues one. Never fails the job;
+        # scripts/report-ship.mjs warns instead, and skips without the key.
+        if: steps.queue.outputs.empty == 'true' && inputs.dry_run != true
+        continue-on-error: true
+        env:
+          SHIP_REPORTER_KEY: ${{ secrets.SHIP_REPORTER_KEY }}
+        run: >-
+          node scripts/report-ship.mjs --state stalled --waiting-on person
+          --month "${{ steps.month.outputs.month }}"
+          --title "Theme rotation for ${{ steps.month.outputs.month_name }}"
+          --detail "The theme queue is empty: queue a theme in content/themes.json"
+          --url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: Install Playwright
         if: steps.queue.outputs.empty == 'false'
@@ -290,6 +316,19 @@ jobs:
           echo "::error::Failed to push after 5 attempts."
           exit 1
 
+      - name: Report the rotation to the 626 dashboard
+        # A shipped ship (email, Discord #ships). After the push, so it only
+        # ever reports what is live. Never fails the job.
+        if: steps.queue.outputs.empty == 'false' && inputs.dry_run != true
+        continue-on-error: true
+        env:
+          SHIP_REPORTER_KEY: ${{ secrets.SHIP_REPORTER_KEY }}
+        run: >-
+          node scripts/report-ship.mjs --state shipped
+          --month "${{ steps.month.outputs.month }}"
+          --title "Theme rotation to ${{ steps.rotate.outputs.new_active }} for ${{ steps.month.outputs.month_name }}"
+          --url "https://626labs.dev/"
+
       - name: Open issue — rotation failed
         # Not dry_run-gated on the individual gate steps above (dry runs
         # skip commit/push, not the gates), so a dry run that trips a real
@@ -306,3 +345,17 @@ jobs:
             --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
           A gate failed (or the push itself failed) before every check cleared. The commit-and-push step only runs after every gate passes, so nothing was pushed to main — the site remains at its last verified state."
+
+      - name: Report the failed rotation to the 626 dashboard
+        # A stalled ship, waiting on a retry (phone push). Same month id as the
+        # success report, so a re-run that passes moves this record to shipped.
+        if: failure() && inputs.dry_run != true
+        continue-on-error: true
+        env:
+          SHIP_REPORTER_KEY: ${{ secrets.SHIP_REPORTER_KEY }}
+        run: >-
+          node scripts/report-ship.mjs --state stalled --waiting-on retry
+          --month "$(date -u +%Y-%m)"
+          --title "Theme rotation for $(date -u +'%B %Y')"
+          --detail "A gate or the push failed; nothing was pushed"
+          --url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

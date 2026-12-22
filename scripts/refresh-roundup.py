@@ -320,7 +320,7 @@ PRODUCTS: dict[str, dict] = {
         ],
     },
     "sanduhr": {
-        "name": "Sanduhr für Claude", "siteId": "sanduhr",
+        "name": "Sanduhr Desk", "siteId": "sanduhr",
         "local": "Sanduhr", "repo": "estevanhernandez-stack-ed/Sanduhr_f-r_Claude",
         "rules": [
             (DIR, "docs/store-assets", "", VARIANTS),

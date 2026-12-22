@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veil: January 2027 candidate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Veil: January 2027 candidate. Aurora as a material.
+   No horizon, no sky, no ground. A slow iridescent field (cyan, magenta,
+   aurora green, violet) over deep ink fills the page as a fixed backdrop;
+   content sits on smoked-glass panels in a crisp grid. Display face
+   Bricolage Grotesque, body Inter. Field drift is 90-150s per cycle;
+   prefers-reduced-motion freezes it at the still you see in the shots.
+
+   PALETTE
+   ink-base #05070F   field base          panel tint rgba(7,10,22,.80) over the field
+   ink #F1F5F9   ink-2 #CBD5E1   ink-3 #A9B8CC   type
+   cyan #17D4FA   magenta #F22F89   green #2DE6A4   violet #8B5CF6   light only
+   cyan-text #17D4FA   magenta-text #FF7DB1   green-text #4DEBB5   type accents
+
+   GRADING RULE. The field moves, so every pair is graded against the WORST
+   tone that can sit behind a panel: the brightest mass at 100% (cyan, green,
+   magenta or violet, whichever is hardest for that text), composited under
+   the panel's 80% tint. In practice the masses peak well under 100% and a
+   backdrop-filter blur lowers them further, so the true floor is higher.
+   Panels use a solid tint, not a gradient: the fallback (no backdrop-filter)
+   is the same tint.
+   Worst-case panel grounds (tint over 100% mass):
+     over cyan #0A3244   over green #0F3632   over magenta #36112D   over violet #211A43   (plain base #05070F)
+   Ratios (script, WCAG 2.x):
+                ink     ink-2   ink-3   cyan    mag-txt grn-txt
+   cyan   #0A3244  12.35   9.11    6.71    7.62    5.68    8.93
+   green  #0F3632  12.03   8.87    6.53    7.42    5.53    8.70
+   magenta #36112D 15.04  11.09    8.17    9.28    6.92   10.88
+   violet #211A43  14.82  10.94    8.05    9.15    6.82   10.72
+   base   #05070F  18.37  13.55    9.98   11.34    8.45   13.29
+   Tightest: magenta-text #FF7DB1 on the green worst case, 5.53. The hero
+   accent gradient (#4FE0FF to #FF7DB1) is graded by its darker end, same 5.53.
+   The brand magenta #F22F89 and violet are light only (field, borders,
+   glints), never type. Field masses carry no text directly: every word sits
+   on a panel. The wayfinding bar and the nav are panels too.
+   ============================================================ */
+ @font-face{font-family:'EsteFont Pro';src:url('../../../fonts/EsteFontPro-Regular.woff2') format('woff2');font-display:swap}
+:root{
+  color-scheme:dark;
+  --base:#05070f;
+  --tint:rgba(7,10,22,.80);
+  --ink:#f1f5f9; --ink-2:#cbd5e1; --ink-3:#a9b8cc;
+  --cyan:#17d4fa; --magenta:#f22f89; --green:#2de6a4; --violet:#8b5cf6;
+  --magenta-text:#ff7db1; --green-text:#4debb5;
+  --line:rgba(255,255,255,.16);
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --gx:max(16px,env(safe-area-inset-left,0px));
+  --gy:max(16px,env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--base)}
+body{margin:0;display:flow-root;color:var(--ink);font:400 16px/1.6 var(--body);overflow-x:hidden;min-height:100vh;position:relative}
+a{color:var(--cyan);text-underline-offset:3px}
+a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:#05070f;color:#fff;padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+
+/* ---------- the field ---------- */
+.field{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#05070f}
+.mass{position:absolute;border-radius:50%;will-change:transform;mix-blend-mode:screen}
+.m1{width:80vmax;height:58vmax;left:-24vmax;top:2%;background:radial-gradient(closest-side,rgba(23,212,250,.85),rgba(23,212,250,0) 100%);animation:d1 120s ease-in-out infinite alternate}
+.m2{width:74vmax;height:54vmax;right:-26vmax;top:16%;background:radial-gradient(closest-side,rgba(242,47,137,.72),rgba(242,47,137,0) 100%);animation:d2 140s ease-in-out infinite alternate}
+.m3{width:70vmax;height:50vmax;left:-6vmax;top:38%;background:radial-gradient(closest-side,rgba(45,230,164,.66),rgba(45,230,164,0) 100%);animation:d3 105s ease-in-out infinite alternate}
+.m4{width:76vmax;height:56vmax;right:-20vmax;top:58%;background:radial-gradient(closest-side,rgba(139,92,246,.80),rgba(139,92,246,0) 100%);animation:d4 150s ease-in-out infinite alternate}
+.m5{width:70vmax;height:50vmax;left:-14vmax;top:78%;background:radial-gradient(closest-side,rgba(23,212,250,.62),rgba(23,212,250,0) 100%);animation:d5 90s ease-in-out infinite alternate}
+.m6{width:60vmax;height:44vmax;right:-14vmax;top:92%;background:radial-gradient(closest-side,rgba(242,47,137,.60),rgba(242,47,137,0) 100%);animation:d2 130s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate3d(18vmax,14vmax,0) rotate(24deg) scale(1.12)}}
+@keyframes d2{to{transform:translate3d(-20vmax,18vmax,0) rotate(-30deg) scale(.92)}}
+@keyframes d3{to{transform:translate3d(24vmax,-12vmax,0) rotate(18deg) scale(1.15)}}
+@keyframes d4{to{transform:translate3d(-26vmax,-16vmax,0) rotate(-22deg) scale(1.08)}}
+@keyframes d5{to{transform:translate3d(-16vmax,22vmax,0) rotate(40deg) scale(1.2)}}
+/* fabric: fine weave plus seeded canvas grain */
+.weave{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:
+   repeating-linear-gradient(100deg,rgba(255,255,255,.035) 0 1px,transparent 1px 7px),
+   repeating-linear-gradient(10deg,rgba(255,255,255,.025) 0 1px,transparent 1px 9px)}
+#grain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.10;mix-blend-mode:overlay}
+
+/* ---------- glass ---------- */
+.glass{position:relative;background:var(--tint);border:1px solid var(--line);border-radius:18px}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  .glass{-webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35)}
+}
+.glass::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(23,212,250,.75),rgba(255,255,255,.04) 38%,rgba(242,47,137,.6) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.7}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gx)}
+h1,h2,h3,.display{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin:0}
+.eyebrow{font:600 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+.eyebrow b{color:var(--green-text);font-weight:600}
+
+.way{margin:12px auto 0;padding:10px 16px;font-size:14px;color:var(--ink-2);border-radius:999px;text-align:center}
+nav.top{margin:12px auto 0;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.brand{font:700 20px/1 var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand i{font-style:normal;color:var(--magenta-text)}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none}
+.links a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:15px;padding:6px 2px;display:inline-block}
+.links a:hover{color:#fff}
+
+.hero{margin-top:20px;padding:44px 28px 36px}
+.hero h1{font-size:clamp(40px,8.4vw,92px);line-height:.98;max-width:12ch}
+.hero .accent{font:600 clamp(22px,3.6vw,38px)/1.15 var(--display);margin:18px 0 0;background:linear-gradient(90deg,#4fe0ff,#ff7db1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{max-width:62ch;margin:24px 0 0;color:var(--ink-2);font-size:clamp(16px,2.1vw,19px)}
+
+section{margin-top:56px}
+.sec-head{margin-bottom:20px}
+.sec-head h2{font-size:clamp(28px,4.6vw,44px);line-height:1.05}
+
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.tile{padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile h3{font-size:20px;line-height:1.2}
+.tile p{margin:0;color:var(--ink-2);font-size:15px}
+.tile .n{font:600 12px/1 var(--body);letter-spacing:.12em;color:var(--ink-3)}
+.t-flag{grid-column:span 7;grid-row:span 2;padding:30px;justify-content:flex-end;min-height:300px}
+.t-flag h3{font-size:clamp(40px,6vw,68px);line-height:1}
+.t-flag p{font-size:18px;max-width:34ch}
+.t-flag .tag{align-self:flex-start;font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(23,212,250,.55);padding:7px 10px;border-radius:999px;margin-bottom:auto}
+.t-5{grid-column:span 5}.t-4{grid-column:span 4}.t-12{grid-column:span 12}
+
+.found{display:grid;grid-template-columns:1fr 1.1fr;gap:14px}
+.found .a,.found .b{padding:30px}
+.found h2{font-size:clamp(28px,4vw,42px);line-height:1.08}
+.found .quote{font-family:'EsteFont Pro',var(--display);font-size:clamp(30px,4.4vw,44px);line-height:1.2;margin:22px 0 0;color:var(--ink);font-weight:400}
+.found .b p{color:var(--ink-2);margin:0 0 16px;font-size:16px}
+.door{display:inline-block;font-weight:600;margin-top:4px}
+
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.note{padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.note time{font:600 12px/1 var(--body);letter-spacing:.1em;color:var(--green-text)}
+.note h3{font-size:19px;line-height:1.25}
+.note p{margin:0;color:var(--ink-2);font-size:14.5px}
+
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.game{padding:20px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.game .pip{width:34px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--magenta));margin-bottom:6px}
+.game h3{font-size:18px}
+.game p{margin:0;color:var(--ink-2);font-size:14.5px}
+
+footer{margin:56px auto 32px;padding:20px 24px;text-align:center;color:var(--ink-2);font-size:14px;border-radius:18px}
+footer b{font-family:var(--display);color:var(--ink)}
+
+@media (max-width:900px){
+  .t-flag{grid-column:span 12;grid-row:auto;min-height:240px}
+  .t-5,.t-4{grid-column:span 6}
+  .found{grid-template-columns:1fr}
+  .notes{grid-template-columns:1fr 1fr}
+  .games{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .hero{padding:32px 20px 28px}
+  .t-5,.t-4{grid-column:span 12}
+  .notes{grid-template-columns:1fr}
+  .found .a,.found .b{padding:24px 20px}
+  .way{border-radius:18px}
+  section{margin-top:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mass{animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="field" aria-hidden="true"><div class="mass m1"></div><div class="mass m2"></div><div class="mass m3"></div><div class="mass m4"></div><div class="mass m5"></div><div class="mass m6"></div></div>
+<div class="weave" aria-hidden="true"></div>
+<canvas id="grain" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <p class="way glass">Theme: January 2027 · this site changes monthly · <a href="/themes.html">see all themes</a></p>
+  <nav class="top glass" aria-label="Primary">
+    <a class="brand" href="#">626Labs<i>.</i></a>
+    <ul class="links">
+      <li><a href="#work">Work</a></li><li><a href="#notes">Field Notes</a></li><li><a href="#play">Play</a></li><li><a href="#founding">About</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <header class="hero glass">
+      <p class="eyebrow">626Labs LLC · Fort Worth, TX</p>
+      <h1>Software you leave running.</h1>
+      <p class="accent">Imagine Something Else.</p>
+      <p class="sub">RoRoRo, the free Windows multi-launcher for Roblox, has 200+ daily users from the Microsoft Store. The same bench ships Sanduhr, which puts your claude.ai limits on the desktop; Celestia 3, an astrology app built on real astronomy; and 18 open-source Claude Code plugins. One builder.</p>
+    </header>
+
+    <section id="work">
+      <div class="sec-head"><p class="eyebrow"><b>01</b> · Work</p><h2>The bench</h2></div>
+      <div class="bento">
+        <article class="tile glass t-flag"><span class="tag">Flagship</span><h3>RoRoRo</h3><p>Run multiple Roblox clients side by side, each signed in as a different saved account. Free on the Microsoft Store.</p></article>
+        <article class="tile glass t-5"><span class="n">02</span><h3>Sanduhr für Claude</h3><p>Your claude.ai usage meters on the desktop: session and weekly limits with a pace mark and reset times.</p></article>
+        <article class="tile glass t-5"><span class="n">03</span><h3>Celestia 3</h3><p>NASA-grade astrology AI.</p></article>
+        <article class="tile glass t-4"><span class="n">04</span><h3>Vibe Cartographer</h3><p>Find your direction no matter where you start.</p></article>
+        <article class="tile glass t-4"><span class="n">05</span><h3>Vibe Iterate</h3><p>Maintain your Atlas.</p></article>
+        <article class="tile glass t-4"><span class="n">06</span><h3>Vibe Insights</h3><p>The /insights you wish you had.</p></article>
+        <article class="tile glass t-4"><span class="n">07</span><h3>Vibe Keystone</h3><p>Map the repo before the agent starts.</p></article>
+        <article class="tile glass t-4"><span class="n">08</span><h3>Vibe Doc</h3><p>Point it at your codebase and it finds the docs you're missing.</p></article>
+        <article class="tile glass t-4"><span class="n">09</span><h3>Vibe Test</h3><p>Put your code to the test before somebody else does.</p></article>
+        <article class="tile glass t-12"><span class="n">10</span><h3>Vibe Thesis</h3><p>Long-form research, drafted with discipline.</p></article>
+      </div>
+    </section>
+
+    <section id="founding">
+      <div class="found">
+        <div class="a glass">
+          <p class="eyebrow"><b>02</b> · The founding</p>
+          <h2>626Labs builds exact-fit software.</h2>
+          <p class="quote">I build tools, because care doesn't always scale.</p>
+        </div>
+        <div class="b glass">
+          <p>626Labs builds exact-fit software. The founding argument is simple: it has never been easier to have the exact tools we need, and too much money has been going to too many companies for tools that only half fit. So we build and maintain our own, at a quality that rivals enterprise software, made to enhance the work people do instead of taking their jobs. We are here to make great products, even if only a handful of people need them. That's ok.</p>
+          <a class="door" href="about.html">Read the whole story &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes">
+      <div class="sec-head"><p class="eyebrow"><b>03</b> · Field Notes</p><h2>Latest from the bench</h2></div>
+      <div class="notes">
+        <article class="note glass"><time datetime="2026-12-06">2026-12-06</time><h3>Ten thousand strangers took a chance</h3><p>RoRoRo passed 10,000 installs on the Microsoft Store, in 141 countries and regions.</p></article>
+        <article class="note glass"><time datetime="2026-10-30">2026-10-30</time><h3>Right Click PNG 0.1.2 gets one tidy menu entry and stops overwriting your originals</h3></article>
+        <article class="note glass"><time datetime="2026-10-16">2026-10-16</time><h3>Sanduhr for Mac now reads your Claude Code folders, not just your Claude limits</h3></article>
+        <article class="note glass"><time datetime="2026-09-28">2026-09-28</time><h3>Containment for Frontier AI</h3><p>Containment is an architecture, not a sandbox setting. Revised after a summer of real escapes.</p></article>
+      </div>
+    </section>
+
+    <section id="play">
+      <div class="sec-head"><p class="eyebrow"><b>04</b> · Play</p><h2>Three small games</h2></div>
+      <div class="games">
+        <article class="game glass"><span class="pip"></span><h3>Birthday Bacon Trail</h3><p>Who's born today? Find Kevin Bacon within six films.</p></article>
+        <article class="game glass"><span class="pip"></span><h3>Box Office Heads Up</h3><p>Two movies. Which opened bigger?</p></article>
+        <article class="game glass"><span class="pip"></span><h3>Tag That Line</h3><p>A classic tagline, four posters. Tap the one it belongs to.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="glass"><b>626Labs LLC</b> · Fort Worth, TX · Imagine Something Else.</footer>
+</div>
+
+<script>
+/* seeded grain: same texture every load (mulberry32, seed 20270101) */
+(function(){
+  function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  var c=document.getElementById('grain'),W=256,H=256;c.width=W;c.height=H;
+  var x=c.getContext('2d'),d=x.createImageData(W,H),r=rng(20270101);
+  for(var i=0;i<d.data.length;i+=4){var v=r()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+  x.putImageData(d,0,0);
+  c.style.imageRendering='auto';
+})();
+</script>
+</body>
+</html>
