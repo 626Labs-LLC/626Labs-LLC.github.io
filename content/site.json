@@ -2270,7 +2270,7 @@
       "id": "vibe-lingual",
       "title": "Vibe Lingual",
       "tagline": "Localize your app's UI without corrupting its logic.",
-      "description": "vibe-lingual is the i18n-retrofit layer for vibe-coded apps. It scans every user-facing string by kind — JSX text, placeholder, aria-label, title, alt, toast, locale-sensitive date — audits the stack for the gotchas that bite localization retrofits, then runs a confidence-routed extract → wire → translate → guard loop that mutates only with per-file backups and idempotent re-runs. Deep on next-intl + App Router, with a real adapter seam that reports an honest not-yet-implemented for the rest instead of mishandling them. Validated by localizing most of Celestia3 — 720 strings across ~67 components.",
+      "description": "vibe-lingual is the i18n-retrofit layer for vibe-coded apps. It scans every user-facing string by kind — JSX text, placeholder, aria-label, title, alt, toast, locale-sensitive date — audits the stack for the gotchas that bite localization retrofits, then runs a confidence-routed extract → wire → translate → guard loop that mutates only with per-file backups and idempotent re-runs. Writes for three stacks: Next.js App Router (next-intl), WPF and WinUI 3. Anything else gets an honest not-yet-implemented. Validated by localizing most of Celestia3 — 720 strings across ~67 components.",
       "tags": [
         {
           "label": "Plugin",
@@ -2711,7 +2711,7 @@
           "ogImage": "/assets/video/mod-launcher/mod-launcher-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/626-mod-launcher@v0.31.0"
+          "estevanhernandez-stack-ed/626-mod-launcher@v0.32.0"
         ],
         "nav": [
           {
@@ -2874,9 +2874,9 @@
                     "body": "Folders another tool manages show read-only with a badge and are never touched. Moving off that tool takes one click: the launcher sets the old marker aside, reversibly, and manages the folder from there."
                   },
                   {
-                    "key": "11 · THEMES",
+                    "key": "11 · THEMES AND LANGUAGES",
                     "title": "Make it yours",
-                    "body": "Seven built-in themes, or pick any image and it builds a theme from that image's colors, on your PC."
+                    "body": "Seven built-in themes, or pick any image and it builds a theme from that image's colors, on your PC. Since 0.32, every screen speaks English, German, Russian or Simplified Chinese: it follows Windows, or you switch in <b>Settings &rarr; Language</b> with no restart."
                   },
                   {
                     "key": "12 · OPTIONAL",
@@ -3053,7 +3053,7 @@
                   {
                     "plat": "Windows 10 · 11 · x64 and Arm64",
                     "title": "Setup.exe from GitHub",
-                    "body": "The full build. It installs to your user profile and updates itself from GitHub. It isn't code-signed, so SmartScreen warns once: <b>More info</b>, then <b>Run anyway</b>.",
+                    "body": "The full build. It installs to your user profile and updates itself from GitHub. Since 0.32 the installer and the app are signed by 626Labs LLC. If Windows asks before it runs, check that the publisher reads 626Labs LLC.",
                     "href": "https://github.com/estevanhernandez-stack-ed/626-mod-launcher/releases/latest",
                     "label": "Open Releases",
                     "track": "releases-install"
@@ -4230,7 +4230,7 @@
           "ogImage": "/assets/video/mod-launcher/mod-launcher-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/626-mod-launcher@v0.31.0"
+          "estevanhernandez-stack-ed/626-mod-launcher@v0.32.0"
         ],
         "nav": [
           {
