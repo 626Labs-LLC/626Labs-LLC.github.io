@@ -917,7 +917,7 @@
           "ogImage": "/sanduhr/screenshot-desk-full.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/Sanduhr_f-r_Claude@v2.52.0-mac"
+          "estevanhernandez-stack-ed/Sanduhr_f-r_Claude@v2.53.0-mac"
         ],
         "nav": [
           {
@@ -1009,7 +1009,15 @@
                   },
                   {
                     "title": "Ready-made looks",
-                    "body": "Since 2.49.0, Settings &rarr; Desk Layout has a <strong>Looks</strong> gallery, seven of them since 2.50.0: Fold, Terminal, Editorial, Marquee, Quiet corner, Ice and Dashboard, each drawn over your own wallpaper and applied in one click: layout, size, slant, font, ink and plate together. Ice writes the message and the clock in Sanduhr's handwriting in a cold violet-to-cyan gradient, with the weather across the corner; Dashboard puts the meters and telemetry in rings, with the clock, your watchers and your meetings on plates. A look picks ink, or the plate, that reads on your wallpaper, from its brightness, read in memory on this Mac and never stored or sent; pictures in Desktop, Documents, Downloads and iCloud Drive are never read. <strong>Put my Desk back</strong> returns the Desk you had before your first look. Desk Look also gains a <strong>Neon glow</strong> for the ink."
+                    "body": "Since 2.49.0, Settings &rarr; Desk has a <strong>Looks</strong> gallery, seven of them since 2.50.0: Fold, Terminal, Editorial, Marquee, Quiet corner, Ice and Dashboard, each drawn over your own wallpaper and applied in one click: layout, size, slant, font, ink and plate together. Ice writes the message and the clock in Sanduhr's handwriting in a cold violet-to-cyan gradient, with the weather across the corner; Dashboard puts the meters and telemetry in rings, with the clock and your watchers on plates and, since 2.53.0, the Launcher at the bottom center in place of your meetings. A look picks ink, or the plate, that reads on your wallpaper, from its brightness, read in memory on this Mac and never stored or sent; pictures in Desktop, Documents, Downloads and iCloud Drive are never read. <strong>Put my Desk back</strong> returns the Desk you had before your first look. Desk Look also gains a <strong>Neon glow</strong> for the ink."
+                  },
+                  {
+                    "title": "A Launcher",
+                    "body": "Since 2.53.0, up to eight big buttons on the Desk, each opening an app or an <code>https://</code> link, with a label, a glow and your own picture if you like. Add them in Settings &rarr; Launcher. A button can carry a sprite from an installed pack that naps in its slot or walks the Desk&rsquo;s edges. Switch on <strong>Runs away while you code</strong> and that sprite dodges your pointer while Claude Code works, until it tires and lets you click. Sanduhr never visits a link: it opens in your browser, only when you click it."
+                  },
+                  {
+                    "title": "Designs you can go back to",
+                    "body": "Since 2.53.0, Settings &rarr; Desk &rarr; Designs keeps ten designs, with Switch to, Rename, Pin and Delete. <strong>Save this Desk</strong> keeps the one you tuned by hand under a name you type. Every design Claude applies is kept too, along with the Desk it replaced. When there are more than ten the oldest goes first, never a pinned one. They stay on this Mac."
                   },
                   {
                     "title": "Drawers",
@@ -1127,7 +1135,7 @@
               {
                 "type": "lead",
                 "paragraphs": [
-                  "Mods &amp; Config, under Settings &rarr; Claude Code: one page per Claude Code folder that reads everything first and writes only through receipts you can undo."
+                  "Mods &amp; Config, in the Agents group of Settings: one page per Claude Code folder that reads everything first and writes only through receipts you can undo."
                 ]
               },
               {
@@ -1155,7 +1163,7 @@
                   },
                   {
                     "title": "Claude designs your Desk",
-                    "body": "Since 2.37.0, Claude can read how your Desk is set up and suggest a whole look: where each piece sits, its size, slant and style, the font, the ink, the plate and the shadow. It waits at the top of Settings &rarr; Desk with what it changes; preview it, then Apply or Dismiss, and after Apply, Put my Desk back undoes it. What Claude reads for this is a small note of those settings, never your usage, message text, paths or account names. Since 2.44.0 that note lists your displays too, each with an id, a size and a position, so Claude can place a piece on one."
+                    "body": "Since 2.37.0, Claude can read how your Desk is set up and suggest a whole look: where each piece sits, its size, slant and style, the font, the ink, the plate and the shadow. It waits at the top of Settings &rarr; Desk with what it changes; preview it, then Apply or Dismiss, and after Apply, Put my Desk back undoes it. Since 2.53.0 a design can bring a Launcher, and can ask for light, dark, theme or automatic ink: automatic picks the one that reads on your wallpaper when you apply it. What Claude reads for this is a small note of those settings, your Launcher&rsquo;s apps, links and labels, and the names of your saved designs, never your usage, message text, file paths or account names. Since 2.44.0 that note lists your displays too, each with an id, a size and a position, so Claude can place a piece on one."
                   },
                   {
                     "title": "Receipts, with exact undo",
@@ -1426,31 +1434,21 @@
               {
                 "type": "lead",
                 "paragraphs": [
-                  "The next releases are about the Desk itself: more of it is yours to arrange, keep and hand to Claude."
+                  "The next releases bring the Desk and the widget closer together, and keep the Desk readable when your wallpaper changes."
                 ]
               },
               {
                 "type": "cards",
                 "items": [
                   {
-                    "tag": "In progress",
-                    "title": "A launcher on the Desk",
-                    "body": "Open your apps from buttons on the Desk, and keep the launcher when a design brings one."
-                  },
-                  {
-                    "tag": "In progress",
-                    "title": "Save your Desk designs",
-                    "body": "Keep up to 10 designs by name, switch between them and pin the ones you want to hold on to."
-                  },
-                  {
-                    "tag": "In progress",
-                    "title": "Ink that suits your wallpaper",
-                    "body": "A design from Claude can ask for light, dark or automatic ink, and automatic picks the one that reads on your wallpaper."
-                  },
-                  {
                     "tag": "Planned",
                     "title": "A Desk that follows the widget",
                     "body": "The widget can already match the Desk. This is the other direction: change the widget's theme and the Desk goes with it."
+                  },
+                  {
+                    "tag": "Planned",
+                    "title": "Ink that keeps up with your wallpaper",
+                    "body": "Automatic ink is picked once, when you apply a design. Next, it changes when your wallpaper does."
                   },
                   {
                     "tag": "Planned",
@@ -1517,7 +1515,7 @@
                 "paragraphs": [
                   "No telemetry. No analytics. No crash reporter. No usage metrics. 626Labs has no server and no pipeline to receive data from Sanduhr, even in principle.",
                   "The app talks to <code>claude.ai</code> over HTTPS, using <strong>your own session cookie</strong>, to read <strong>your own</strong> usage numbers, and checks for its own updates. When you open Settings &rarr; Widgets, it also asks GitHub for the signed widget catalog, and downloads a pack only when you press Install; nothing about you goes with either. With the Weather piece placed, it asks Open-Meteo for a forecast: the city name you typed, then the place's coordinates rounded to about 1 km. When you ask it to, it also runs Claude Code's own install commands and pushes a mod to your own marketplace repo; none of that reaches 626Labs. With Codex or the Antigravity CLI switched on, it reads the logs they write on this Mac and sends nothing anywhere. Your cookie stays in the macOS Keychain. Settings &rarr; Accounts &rarr; Sign Out removes it from this machine; your claude.ai session itself stays signed in. Uninstalling doesn't clear the Keychain; Settings &rarr; About &rarr; Reset Sanduhr&hellip; removes your keys and everything else Sanduhr wrote.",
-                  "Claude sees your usage only if you install Sanduhr's MCP server and choose, per account, to share meters or activity. Sharing is off by default. Codex's and the Antigravity CLI's project totals have a switch of their own each, also off by default. With the server installed, Claude can also read how your Desk is laid out, to suggest a design you approve; your weather place and its coordinates stay out of it. Drawer file names never reach Claude, and the MCP server has no drawer tool. What Claude Code reads goes to Anthropic like the rest of your conversation, not to us.",
+                  "Claude sees your usage only if you install Sanduhr's MCP server and choose, per account, to share meters or activity. Sharing is off by default. Codex's and the Antigravity CLI's project totals have a switch of their own each, also off by default. With the server installed, Claude can also read how your Desk is laid out, the apps, links and labels on your Launcher and the names of your saved designs, to suggest a design you approve; your weather place and its coordinates stay out of it. Drawer file names never reach Claude, and the MCP server has no drawer tool. What Claude Code reads goes to Anthropic like the rest of your conversation, not to us.",
                   "<a href=\"https://github.com/estevanhernandez-stack-ed/Sanduhr_f-r_Claude/blob/main/SECURITY.md\">Security policy</a> &middot; <a href=\"https://github.com/estevanhernandez-stack-ed/Sanduhr_f-r_Claude/blob/main/docs/PRIVACY.md\">Privacy policy</a>"
                 ]
               }
