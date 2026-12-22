@@ -171,10 +171,10 @@
       "productPage": "rororo.html",
       "pageSpec": {
         "meta": {
-          "title": "RoRoRo — multi-launcher for Roblox · 626Labs",
-          "description": "Run multiple Roblox clients side by side, each signed in as a different saved account. Native on Windows and macOS, plugin-extensible, free. An independent third-party tool — not affiliated with Roblox Corporation.",
-          "ogTitle": "RoRoRo — multi-launcher for Roblox",
-          "ogDescription": "Windows + macOS native multi-launcher. Run multiple Roblox clients side by side, each signed in as a saved account. Plugin-extensible. Free.",
+          "title": "RoRoRo: run multiple Roblox instances at once | 626Labs",
+          "description": "Run multiple Roblox instances at once, each signed in to a different saved account. Free, for Windows and macOS, with plugins. An independent third-party tool — not affiliated with Roblox Corporation.",
+          "ogTitle": "RoRoRo: run multiple Roblox instances at once",
+          "ogDescription": "Run multiple Roblox instances side by side, each signed in to its own saved account. Free, for Windows and macOS, with plugins.",
           "ogImage": "/assets/video/rororo/rororo-launch-poster.jpg"
         },
         "releaseReviewed": [
@@ -223,7 +223,7 @@
             "eyebrow": "626Labs · Product · Roblox tooling",
             "title": "Run multiple Roblox clients.",
             "titleAccent": "Side by side, one machine.",
-            "dek": "<em>RoRoRo</em> is a native multi-launcher for Roblox — spawn several clients at once, each signed in as a different saved account, one click each. Native on Windows and macOS, plugin-extensible, free. No injection, no client modification — it holds a singleton lock before launch and starts the official client unmodified.",
+            "dek": "<em>RoRoRo</em> is a native multi-launcher for Roblox. Run multiple Roblox instances at once, each signed in as a different saved account, one click each. Native on Windows and macOS, plugin-extensible, free. No injection, no client modification — it holds a singleton lock before launch and starts the official client unmodified.",
             "strip": [
               {
                 "key": "Platforms",
@@ -357,7 +357,7 @@
                   {
                     "key": "01 · MULTI-INSTANCE",
                     "title": "One-click multi-instance",
-                    "body": "A tray toggle holds the Roblox singleton lock so multiple clients run side by side. The official client, unmodified — no injection, no DevTools, no registry edits. The tray ring reads at a glance: cyan on, slate off, magenta error."
+                    "body": "A tray toggle holds the Roblox singleton lock so multiple Roblox instances run side by side. The official client, unmodified — no injection, no DevTools, no registry edits. The tray ring reads at a glance: cyan on, slate off, magenta error."
                   },
                   {
                     "key": "02 · VAULT",
