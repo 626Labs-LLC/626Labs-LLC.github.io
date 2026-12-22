@@ -2129,7 +2129,7 @@
     {
       "id": "vibe-sec",
       "title": "Vibe Sec",
-      "description": "The security gaps AI prototyping leaves behind are predictable — leaked secrets, sketchy auth, missing input validation, stale dependencies. Vibe Sec audits across twelve concerns, calibrated to where your app actually runs, then writes the fix and routes it by confidence so nothing destructive lands on its own. Fast secret and dependency scans, a STRIDE threat model, and a CI gate that fails the build before the gap ships.",
+      "description": "The security gaps AI prototyping leaves behind are predictable — leaked secrets, sketchy auth, missing input validation, stale dependencies. Vibe Sec audits across twelve concerns, calibrated to where your app actually runs, then writes the fix and routes it by confidence so nothing destructive lands on its own. Fast secret and dependency scans, a STRIDE threat model, and a pass/fail gate set to your app's tier.",
       "tags": [
         {
           "label": "Plugin",
