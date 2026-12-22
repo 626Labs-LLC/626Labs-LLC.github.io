@@ -57,6 +57,12 @@ invisible to both, which is how a page goes stale with every gate green.
 
 ### 3. A lab strip on the RoRoRo page, for Roblox players (S to M)
 
+**Mostly shipped before this file was written, corrected 2026-12-21.** The strip went live
+2026-11-17 in #319 as "More from the same bench", right after "Get it": RBX15, the Mod Launcher and
+the movie games, each with its own GoatCounter click event (`lab-rbx15`, `lab-mod-launcher`,
+`lab-play`). The text below is wrong to call it unshipped. What is left: a RoRoRo plugins card, and
+a `cid` per card, which only applies if a card links to the Store and not to the product's page.
+
 "More from the lab for Roblox players" right after "Get it": RBX15 first, then the Mod Launcher
 and the RoRoRo plugins. The 11-17 audit's finding 1, the only one of its first four not shipped.
 A `pageSpec` edit in `content/site.json`, plus one block type in `render-product-pages.py` if
@@ -77,6 +83,9 @@ Why now: the calls exist and nothing on the site points at them. Code-Wrap's iss
 come first.
 
 ### 5. Read the Bing query report and act on it (S)
+
+**Report read 2026-12-21** (`docs/bing-queries-2026-12-21.md`); the sitemap reads Success. The page
+copy it calls for is still to do.
 
 Bing Webmaster Tools has held query data since about 11-19 and nobody has read it. Read the
 queries and pages, compare with the 11-17 Search Console findings, confirm the sitemap moved to
