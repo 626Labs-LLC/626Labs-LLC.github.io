@@ -4144,6 +4144,121 @@
   ],
   "pages": [
     {
+      "id": "testers",
+      "title": "Testers wanted",
+      "productPage": "/testers/",
+      "pageSpec": {
+        "meta": {
+          "title": "Testers wanted: try our apps before everyone else | 626Labs",
+          "description": "Free apps from 626Labs that need testing on more machines: Windows on Arm, Mac, Linux, phones and the browser. Pick one, run a short checklist, say what broke.",
+          "ogTitle": "Testers wanted at 626Labs",
+          "ogDescription": "Pick an app, run a short checklist, and tell us what happened.",
+          "ogImage": "/assets/brand/banner-1200x630.png"
+        },
+        "nav": [
+          {
+            "label": "The lab",
+            "href": "/"
+          },
+          {
+            "label": "GitHub",
+            "href": "https://github.com/626Labs-LLC/testers",
+            "external": true
+          },
+          {
+            "label": "Discord",
+            "href": "@community.discordInvite",
+            "external": true,
+            "cta": true
+          }
+        ],
+        "sections": [
+          {
+            "type": "hero",
+            "eyebrow": "Testers wanted",
+            "title": "It works on our machines.",
+            "titleAccent": "Try it on yours.",
+            "dek": "Most of these apps have been tested on only a few setups. Pick one, run a short checklist, and tell us what happened, even if nothing broke.",
+            "fine": "Testing is free. Some apps need an account or subscription you may already have, and each card says so.",
+            "get": {
+              "id": "join",
+              "label": "Start here",
+              "links": [
+                {
+                  "href": "@community.discordInvite",
+                  "label": "Join the Discord",
+                  "primary": true,
+                  "external": true,
+                  "track": "discord-join"
+                },
+                {
+                  "href": "https://github.com/626Labs-LLC/testers",
+                  "label": "Report on GitHub",
+                  "external": true,
+                  "track": "testers-github"
+                }
+              ]
+            }
+          },
+          {
+            "type": "section",
+            "id": "apps",
+            "heading": "Pick an app",
+            "blocks": [
+              {
+                "type": "testers",
+                "source": "@testers.apps"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "id": "how",
+            "heading": "How testing works",
+            "blocks": [
+              {
+                "type": "cards",
+                "items": [
+                  {
+                    "title": "1. Pick an app",
+                    "body": "Choose one that fits the machine in front of you."
+                  },
+                  {
+                    "title": "2. Run its checklist",
+                    "body": "Each one is five steps, and it's in the app's Discord thread and GitHub issue."
+                  },
+                  {
+                    "title": "3. Say what happened",
+                    "body": "Post in the thread or file a report on GitHub. \"It all worked\" is a useful report."
+                  },
+                  {
+                    "title": "4. Keep private things private",
+                    "body": "Leave real names, project names, keys and account details out of text and screenshots."
+                  }
+                ]
+              },
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "Reports from Discord are copied to GitHub, so everything ends up in one place, and every report gets read."
+                ]
+              }
+            ]
+          }
+        ],
+        "footer": {
+          "label": "626Labs · Testers",
+          "disclaimer": "\"Roblox\" is a trademark of Roblox Corporation. \"Claude\" is a trademark of Anthropic. These are independent tools, not affiliated with either company or with any game they work with.",
+          "links": [
+            {
+              "label": "Privacy",
+              "href": "/privacy.html"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "roadmap",
       "title": "Roadmap",
       "productPage": "roadmap.html",
@@ -5792,6 +5907,103 @@
   "community": {
     "discordInvite": "https://discord.gg/xe2AFGJQMn",
     "discordLabel": "626Labs Discord"
+  },
+  "testers": {
+    "repo": "626Labs-LLC/testers",
+    "apps": [
+      {
+        "id": "code-wrap",
+        "title": "Code-Wrap",
+        "pitch": "Your year in code, played back as story cards from the agent logs and git history already on your machine. Nothing is uploaded.",
+        "needs": "Windows, Mac or Linux with Node 20.11 or newer. A long Codex, Gemini CLI or Antigravity history helps most.",
+        "productId": "code-wrap",
+        "getLabel": "See Code-Wrap",
+        "command": "npx @626labs/code-wrap",
+        "featured": true,
+        "discordThread": "https://discord.com/channels/1522751947130798130/1580088071649632356",
+        "githubIssue": "https://github.com/626Labs-LLC/testers/issues/1"
+      },
+      {
+        "id": "sanduhr",
+        "title": "Sanduhr für Claude",
+        "pitch": "A desktop widget that shows how fast you're using your Claude plan and whether it will last until the reset.",
+        "needs": "A Windows on Arm laptop first, then any Mac on macOS 14 or newer. You need a paid Claude plan.",
+        "productId": "sanduhr",
+        "getLabel": "Get Sanduhr",
+        "discordThread": "https://discord.com/channels/1522751947130798130/1580088305763221554",
+        "githubIssue": "https://github.com/626Labs-LLC/testers/issues/2"
+      },
+      {
+        "id": "mod-launcher",
+        "title": "626 Mod Launcher",
+        "pitch": "Point it at a PC game and turn mods on or off with a switch. Turning a mod off moves its files aside instead of deleting them.",
+        "needs": "Windows x64 and a modded game: Bethesda, Unreal, FromSoft, BepInEx or Stardew Valley.",
+        "productId": "mod-launcher",
+        "getLabel": "Get the launcher",
+        "discordThread": "https://discord.com/channels/1522751947130798130/1580088072916303882",
+        "githubIssue": "https://github.com/626Labs-LLC/testers/issues/3"
+      },
+      {
+        "id": "rtclickpng",
+        "title": "Right Click PNG",
+        "pitch": "Right-click a .webp, .avif or .heic file and turn it into a PNG, without an online converter.",
+        "needs": "A regular Windows 11 x64 release, not an Insider build. Laptops and small screens especially.",
+        "productId": "rtclickpng",
+        "getLabel": "Get Right Click PNG",
+        "discordThread": "https://discord.com/channels/1522751947130798130/1580088307784749096",
+        "githubIssue": "https://github.com/626Labs-LLC/testers/issues/4"
+      },
+      {
+        "id": "snapsnip",
+        "title": "SnapSnip",
+        "pitch": "Names your Windows screenshots after the app and window they came from, so you can find them later.",
+        "needs": "Windows 11 x64. More than one monitor, or a lot of screenshots, is ideal.",
+        "productId": "snapsnip",
+        "getLabel": "Get SnapSnip",
+        "discordThread": "https://discord.com/channels/1522751947130798130/1580088074002636912",
+        "githubIssue": "https://github.com/626Labs-LLC/testers/issues/5"
+      },
+      {
+        "id": "rbx15-shirt-pants",
+        "title": "RBX15 Classic Shirt and Pants Maker",
+        "pitch": "Design Roblox classic shirts and pants on the exact template, with a 3D preview as you work.",
+        "needs": "Windows x64. People who make Roblox clothing, and anyone who used version 4.",
+        "productId": "rbx15-shirt-pants",
+        "getLabel": "Get RBX15",
+        "discordThread": "https://discord.com/channels/1522751947130798130/1580088188318388244",
+        "githubIssue": "https://github.com/626Labs-LLC/testers/issues/6"
+      },
+      {
+        "id": "celestia-3",
+        "title": "Celestia 3",
+        "pitch": "Astrology that reads the actual sky. It also publishes an English translation of the Picatrix made from the Arabic, and no scholar of classical Arabic has read it yet.",
+        "needs": "Readers of classical Arabic most of all. Then native Spanish and Japanese speakers, to check the app in their language.",
+        "getUrl": "https://celestia.626labs.dev/learn/picatrix",
+        "getLabel": "Read the Picatrix",
+        "discordThread": "https://discord.com/channels/1522751947130798130/1580088409760735434",
+        "githubIssue": "https://github.com/626Labs-LLC/testers/issues/7"
+      },
+      {
+        "id": "wsyatm",
+        "title": "We See You At The Movies",
+        "pitch": "Prove you saw the film by playing its trivia, then build a rank and a profile. The new LineUp game needs players most.",
+        "needs": "A phone, a free account, and a good memory for movie quotes.",
+        "getUrl": "https://wsyatm.626labs.dev",
+        "getLabel": "Open the app",
+        "discordThread": "https://discord.com/channels/1522751947130798130/1580088190356947066",
+        "githubIssue": "https://github.com/626Labs-LLC/testers/issues/8"
+      },
+      {
+        "id": "plugin-canaries",
+        "title": "Vibe plugin canaries",
+        "pitch": "Try Claude Code plugin updates before they reach the marketplace.",
+        "needs": "Claude Code, and a throwaway folder to run them in.",
+        "getUrl": "/plugins/",
+        "getLabel": "See the plugins",
+        "discordThread": "https://discord.com/channels/1522751947130798130/1580088192311365754",
+        "githubIssue": "https://github.com/626Labs-LLC/testers/issues/9"
+      }
+    ]
   },
   "contact": {
     "eyebrow": "07 · Contact",

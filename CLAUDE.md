@@ -351,6 +351,10 @@ repos it tracks by scanning root HTML for `data-repo=`. Watch pages carry
 collects the section with `"id": "next"` from every product's `pageSpec`, so
 an item is added, moved or dropped on the product's page only, and a product
 joins by gaining that section. Public roadmap copy carries no dates.
+**`/testers/` reads the top-level `testers.apps` list** through its
+`testers` block. Each app's Discord thread and GitHub issue come from
+`calls/index.json` in the `626Labs-LLC/testers` repo; a card with no way in
+or no report link fails the render. Promise no reply times there.
 The page still needs its line in
 `content/page-archetypes.json` (`product`); five readers parse that file
 directly. Run it BEFORE `render-hub.py`: the sitemap is drawn from the page

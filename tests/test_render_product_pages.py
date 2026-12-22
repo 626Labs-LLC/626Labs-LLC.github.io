@@ -619,6 +619,83 @@ def test_rororo_discord_cta_follows_the_invite(invite, present):
     assert ("https://discord.gg/abc" in html) is present
 
 
+# ---- testers block (testers program, 2026-12-08) ----
+
+def _testers_ctx(apps, products=None):
+    content = {
+        "products": products if products is not None else [
+            {"id": "sanduhr", "title": "Sanduhr", "storeUrl": "https://apps.microsoft.com/x"},
+        ],
+        "testers": {"repo": "626Labs-LLC/testers", "apps": apps},
+    }
+    return {"id": "testers", "title": "Testers wanted", "_content": content}
+
+
+def _app(**over):
+    a = {"id": "demo", "title": "Demo", "pitch": "A demo.", "needs": "just run it",
+         "getUrl": "https://example.com/get",
+         "discordThread": "https://discord.com/channels/1/2",
+         "githubIssue": "https://github.com/626Labs-LLC/testers/issues/1"}
+    a.update(over)
+    return a
+
+
+_TB = {"type": "testers", "source": "@testers.apps"}
+
+
+def test_testers_renders_every_app_in_order():
+    html = rpp.block_testers(_TB, _testers_ctx([_app(id="one", title="One"), _app(id="two", title="Two")]))
+    assert html.index('id="one"') < html.index('id="two"')
+    assert "just run it" in html
+    assert ">Discord thread<" in html and ">GitHub issue<" in html
+    assert 'href="https://discord.com/channels/1/2"' in html
+    assert 'href="https://github.com/626Labs-LLC/testers/issues/1"' in html
+
+
+def test_testers_featured_comes_first():
+    html = rpp.block_testers(_TB, _testers_ctx([
+        _app(id="plain"), _app(id="star", featured=True, command="npx @626labs/code-wrap")]))
+    assert html.index('class="tester-card featured"') < html.index('class="testers"')
+    assert "<code>npx @626labs/code-wrap</code>" in html
+
+
+def test_testers_two_featured_raises():
+    with pytest.raises(ValueError, match="featured"):
+        rpp.block_testers(_TB, _testers_ctx([_app(id="a", featured=True), _app(id="b", featured=True)]))
+
+
+def test_testers_github_only_card():
+    html = rpp.block_testers(_TB, _testers_ctx([_app(discordThread=None)]))
+    assert ">Discord thread<" not in html
+    assert ">GitHub issue<" in html
+    assert 'href=""' not in html
+
+
+def test_testers_no_links_raises():
+    with pytest.raises(ValueError, match="no Discord thread or GitHub issue"):
+        rpp.block_testers(_TB, _testers_ctx([_app(discordThread=None, githubIssue=None)]))
+
+
+def test_testers_get_url_falls_back_to_product():
+    html = rpp.block_testers(_TB, _testers_ctx([_app(getUrl=None, productId="sanduhr")]))
+    assert 'href="https://apps.microsoft.com/x"' in html
+
+
+def test_testers_unknown_product_raises():
+    with pytest.raises(ValueError, match="nope"):
+        rpp.block_testers(_TB, _testers_ctx([_app(getUrl=None, productId="nope")]))
+
+
+def test_testers_no_way_in_raises():
+    with pytest.raises(ValueError, match="no way in"):
+        rpp.block_testers(_TB, _testers_ctx([_app(getUrl=None)]))
+
+
+def test_testers_escapes_pitch():
+    html = rpp.block_testers(_TB, _testers_ctx([_app(pitch="Fast & <small>")]))
+    assert "Fast &amp; &lt;small&gt;" in html
+
+
 def test_showcase_can_link_out_lazily(tmp_path):
     # A video thumbnail on rororo-plugins.html (2026-12-13): a link to
     # YouTube, never an embed, so the page loads no player or cookie.
@@ -658,3 +735,28 @@ def test_roadmap_page_collects_every_next_section():
                     assert c["body"] in collected and c["body"] in own, c["title"]
     assert found == collected.count('<div class="roadmap" id=')
     assert found >= 3
+
+
+# ---- /testers/ page ----
+
+def test_testers_page_is_generated_at_its_own_url():
+    assert "testers/index.html" in rpp.generated_pages(ROOT)
+    html = _read("testers/index.html")
+    assert '<link rel="canonical" href="https://626labs.dev/testers/" />' in html
+    apps = SITE["testers"]["apps"]
+    assert html.count('class="tester-card') == len(apps) >= 9
+    for a in apps:
+        assert f'id="{a["id"]}"' in html
+        assert f'href="{a["discordThread"]}"' in html and f'href="{a["githubIssue"]}"' in html
+
+
+def test_testers_page_reads_the_one_discord_invite():
+    assert f'href="{SITE["community"]["discordInvite"]}"' in _read("testers/index.html")
+    raw = (ROOT / "content" / "site.json").read_text(encoding="utf-8")
+    assert raw.count("discord.gg/") == 1
+
+
+def test_every_theme_home_links_testers():
+    assert 'href="/testers/"' in _read("index.html")
+    for shell in (ROOT / "themes").glob("*/archetypes/home.html"):
+        assert 'href="/testers/"' in shell.read_text(encoding="utf-8"), shell
