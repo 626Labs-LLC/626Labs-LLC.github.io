@@ -14,7 +14,7 @@
     { "id": "thesis-engine", "name": "thesis-engine", "role": "research feeder", "href": "/thesis-engine/", "beat": "Does the cold-start research before you can write &mdash; ranked topics, sourced notes, a ready bibliography. Feeds directly into vibe-thesis; the drafting stays there." },
     { "id": "vibe-thesis", "name": "vibe-thesis", "role": "thesis authoring", "href": "/vibe-thesis/", "beat": "Scaffolds and co-authors thesis-shaped writing toward a rendered PDF. The voice pipeline &mdash; capture, smooth, guard &mdash; keeps Claude in the loop without losing your voice." },
     { "id": "vibe-prompt", "name": "vibe-prompt", "role": "prompt audit + behavioral eval", "href": "/vibe-prompt/", "beat": "Closes the prompt loop for apps that ship LLM features &mdash; scan, audit, eval, grade, remediate. Hands injection findings straight to vibe-sec instead of guessing at severity." },
-    { "id": "vibe-lingual", "name": "vibe-lingual", "role": "i18n retrofit, codemod-safe", "href": "/vibe-lingual/", "beat": "Classifies every user-facing string, audits the stack for i18n gotchas, then localizes with per-file backups. Deep on next-intl and App Router, honest about the rest." },
+    { "id": "vibe-lingual", "name": "vibe-lingual", "role": "i18n retrofit, codemod-safe", "href": "/vibe-lingual/", "beat": "Classifies every user-facing string, then localizes with per-file backups. Writes for Next.js, WPF and WinUI 3, honest about the rest." },
     { "id": "vibe-access", "name": "vibe-access", "role": "agent access layer, manifest-first", "href": "/vibe-access/", "beat": "Scans your routes and auth, maps every callable surface into a manifest, scaffolds the missing affordances behind dev gates, then proves it with a cold-agent verify." },
     { "id": "vibe-glow", "name": "vibe-glow", "role": "gated UI beautification campaigns", "href": "/vibe-glow/", "beat": "Invents a design language, audits every surface with a skeptic pass, ships fix batches, then reveals the flagship. One stage per yes." },
     { "id": "vibe-runbook", "name": "vibe-runbook", "role": "runbook author and verifier", "href": "/vibe-runbook/", "beat": "Drafts an operations runbook from what your repo can prove, then walks its claims against a named environment. Asks before it runs anything, says what it could not check." },
@@ -433,8 +433,8 @@
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Tests your app actually needs.",
       "subhead": "vibe-test reads your app, classifies it by type and deployment risk, and generates the tests proportional to that risk &mdash; not a boilerplate dump, not a pass/fail coverage meter. For builders who shipped vibe-coded apps with thin-to-zero coverage and no clear path to fixing that.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-test@vibe-test-v0.4.1"],
-      "heroMeta": ["v0.4.1", "7 commands", "JS / TS", "626Labs"],
+      "releaseReviewed": ["estevanhernandez-stack-ed/vibe-test@vibe-test-v0.4.2"],
+      "heroMeta": ["v0.4.2", "7 commands", "JS / TS", "626Labs"],
       "ctas": {
         "primary": { "label": "Install plugin" },
         "secondary": { "label": "View on GitHub", "href": "https://github.com/estevanhernandez-stack-ed/vibe-test" }
@@ -469,7 +469,7 @@
             { "command": "/vibe-test:generate", "title": "Confidence-tiered test generation.", "desc": "Generates in three lanes: high-confidence auto-writes to tests/, medium stages for batch review, low shows inline for accept/reject. Matches your framework idioms." },
             { "command": "/vibe-test:fix", "title": "Diagnose and repair broken tests.", "desc": "Distinguishes harness-level breaks from test-logic breaks and routes repairs by confidence. Rolls back generated tests to pending when they're the source of CI breakage." },
             { "command": "/vibe-test:coverage", "title": "Honest-denominator coverage.", "desc": "Detects cherry-picked denominators and proposes &mdash; never silently applies &mdash; the adapter diff to fix them. Emits a CI-friendly JSON sidecar." },
-            { "command": "/vibe-test:gate", "title": "CI pass/fail enforcement.", "desc": "Applies the tier-appropriate threshold and exits 0/1/2. Detects CI mode and emits GitHub Actions annotations plus a summary." },
+            { "command": "/vibe-test:gate", "title": "CI pass/fail enforcement.", "desc": "Applies the tier-appropriate threshold and exits 0/1/2. Detects CI mode and emits GitHub Actions annotations plus a summary. When coverage can't be measured it exits 2 and names the cause, and a report missing more than a quarter of your source files is never a pass." },
             { "command": "/vibe-test:posture", "title": "Ambient posture summary.", "desc": "Read-only. Renders classification, weighted score vs target, gap counts, and last-run timestamps in under 40 lines. Suggests next commands as questions." }
           ]
         },
@@ -489,7 +489,7 @@
         "stableBlurb": "Tagged releases via the Vibe Plugins marketplace. CLI for CI: @esthernandez/vibe-test-cli.",
         "canary": "/plugin marketplace add estevanhernandez-stack-ed/vibe-test\n/plugin install vibe-test",
         "canaryBlurb": "Tracks the solo repo's main branch — faster feedback, occasional breakage.",
-        "note": "JS/TS today (React, Next, Vite, Express, Firebase). Python/Go on the roadmap."
+        "note": "JS/TS today (React, Next, Vite, Express, Firebase). A vitest project needs @vitest/coverage-v8 or @vitest/coverage-istanbul, in the same major version as vitest. Python/Go on the roadmap."
       }
     },
 
@@ -964,16 +964,16 @@
       "name": "vibe-lingual",
       "metaTitle": "vibe-lingual · Localize your app's UI without corrupting its logic. · 626Labs",
       "ogTitle": "vibe-lingual · Localize your app's UI without corrupting its logic.",
-      "metaDescription": "Claude Code plugin for i18n retrofits. Classifies every user-facing string by kind, audits the stack for localization gotchas, then runs a confidence-routed extract → wire → translate → guard loop that mutates only with per-file backups. Deep on next-intl + App Router. By 626Labs.",
+      "metaDescription": "Claude Code plugin for i18n retrofits. Classifies every user-facing string by kind, audits the stack for localization gotchas, then runs a confidence-routed extract → wire → translate → guard loop that mutates only with per-file backups. Writes for Next.js App Router, WPF and WinUI 3. By 626Labs.",
       "ogImage": "/assets/brand/plugins/vibe-lingual-banner-1280x640.png",
       "eyebrow": "626Labs · Claude Code plugin",
       "h1": "Localize your app's UI without corrupting its logic.",
-      "subhead": "vibe-lingual is the i18n-retrofit layer for vibe-coded apps. It classifies every user-facing string by kind, audits the stack for the gotchas that bite localization retrofits, then runs a confidence-routed extract &rarr; wire &rarr; translate &rarr; guard loop that mutates only with per-file backups and idempotent re-runs &mdash; deep on next-intl + App Router, honest about the rest.",
-      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Lingual@v0.1.1"],
+      "subhead": "vibe-lingual is the i18n-retrofit layer for vibe-coded apps. It classifies every user-facing string by kind, audits the stack for the gotchas that bite localization retrofits, then runs a confidence-routed extract &rarr; wire &rarr; translate &rarr; guard loop that mutates only with per-file backups and idempotent re-runs. It writes for Next.js App Router, WPF and WinUI 3, and is honest about the rest.",
+      "releaseReviewed": ["estevanhernandez-stack-ed/Vibe-Lingual@v0.2.0"],
       "heroMeta": [
-        "v0.1.1",
+        "v0.2.0",
         "5 commands",
-        "next-intl",
+        "Next.js · WPF · WinUI 3",
         "MIT"
       ],
       "ctas": {
@@ -1015,20 +1015,20 @@
             {
               "command": "/vibe-lingual:audit",
               "title": "Catch the i18n gotchas first.",
-              "desc": "Audits the stack for the traps that bite retrofits: firebase-admin in SSR, structural-vs-presentational Intl, the timeZone decision, RTL surfaces, dynamic-route guard globs. Names them before they corrupt a render.",
+              "desc": "For Next.js apps. Audits the stack for the traps that bite retrofits: firebase-admin in SSR, structural-vs-presentational Intl, the timeZone decision, RTL surfaces, dynamic-route guard globs. Names them before they corrupt a render.",
               "reach": "Reach for it <em>when the stack is non-trivial and you want the landmines mapped</em>."
             },
             {
               "command": "/vibe-lingual:localize",
               "title": "Extract, wire, translate, guard.",
-              "desc": "The confidence-routed mutation loop: extracts strings to catalogs, wires the components, translates, and guards the result. Mutates only with per-file backups; re-runs are idempotent. Deep on next-intl + App Router.",
+              "desc": "The confidence-routed mutation loop: extracts strings to catalogs, wires the components, translates, and guards the result. On WPF the text moves to <code>.resx</code> files, on WinUI 3 to <code>.resw</code>. A dry run writes nothing, every real run backs up each file it changes, and <code>--rollback</code> restores the exact bytes.",
               "reach": "Reach for it <em>when the scan looks right and you're ready to move strings safely</em>."
             },
             {
               "command": "/vibe-lingual:vitals",
-              "title": "Health-check the localization.",
-              "desc": "Catalog parity, the jsx-no-literals ratchet, and the guards that keep the localization honest as the app grows &mdash; so a new untranslated string shows up as a failed check, not a shipped bug.",
-              "reach": "Reach for it <em>on every PR after the first localization pass lands</em>."
+              "title": "Check the plugin itself.",
+              "desc": "A structural self-test of the plugin install, so you know its commands and engine are in place before a run. Read-only; it never touches your app.",
+              "reach": "Reach for it <em>when a command misbehaves, or right after an install</em>."
             },
             {
               "command": "/vibe-lingual",
@@ -1043,17 +1043,18 @@
           "eyebrow": "02 · How it's built",
           "heading": "Scan, audit, localize, guard — codemod-safe.",
           "paragraphs": [
-            "The loop runs left to right: <strong>scan</strong> classifies every user-facing string read-only and writes a six-block readiness brief, <strong>audit</strong> names the stack-specific gotchas that corrupt i18n retrofits, <strong>localize</strong> runs the confidence-routed extract &rarr; wire &rarr; translate &rarr; guard codemod, and <strong>vitals</strong> holds the line afterward with catalog-parity and jsx-no-literals guards. Every mutation writes a per-file backup first, and every re-run is idempotent &mdash; run it twice and nothing doubles.",
-            "It is <strong>deep on next-intl + App Router</strong>: cookie-driven locale, a catalog parity guard, a jsx-no-literals ratchet that tightens as you translate, and the ESM jest patch the stack needs. For everything else there is a real <strong>adapter seam</strong> that reports an honest <em>not-yet-implemented</em> rather than mishandling a stack it doesn't fully understand &mdash; a decline you can trust beats a silent corruption.",
-            "It earned that trust by <strong>dogfooding on Celestia3</strong>: localizing most of a live app &mdash; 720 strings across ~67 components &mdash; surfaced four of vibe-lingual's own codemod bugs, and the safety rails caught every one before it reached a green branch. <em>Structural-green &ne; works</em> is the throughline &mdash; the tests passing is necessary, not sufficient; the dogfood on a real app was the truth at every scale."
+            "The loop runs left to right: <strong>scan</strong> classifies every user-facing string read-only and writes a six-block readiness brief, <strong>audit</strong> names the stack-specific gotchas that corrupt i18n retrofits, <strong>localize</strong> runs the confidence-routed extract &rarr; wire &rarr; translate &rarr; guard codemod, and on Next.js it leaves catalog-parity and jsx-no-literals guards in your app to hold the line afterward. On a desktop app the arc is shorter, scan then localize, because the audit rules are Next.js rules. Every mutation writes a per-file backup first, and every re-run is idempotent &mdash; run it twice and nothing doubles.",
+            "It writes for <strong>three stacks</strong>. On <strong>Next.js App Router</strong>, next-intl: cookie-driven locale, a catalog parity guard, a jsx-no-literals ratchet that tightens as you translate, and the ESM jest patch the stack needs. On <strong>WPF</strong>, each string becomes a reference to a <code>.resx</code> entry, and a wrong key is a build error, not a blank label. On <strong>WinUI 3</strong>, each element gets an <code>x:Uid</code> and its text moves to <code>.resw</code>. Every other stack gets an honest <em>not-yet-implemented</em>: a decline you can trust beats a silent corruption.",
+          "Know two limits before a desktop run. The WPF writer has <strong>no live language switch</strong>: a new language applies on the next start. And the writers read XAML, not C#: on RoRoRo, the XAML held 480 of the 1,017 keys the finished app needed. On WinUI 3, look at the converted screens, since a key that misses its element shows as empty text and no build catches it.",
+            "It earned that trust by <strong>dogfooding on Celestia3</strong>: localizing most of a live app &mdash; 720 strings across ~67 components &mdash; surfaced four of vibe-lingual's own codemod bugs, and the safety rails caught every one before it reached a green branch. <em>Structural-green &ne; works</em> is the throughline &mdash; the tests passing is necessary, not sufficient; the dogfood on a real app was the truth at every scale. The desktop writers ran the same way: RoRoRo took 477 keys across 29 files and 626 Mod Launcher 466 across 27, each building with 0 errors after."
           ],
-          "callout": "Mutates only with per-file backups and idempotent re-runs. Deep on next-intl + App Router; an honest not-yet-implemented for the rest, never a silent mishandle."
+          "callout": "Mutates only with per-file backups and idempotent re-runs. Next.js App Router, WPF and WinUI 3; an honest not-yet-implemented for the rest, never a silent mishandle."
         }
       ],
       "install": {
         "stable": "/plugin marketplace add estevanhernandez-stack-ed/vibe-plugins\n/plugin install vibe-lingual@vibe-plugins",
         "canary": "/plugin marketplace add estevanhernandez-stack-ed/Vibe-Lingual\n/plugin install vibe-lingual",
-        "note": "Read-only scan + audit by default; the localize codemod mutates only with per-file backups and idempotent re-runs. Deep on next-intl + App Router; honest not-yet-implemented for other stacks."
+        "note": "Read-only scan + audit by default; the localize codemod mutates only with per-file backups and idempotent re-runs. Next.js App Router, WPF and WinUI 3; honest not-yet-implemented for other stacks. Needs Node 20 or later."
       }
     },
     "vibe-access": {
