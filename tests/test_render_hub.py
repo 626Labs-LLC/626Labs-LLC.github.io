@@ -1351,3 +1351,11 @@ def test_install_line_defaults_to_claude_code_and_takes_an_installLabel():
     cli = render_hub.render_install({"install": "npx @626labs/code-wrap", "installLabel": "Run it"})
     assert '<span class="label">Run it</span>' in cli
     assert "Claude Code" not in cli
+def test_hero_renders_an_optional_third_button():
+    # 2026-12-29: "Watch PS99 live" in the home hero, pointing at /live/.
+    base = {"headline": "H", "primaryCta": {"label": "A", "href": "#a"},
+            "secondaryCta": {"label": "B", "href": "#b"}}
+    assert render_hub.render_hero(base).count('class="btn ') == 2
+    out = render_hub.render_hero({**base, "tertiaryCta": {"label": "Watch PS99 live", "href": "/live/"}})
+    assert '<a class="btn btn-ghost" href="/live/">Watch PS99 live</a>' in out
+    assert out.index('href="#b"') < out.index('href="/live/"')
