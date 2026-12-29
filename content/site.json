@@ -4643,6 +4643,73 @@
       }
     },
     {
+      "id": "live",
+      "title": "PS99 on autopilot, live",
+      "productPage": "/live/",
+      "pageSpec": {
+        "meta": {
+          "title": "Live: the RoRoRo plugins play Pet Simulator 99 · 626Labs",
+          "description": "Watch the RoRoRo plugins play Pet Simulator 99 live on nine accounts: macros, keep-alive and an AI commentator, around the clock. When the stream is off, every broadcast is saved on YouTube.",
+          "ogTitle": "Live: the RoRoRo plugins play Pet Simulator 99",
+          "ogDescription": "Nine accounts, macros, keep-alive and an AI commentator, around the clock.",
+          "ogImage": "/assets/brand/banner-1200x630.png"
+        },
+        "nav": [
+          {
+            "label": "The lab",
+            "href": "/",
+            "hideSm": true
+          },
+          {
+            "label": "RoRoRo",
+            "href": "rororo.html"
+          },
+          {
+            "label": "Get RoRoRo",
+            "href": "https://apps.microsoft.com/detail/9NMJCS390KWB?cid=site-live",
+            "cta": true
+          }
+        ],
+        "sections": [
+          {
+            "type": "hero",
+            "eyebrow": "626Labs · Live",
+            "title": "PS99 on autopilot.",
+            "titleAccent": "Live, around the clock.",
+            "dek": "The RoRoRo plugins play Pet Simulator 99 on nine accounts. Ur Task runs the macros, keep-alive holds every account in the game, and an AI commentator calls what happens."
+          },
+          {
+            "type": "section",
+            "blocks": [
+              {
+                "type": "liveEmbed",
+                "channel": "UCO9IRTHmAbdMS72WVZ8jiUQ",
+                "title": "PS99 on autopilot, live on YouTube",
+                "caption": "Not live right now? The player says so · <a href=\"https://www.youtube.com/channel/UCO9IRTHmAbdMS72WVZ8jiUQ/streams\" target=\"_blank\" rel=\"noopener\">Past broadcasts on YouTube</a>"
+              },
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "Every night at 7 PM Central the trader account puts two Huges up for auction in the trading plaza. Have an idea for what it should trade next? Say it in the stream chat.",
+                  "Everything on screen runs on the <a href=\"rororo-plugins.html\">RoRoRo plugins</a>, the same ones you can install for free."
+                ]
+              }
+            ]
+          }
+        ],
+        "footer": {
+          "label": "626Labs · Live",
+          "disclaimer": "Independent third-party tools. Not affiliated with Roblox Corporation or BIG Games.",
+          "links": [
+            {
+              "label": "Privacy",
+              "href": "privacy.html"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "rororo-trailer",
       "title": "RoRoRo launch trailer",
       "productPage": "rororo-trailer.html",

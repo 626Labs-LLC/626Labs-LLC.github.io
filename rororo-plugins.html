@@ -539,6 +539,9 @@ footer .axiom em{ color:var(--cyan); font-style:normal; }
 .video-frame video{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; background:var(--bg-1);
   border:1px solid var(--border-1); border-radius:var(--r-lg); }
 .video-frame video:hover{ border-color:var(--border-accent); }
+/* The live page's YouTube player (liveEmbed): same frame as the video */
+.video-frame iframe{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; background:var(--bg-1);
+  border:1px solid var(--border-1); border-radius:var(--r-lg); }
 .video-foot{ display:flex; align-items:center; justify-content:space-between; gap:8px 16px; flex-wrap:wrap; }
 .video-cap{ margin:8px 2px 0; font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--fg-muted); }
 a.video-cap, .video-cap a{ color:var(--cyan); text-decoration:none; }
