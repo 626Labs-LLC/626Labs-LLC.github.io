@@ -711,10 +711,31 @@ def test_showcase_can_link_out_lazily(tmp_path):
     assert "<a " not in plain and "loading" not in plain
 
 
+# The live page is the one exception (Este, 2026-12-29: "We just embed from the
+# channel player"): the player IS that page. Privacy-enhanced host only, and
+# privacy.html says so. Every other page still links out to YouTube.
+YOUTUBE_EMBED_PAGES = {"live/index.html"}
+
+
 def test_no_generated_page_embeds_a_youtube_player():
     for rel in rpp.generated_pages(ROOT):
+        if rel.replace("\\", "/") in YOUTUBE_EMBED_PAGES:
+            continue
         html = _read(rel).lower()
         assert "youtube.com/embed" not in html and "youtube-nocookie" not in html, rel
+
+
+def test_the_live_page_embeds_only_the_privacy_enhanced_player():
+    html = _read("live/index.html")
+    assert "https://www.youtube-nocookie.com/embed/live_stream?channel=UCO9IRTHmAbdMS72WVZ8jiUQ" in html
+    assert "www.youtube.com/embed" not in html
+    assert 'referrerpolicy="strict-origin-when-cross-origin"' in html
+    assert "youtube-nocookie" in (ROOT / "privacy.html").read_text(encoding="utf-8")
+
+
+def test_live_embed_refuses_a_channel_that_is_not_a_channel_id():
+    with pytest.raises(ValueError, match="not a UC"):
+        rpp.block_live_embed({"channel": "@ItsJustEste", "title": "t", "caption": "c"}, _minimal())
 
 
 def test_roadmap_page_collects_every_next_section():

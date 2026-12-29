@@ -969,6 +969,31 @@ def block_video(b: dict, product: dict) -> str:
     )
 
 
+YT_CHANNEL = re.compile(r"^UC[A-Za-z0-9_-]{22}$")
+
+
+def block_live_embed(b: dict, product: dict) -> str:
+    """A YouTube channel's live player: whatever the channel is streaming now,
+    and YouTube's own offline card when it is not. Privacy-enhanced host
+    (youtube-nocookie.com), loaded lazily. Needs the page's referrer: YouTube
+    refuses an embed that arrives with none (error 153), so the iframe sets
+    strict-origin-when-cross-origin itself rather than trusting the page."""
+    ch = b["channel"]
+    if not YT_CHANNEL.match(ch):
+        raise ValueError(f"{product['id']}: liveEmbed channel {ch!r} is not a UC… channel id")
+    src = f"https://www.youtube-nocookie.com/embed/live_stream?channel={ch}"
+    return (
+        '    <div class="video-frame">\n'
+        f'      <iframe src="{e(src)}" title="{e(b["title"])}" loading="lazy"\n'
+        '              referrerpolicy="strict-origin-when-cross-origin"\n'
+        '              allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>\n'
+        '      <div class="video-foot">\n'
+        f'      <p class="video-cap">{b["caption"]}</p>\n'
+        "      </div>\n"
+        "    </div>\n"
+    )
+
+
 def block_nudge(b: dict, product: dict) -> str:
     """For a phone visitor on a desktop app's page: carry the page to the
     machine that can install it (assets/phone-nudge.js). Shown only on a
@@ -1191,6 +1216,7 @@ BLOCKS = {
     "features": block_features,
     "install": block_install,
     "video": block_video,
+    "liveEmbed": block_live_embed,
     "nudge": block_nudge,
     "howto": block_howto,
     "pluginCatalog": block_plugin_catalog,

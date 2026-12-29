@@ -184,6 +184,7 @@ def render_hero(hero: dict) -> str:
     subhead = live(hero.get("subhead", ""), hero)
     primary = hero.get("primaryCta") or {}
     secondary = hero.get("secondaryCta") or {}
+    tertiary = hero.get("tertiaryCta") or {}
     meta = hero.get("meta") or []
 
     primary_html = ""
@@ -199,6 +200,13 @@ def render_hero(hero: dict) -> str:
         secondary_html = (
             f'<a class="btn btn-ghost" href="{attr(secondary.get("href", "#"))}">'
             f"{esc(secondary['label'])}</a>"
+        )
+    # A third, optional ghost button (2026-12-29: "Watch PS99 live" -> /live/).
+    tertiary_html = ""
+    if tertiary.get("label"):
+        tertiary_html = (
+            f'\n        <a class="btn btn-ghost" href="{attr(tertiary.get("href", "#"))}">'
+            f"{esc(tertiary['label'])}</a>"
         )
 
     meta_rows = "\n".join(
@@ -223,7 +231,7 @@ def render_hero(hero: dict) -> str:
       </p>
       <div class="hero-actions">
         {primary_html}
-        {secondary_html}
+        {secondary_html}{tertiary_html}
       </div>
       <div class="hero-meta">
 {meta_rows}
