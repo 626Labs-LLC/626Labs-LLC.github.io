@@ -6,6 +6,7 @@ drafts and prereleases never count; the fixes-only flag only lowers priority
 (the release is still listed); and the workflow never commits.
 """
 import importlib.util
+import json
 import re
 from pathlib import Path
 
@@ -294,3 +295,21 @@ def test_a_moved_marker_does_not_make_the_rest_of_its_list_new():
                              "releases": [rel("v4", "2026-10-04T00:00:00Z")] + rels[:1]}], generated=set())
     comment = rr.change_comment(after, grown)
     assert "`v4`" in comment and "`v3`" not in comment and "checked through" not in comment
+
+
+def test_a_latest_chip_names_the_reviewed_release():
+    """Code-Wrap's marker reached v0.3.0 while its chip still said v0.1.0.
+
+    A chip with an id is filled in the browser, so its committed value is only a fallback.
+    """
+    site = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
+    checked = []
+    for entry in site["products"] + site["pages"] + site["play"]["widgets"]:
+        spec = entry.get("pageSpec") or {}
+        tags = [m.split("@", 1)[1] for m in spec.get("releaseReviewed", [])]
+        for section in spec.get("sections", []):
+            for chip in section.get("strip", []):
+                if tags and chip["key"].startswith("Latest") and "id" not in chip:
+                    assert chip["value"] in tags, f"{entry['id']}: chip {chip['value']}, reviewed {tags}"
+                    checked.append(entry["id"])
+    assert "code-wrap" in checked
