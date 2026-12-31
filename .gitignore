@@ -16,11 +16,6 @@ __pycache__/
 # Large source assets — processed thumbnails live in repo, sources do not
 assets/level_3 Este.gif
 
-# Admin dashboard — online at 626labs.dev/admin-dashboard.html but gated.
-# Anyone can load the URL; the lockscreen blocks access until a valid
-# fine-grained GitHub PAT (Contents: Write on this repo) is pasted.
-# PAT lives only in the visitor's localStorage. robots: noindex,nofollow.
-
 # Local plugin / agent state — regenerated locally, never tracked
 .vibe-iterate/
 .vibe-doc/

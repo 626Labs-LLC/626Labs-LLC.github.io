@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>626Labs · Admin</title>
+<title>626Labs · Site status</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" type="image/png" href="assets/favicon-admin.png"/>
@@ -15,6 +15,9 @@
   ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.16); }
   ::-webkit-scrollbar-track { background: transparent; }
   input, textarea, select { font-family: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #17d4fa; outline-offset: 2px; }
+  .flow { display: grid; grid-template-columns: minmax(0,1fr) 170px 190px; gap: 14px; align-items: center; padding: 11px 14px; }
+  @media (max-width: 700px) { .flow { grid-template-columns: minmax(0,1fr); gap: 7px; } }
   input::placeholder, textarea::placeholder { color: #5b6b82; }
 </style>
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
@@ -23,11 +26,9 @@
 </head>
 <body>
 <div id="root"></div>
-<script type="text/babel" src="admin/shared.jsx"></script>
 <script type="text/babel" src="admin/app.jsx"></script>
-<script type="text/babel" src="admin/auth.jsx"></script>
 <script type="text/babel">
-  ReactDOM.createRoot(document.getElementById("root")).render(<AdminGate/>);
+  ReactDOM.createRoot(document.getElementById("root")).render(<StatusApp/>);
 </script>
 </body>
 </html>

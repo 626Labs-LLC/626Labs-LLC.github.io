@@ -1,7 +1,7 @@
 # 626Labs Portfolio Hub — repo guide
 
 The marketing site at **626labs.dev**, hosted on GitHub Pages. Plus the
-admin dashboard, image pipeline, bot workflows, and side-tools that grew up
+status page, image pipeline, bot workflows, and side-tools that grew up
 around it.
 
 > **Persona:** This repo inherits The Architect from `~/.claude/CLAUDE.md`.
@@ -20,8 +20,8 @@ around it.
 - **Widget app:** `apps/widget-bacon-trail/` — Vite + TypeScript. The only
   build pipeline in the repo. Output committed to `widget-bacon-trail/`
   (root) so GitHub Pages serves it directly at `/widget-bacon-trail/`.
-- **Admin:** Babel-in-browser React (`admin/*.jsx`). No build step;
-  reads/writes via the GitHub Contents API with a fine-grained PAT.
+- **Status page:** `admin-dashboard.html` + `admin/app.jsx`, Babel-in-browser
+  React, no build step. Read-only, and it holds no key.
 - **Brand:** Cyan `#17d4fa` + magenta `#f22f89` — always paired. Dark navy
   `#0f1f31` field. Space Grotesk display, Inter body, JetBrains Mono code
   + small UPPERCASE meta labels with +0.12em tracking.
@@ -54,11 +54,11 @@ references and one-off design artifacts.
 |---|---|
 | `index.html` | The live site. Hand-written shell with `SITE_JSON:<zone>:start/end` markers that get filled by render-hub.py. The About star map's CSS + JS live in the static shell; its markup + data blob are emitted by `render_about()` (config: `about.starMap` in site.json — remove the block to disable the panel). Versions in star tooltips come from a runtime fetch of `data/plugin-versions.json`, never from the render. |
 | `content/site.json` | Source of truth for everything editorial — hero, products, pluginFamily, lab, play, about, support, contact, labRuns. |
-| `content/stories/*.md` | Long-form case studies. Edited via the admin's Stories tab. |
+| `content/stories/*.md` | Long-form case studies. Managed with `scripts/site.py story`. |
 | `products[].pageSpec` in `content/site.json` | A product page as data: ordered sections and blocks, copy included. `scripts/render-product-pages.py` renders it to the path the product's `productPage` URL names, dressed by `scripts/product-page.css` plus the active theme's `archetypes/product-tokens.css`. Generated pages (`render-product-pages.py --list-outputs`) are never hand-edited. `productPage` stays a URL string: the home row and the page-pane mod read it. **Games too:** a `play.widgets[]` entry with a `pageSpec` and `productPage` renders the same way (Bacon Trail since 2026-10-17); its `widget` block mounts the game from the entry's own `script`/`stylesheet`/`initFn`/`config`, and `pageSpec.aliases` renders duplicate URLs (`/play/bacon/`) that canonicalize to `productPage`. **Pages that are not products** (the RoRoRo plugin marketplace, the two trailer watch pages, and the Sanduhr Windows page at `/sanduhr/windows/`) live in a top-level `pages` list with the same `id`/`productPage`/`repo`/`pageSpec` shape; nothing else reads it. **`/sanduhr/` is the Mac build's page** (since 2026-10-18, the cask's homepage and the one URL GitHub, Homebrew and the hub share); Windows split off to `/sanduhr/windows/` until it catches up, and a nested page like it joins `sitemap.xml` only when its canonical link is its own URL. Issue #200 is done: every product page is generated except `year-in-review.html`, a one-off report. |
-| `admin/` + `admin-dashboard.html` | Babel-in-browser React admin. PAT-auth against this repo. Edits site.json, uploads to assets/, manages stories, surfaces bot run status. |
+| `admin/` + `admin-dashboard.html` | The status page (read-only since 2026-12-31, before that a PAT-gated editor): every workflow's recent runs, Store, GoatCounter and repo traffic, from `data/` and GitHub's keyless API (60 reads an hour per network; a load costs about 7 and is kept 10 minutes). It is public and noindexed, so never add a key, a write, or reviewer names and text. |
 | `apps/widget-bacon-trail/` | The embedded Birthday Bacon Trail widget. Bundle output lives at `widget-bacon-trail/` (root) so GH Pages serves it at `/widget-bacon-trail/`. The `functions/` subdir is a separate Firebase Cloud Functions project (`logPlay` and `tmdbProxy`, deployed to `guestbuzz-cineperks`) — see its own README. **The widget holds no TMDB key** (since 2026-12-12): its two lookups go through `tmdbProxy`, which keeps the key in Secret Manager. Never add a TMDB call or a key to `src/`; `build-widget.yml` fails the build if `api_key` or `api.themoviedb.org` reaches `widget.js`. |
-| `assets/` | Screenshots, OG images, favicons, brand exports. `assets/brand/` has the canonical icon + banners (built by `scripts/export-brand.py`). `assets/screenshots/<product>/` is what the admin uploader writes to. |
+| `assets/` | Screenshots, OG images, favicons, brand exports. `assets/brand/` has the canonical icon + banners (built by `scripts/export-brand.py`). `assets/screenshots/<product>/` is where `scripts/site.py upload-shot` writes. |
 | `Design/` | Brand reference + the design skill's UI kit. |
 | `scripts/` | Site pipeline. `.py` for the renderer + image work (render-hub, build-thumbnails, export-brand, build-admin-favicon); `.mjs` for the bot data jobs (refresh-bacon-shards, track-traffic). |
 | `tools/bgremove/` | Standalone CV background remover with a Claude-vision agent loop. See *Tools* below. |
@@ -72,7 +72,7 @@ references and one-off design artifacts.
 
 ## How the site rebuilds
 
-- Edit `content/site.json` (admin or by hand) → push.
+- Edit `content/site.json` → push.
 - `rebuild-hub.yml` runs `scripts/render-product-pages.py` (product pages
   from `pageSpec` blocks; first, because the sitemap is drawn from the page
   tree), then `scripts/render-hub.py` → rewrites `index.html`.
@@ -377,7 +377,7 @@ fallback now and then; it is what shows if the fetch fails.
 
 ### Agent management CLI — `scripts/site.py`
 
-The agent equivalent of the admin dashboard. `facts`/`get`/`doctor`/`render`/`ops`
+The way content gets changed. `facts`/`get`/`doctor`/`render`/`ops`
 to inspect; `set-status` to mutate with validate-before-commit guardrails (the
 edit auto-reverts if it would fail the doctor). See `AGENTS.md`.
 
@@ -460,7 +460,7 @@ are pinned by a test against the module docstring.
 ### Admin favicon — `scripts/build-admin-favicon.py`
 
 Regenerates `assets/favicon-admin.png` — the gradient-square browser-tab
-icon for the admin dashboard so it reads distinctly from the main site
+icon for the status page so it reads distinctly from the main site
 favicon. Re-run if the brand cyan/magenta tokens change.
 
 ### Local widget dev — `apps/widget-bacon-trail/`
@@ -476,15 +476,15 @@ hand-edit the bundle output at `widget-bacon-trail/`.
 
 | You want to… | Path |
 |---|---|
-| Edit a site section (hero, products, etc.) | Admin → that tab → save |
-| Edit a story | Admin → Stories tab |
-| Add a new product screenshot | Admin → Products → drop into screenshot zone |
+| Edit a site section (hero, products, etc.) | Edit `content/site.json` by hand (surgically, see Gotchas), then `python3 scripts/render-hub.py` |
+| Edit a story | Edit `content/stories/<slug>.md`; `scripts/site.py story` creates and publishes |
+| Add a new product screenshot | `python3 scripts/site.py upload-shot` |
 | Cut a background from an image | `python3 tools/bgremove/agent.py <img>` |
 | Update the brand palette / typography | Edit `Design/colors_and_type.css` (and the `626labs-design` skill if global), then `python3 scripts/export-brand.py` |
 | Regenerate a brand banner / icon | `python3 scripts/export-brand.py` |
 | Check why the site looks stale | `python3 scripts/render-hub.py --check` |
 | Edit a generated product page | Its product's `pageSpec` in `content/site.json`, then `python3 scripts/render-product-pages.py` |
-| See bot run status | Admin → Ops tab |
+| See bot run status | `/admin-dashboard.html`, or `python3 scripts/site.py ops` |
 | Preview a theme without touching the live site | `python3 scripts/render-hub.py --theme <slug> --out <dir>` |
 | Gate a theme before opening its PR | `python3 scripts/theme-doctor.py <slug> --browser` |
 | Check whether a branch moved any pixels | `python3 scripts/visual-diff.py origin/main` (base ref FIRST), or put the `visual-diff` label on the PR |
@@ -504,9 +504,9 @@ hand-edit the bundle output at `widget-bacon-trail/`.
   `widget-bacon-trail/`, `widget-box-office/` and `widget-tag-that-line/`
   (Vite bundle outputs) ARE checked in — GitHub Pages serves them directly,
   so the build artifacts have to be in the tree.
-- **Image filenames:** the admin's screenshot uploader generates them
+- **Image filenames:** `scripts/site.py upload-shot` generates them
   automatically (`<timestamp>-<slug>.<ext>` under
-  `assets/screenshots/<product-id>/`). Don't bypass the uploader.
+  `assets/screenshots/<product-id>/`). Don't bypass it.
 - **Brand assets in `assets/brand/`** are read-only outputs of
   `scripts/export-brand.py`. Don't hand-edit; re-run the script.
 

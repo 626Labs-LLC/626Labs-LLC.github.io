@@ -42,7 +42,7 @@ def test_only_changed_pages_the_sitemap_advertises_are_submitted():
         "mod-launcher.html",
         "editorial/2026-12-06-ten-thousand-strangers/index.html",
         "themes/archive/2026-11/index.html",  # frozen, noindex: never advertised
-        "admin-dashboard.html",               # PAT-gated admin surface
+        "admin-dashboard.html",               # noindexed status page
         "404.html",
         "content/site.json",
         "assets/live-stats.js",

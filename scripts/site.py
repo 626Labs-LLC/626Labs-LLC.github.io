@@ -301,7 +301,7 @@ def cmd_upload_shot(args) -> int:
         print(f"no product with id: {args.id}", file=sys.stderr)
         return 2
     if "screenshots" not in product:
-        print(f"{args.id} has no screenshots field — add it via the admin first.",
+        print(f"{args.id} has no screenshots field. Add 'screenshots': [] to it in content/site.json first.",
               file=sys.stderr)
         return 2
     if len(product["screenshots"]) >= 6:
