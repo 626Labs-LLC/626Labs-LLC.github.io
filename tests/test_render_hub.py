@@ -1220,13 +1220,17 @@ def test_flagship_head_carries_classes_not_inline_styles():
 
 
 # ─── #84: the retired Thinking section stays retired ─────────────────
-def test_admin_no_longer_edits_the_removed_thinking_key():
-    """The admin's Thinking tab bound to content.thinking; one save from it
-    re-created the key site.json dropped, and render-hub renders the section
-    whenever the key exists. The tab is gone; keep it gone."""
+def test_status_page_holds_no_key_and_writes_nothing():
+    """The PAT-gated admin became a read-only status page (2026-12-31). Anyone can
+    open it, so it must never ask for a key, send a write, or print a reviewer."""
+    assert [p.name for p in (ROOT / "admin").iterdir()] == ["app.jsx"]
     app = (ROOT / "admin" / "app.jsx").read_text(encoding="utf-8")
-    assert "content.thinking" not in app
-    assert "ThinkingView" not in app
+    for banned in ("Authorization", "Bearer", "method:", "reviewerName", "reviewText"):
+        assert banned not in app, banned
+    assert "noindex" in (ROOT / "admin-dashboard.html").read_text(encoding="utf-8")
+
+
+def test_the_removed_thinking_key_stays_removed():
     site = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
     assert "thinking" not in site
 

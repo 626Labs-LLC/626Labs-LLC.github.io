@@ -1,7 +1,7 @@
 # Managing this site as an agent
 
-`scripts/site.py` is the agent-facing management surface — the equivalent of the
-human admin dashboard. Prefer it over hand-editing content JSON: mutation verbs
+`scripts/site.py` is the agent-facing management surface. (The old
+admin dashboard is a read-only status page now.) Prefer it over hand-editing content JSON: mutation verbs
 validate (render + health doctor) and auto-revert if an edit would ship drift.
 
 ## Read
