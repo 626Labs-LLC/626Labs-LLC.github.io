@@ -94,6 +94,18 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--y-cyan),var(--y-m
   .pgrid .ml,.band{display:none}
   .pd{aspect-ratio:1}
 }
+.wrapped{margin:0 0 40px}
+.wrapped-top{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:32px;align-items:center}
+.wrapped video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--y-panel);border:1px solid var(--y-line)}
+.wrapped h2{font-size:30px;margin:6px 0 10px}
+.wrapped p{max-width:58ch;margin:0 0 12px;color:var(--y-dim)}
+.wrapped-cta{color:var(--y-cyan);font-weight:600;text-underline-offset:3px}
+.wrapped-cards{list-style:none;margin:20px 0 0;padding:0 0 12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity}
+.wrapped-cards li{flex:0 0 200px;scroll-snap-align:start}
+.wrapped-cards img{display:block;width:100%;height:auto;border:1px solid var(--y-line)}
+.wrapped-cards a{display:block}
+.wrapped-cards:focus-visible,.wrapped a:focus-visible{outline:2px solid var(--y-cyan);outline-offset:2px}
+@media(max-width:640px){.wrapped-top{grid-template-columns:minmax(0,1fr)}.wrapped video{max-width:270px}}
 .reach{margin-top:56px}
 .reach h2{font-size:26px;margin-bottom:6px}
 .mapbox{margin-top:16px;border:1px solid var(--y-line);background:var(--y-panel)}
@@ -139,6 +151,35 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
   <h1>From a Roblox game to <em>165 markets</em></h1>
   <p class="lede">A Roblox game in July, a work tool on August 8, a cloud server a week later, a first commit in October. Eleven months on: a dashboard, fourteen plugins, six Store apps, a site that re-themes itself, and Claude driving Roblox behind consent gates.</p>
   <div class="stats" id="stats"></div>
+  <section class="wrapped" aria-labelledby="wrapped-h">
+    <div class="wrapped-top">
+      <video controls playsinline preload="none" width="1080" height="1920" poster="/assets/video/code-wrap/code-wrap-2026-poster.jpg" aria-label="Code-Wrap 2026, a silent 39 second video of the 13 cards below">
+        <source src="/assets/video/code-wrap/code-wrap-2026.mp4" type="video/mp4">
+      </video>
+      <div>
+        <div class="eyebrow">Code-Wrap 2026 · run December 31</div>
+        <h2 id="wrapped-h">2026, wrapped</h2>
+        <p>Thirteen cards on what the year took, read from the machines that did the work: 2,175 hours with an agent running, 19,990 commits, 1,069 releases tagged, and a streak that started August 16 and never broke.</p>
+        <p>Agents only count from the day their logs begin: Gemini CLI from January 23, Claude Code from June 26, Codex from July 13, Antigravity from November 4. Decisions are counted through December 7. Everything else runs to midday on December 31. The rest of this page is a September 29 snapshot, so its totals, Store installs included, are older and lower.</p>
+        <p><a class="wrapped-cta" href="/code-wrap/">Make your own with Code-Wrap</a></p>
+      </div>
+    </div>
+    <ol class="wrapped-cards" tabindex="0" aria-label="The 13 cards. Scrolls sideways.">
+        <li><a href="/assets/code-wrap-2026/01-year.webp"><img src="/assets/code-wrap-2026/01-year.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Your year: 2,175 hours an agent was running across 314 active days, 4 million lines committed with 1.1 million deleted, and 2.5 billion tokens over 29,537 prompts. Lines from 162 import-sized commits not counted."></a></li>
+        <li><a href="/assets/code-wrap-2026/02-ships.webp"><img src="/assets/code-wrap-2026/02-ships.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="You shipped: 19,990 commits, 3,235 pull requests merged, 1,069 releases tagged and 4,919 decisions logged."></a></li>
+        <li><a href="/assets/code-wrap-2026/03-clock.webp"><img src="/assets/code-wrap-2026/03-clock.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Your clock: the peak hour is 8 PM, and the busiest day is Tuesday."></a></li>
+        <li><a href="/assets/code-wrap-2026/04-busiest.webp"><img src="/assets/code-wrap-2026/04-busiest.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Your biggest day: September 29, with 24 agent hours and 134 commits, mostly on rororo-ur-task."></a></li>
+        <li><a href="/assets/code-wrap-2026/05-streak.webp"><img src="/assets/code-wrap-2026/05-streak.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Longest streak: 138 days in a row, August 16 to December 31."></a></li>
+        <li><a href="/assets/code-wrap-2026/06-agents.webp"><img src="/assets/code-wrap-2026/06-agents.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Your agents: Claude Code 97 percent of hours at 2,153, Codex 49 hours, Gemini CLI 11 hours, Antigravity 3 hours."></a></li>
+        <li><a href="/assets/code-wrap-2026/07-models.webp"><img src="/assets/code-wrap-2026/07-models.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Model mix: 25 models carried the year, led by claude-opus-5-5 at 37 percent, claude-sonnet-5-5 at 16 percent and claude-opus-5 at 13 percent."></a></li>
+        <li><a href="/assets/code-wrap-2026/08-tokens.webp"><img src="/assets/code-wrap-2026/08-tokens.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Token burn: 2.5 billion tokens, peaking in October. The output alone would fill about 1,846 novels."></a></li>
+        <li><a href="/assets/code-wrap-2026/09-projects.webp"><img src="/assets/code-wrap-2026/09-projects.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Top projects: a work project 541 hours, Sanduhr 468, ROROROblox 401, rororo-ur-task 373 and 626-mod-launcher 222."></a></li>
+        <li><a href="/assets/code-wrap-2026/10-takeover.webp"><img src="/assets/code-wrap-2026/10-takeover.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="The project that took over: a work project, 60 percent of July agent hours."></a></li>
+        <li><a href="/assets/code-wrap-2026/11-reach.webp"><img src="/assets/code-wrap-2026/11-reach.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Out in the world: 17 thousand Store installs across 174 countries, led by the United States, the Philippines and Brazil. RoRoRo 15,228, RBX15 1,075, 626 Mod Launcher 429."></a></li>
+        <li><a href="/assets/code-wrap-2026/12-archetype.webp"><img src="/assets/code-wrap-2026/12-archetype.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="You are a Release Machine: 89.1 releases a month. Ship it, tag it, do it again."></a></li>
+        <li><a href="/assets/code-wrap-2026/13-share.webp"><img src="/assets/code-wrap-2026/13-share.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="My 2026 in code: 2,175 agent hours, 4 million lines, 2.5 billion tokens and a 138 day streak. Get yours with npx @626labs/code-wrap."></a></li>
+    </ol>
+  </section>
   <div class="filters" id="filters" role="group" aria-label="Filter timeline"></div>
   <div class="cols">
     <div id="tl"></div>
