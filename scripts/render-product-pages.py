@@ -79,8 +79,13 @@ import site_ref  # noqa: E402  sibling module, the "@a.b" reference rule
 import theme_registry  # noqa: E402  sibling module
 
 SITE_JSON = ROOT / "content" / "site.json"
+PLUGIN_PAGES_JSON = ROOT / "content" / "plugin-pages.json"
 STYLE_PATH = SCRIPTS / "product-page.css"
 SITE_ORIGIN = "https://626labs.dev"
+FEEDBACK_PATH = "/feedback/"
+# The endpoint's own rule for an app id (Project-626Labs,
+# functions/src/domains/siteFeedback/validate.ts). It keeps no list of apps.
+FEEDBACK_APP_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
 
 # The one theme stylesheet a generated page links: the TOKEN half of the
 # product archetype. theme-doctor's resolution groups and render-hub.py's
@@ -306,7 +311,24 @@ def render_nav(spec: dict, product: dict | None = None) -> str:
     )
 
 
-def render_footer(spec: dict) -> str:
+def feedback_href(app: str | None = None) -> str:
+    """The feedback form, opened on `app`. Shipped apps carry this link too,
+    so its shape (?app=&type=&v=) never changes."""
+    return FEEDBACK_PATH + (f"?app={app}" if app else "")
+
+
+def feedback_app(product: dict, source: str = "products") -> str | None:
+    """The app id a page's "Give feedback" link opens the form on. A product
+    or game is its own app. A `pages` entry names its app in `feedbackApp`
+    (a trailer belongs to its product), is the website when it names none,
+    and has no link at all when it says false."""
+    if source != "pages":
+        return product["id"]
+    app = product.get("feedbackApp", "website")
+    return app or None
+
+
+def render_footer(spec: dict, app: str | None = None) -> str:
     foot = spec.get("footer") or {}
     disclaimer = (
         f'  <span class="disclaimer">{e(foot["disclaimer"])}</span>\n'
@@ -314,6 +336,8 @@ def render_footer(spec: dict) -> str:
     )
     axiom = f'  <span class="axiom">{foot["axiom"]}</span>\n' if foot.get("axiom") else ""
     links = "".join(f' · <a href="{e(l["href"])}">{e(l["label"])}</a>' for l in foot.get("links") or [])
+    if app:
+        links = f' · <a href="{e(feedback_href(app))}">Give feedback</a>' + links
     return (
         "<footer>\n"
         f"  <span>{e(foot.get('label', '626Labs'))}</span>\n"
@@ -522,6 +546,101 @@ def block_testers(b: dict, product: dict) -> str:
     if rest:
         out += f'    <div class="testers">\n{rest}    </div>\n'
     return out
+
+
+def feedback_apps(content: dict, extra: list[dict]) -> list[tuple[str, list[tuple[str, str]]]]:
+    """The form's app list, grouped: [(group, [(id, title), ...]), ...].
+    Built from site.json so a new product joins by existing. A product with a
+    plugin page is a plugin. `extra` adds apps site.json has no entry for."""
+    plugins = set(json.loads(PLUGIN_PAGES_JSON.read_text(encoding="utf-8"))["plugins"])
+    products = [(p["id"], p["title"]) for p in _products(content)]
+    groups = [
+        ("Apps", [p for p in products if p[0] not in plugins] + [(x["id"], x["title"]) for x in extra]),
+        ("Claude Code plugins", [p for p in products if p[0] in plugins]),
+        ("Games", [(w["id"], w["title"]) for w in _games(content)]),
+        ("Everything else", [("website", "This website"), ("other", "Something else")]),
+    ]
+    ids = [i for _, apps in groups for i, _ in apps]
+    bad = [i for i in ids if not FEEDBACK_APP_ID.match(i)]
+    if bad or len(ids) != len(set(ids)):
+        raise ValueError(f"feedback: app ids must be unique and match the endpoint's rule: {bad or ids}")
+    return groups
+
+
+def block_feedback(b: dict, product: dict) -> str:
+    """The feedback form. It ships hidden and assets/feedback.js shows it, so
+    a page without JavaScript offers only the other ways in below it, never a
+    form that can't send."""
+    if not b["endpoint"].startswith("https://"):
+        raise ValueError("feedback: endpoint must be an https URL")
+    options = "".join(
+        f'          <optgroup label="{e(group)}">\n'
+        + "".join(f'            <option value="{e(i)}">{e(t)}</option>\n' for i, t in apps)
+        + "          </optgroup>\n"
+        for group, apps in feedback_apps(product["_content"], b.get("extraApps") or [])
+    )
+    types = "".join(
+        f'          <label><input type="radio" name="type" value="{v}"{" checked" if v == "feedback" else ""} /> {t}</label>\n'
+        for v, t in (("feedback", "Feedback"), ("bug", "Bug"), ("feature", "Feature request"))
+    )
+    platforms = "".join(
+        f'            <option value="{v}">{t}</option>\n'
+        for v, t in (("windows", "Windows"), ("windows-arm", "Windows on Arm"), ("mac", "Mac"),
+                     ("linux", "Linux"), ("mobile", "Phone or tablet"), ("other", "Other"))
+    )
+    ways = []
+    for w in b["otherWays"]:
+        ways.append(f"<a{link_attrs(product, w)}>{e(w['label'])}</a>")
+    return (
+        f'    <form class="feedback" data-endpoint="{e(b["endpoint"])}" novalidate hidden>\n'
+        '      <div class="field">\n'
+        '        <label for="fb-app">App</label>\n'
+        '        <select id="fb-app" name="app" required aria-describedby="fb-app-err">\n'
+        '          <option value="">Pick an app</option>\n'
+        f"{options}"
+        "        </select>\n"
+        '        <p class="err" id="fb-app-err"></p>\n'
+        "      </div>\n"
+        '      <fieldset class="field">\n'
+        "        <legend>What kind?</legend>\n"
+        f'        <div class="kinds">\n{types}        </div>\n'
+        "      </fieldset>\n"
+        '      <div class="field">\n'
+        '        <label for="fb-message">What\'s on your mind?</label>\n'
+        '        <textarea id="fb-message" name="message" rows="8" maxlength="4000" required '
+        'aria-describedby="fb-note fb-message-err"></textarea>\n'
+        f'        <p class="note" id="fb-note">{b["note"]}</p>\n'
+        '        <p class="err" id="fb-message-err"></p>\n'
+        "      </div>\n"
+        '      <div class="pair" id="fb-details" hidden>\n'
+        '        <div class="field">\n'
+        '          <label for="fb-version">App version <span class="opt">(optional)</span></label>\n'
+        '          <input id="fb-version" name="version" type="text" maxlength="40" autocomplete="off" '
+        'aria-describedby="fb-version-err" />\n'
+        '          <p class="err" id="fb-version-err"></p>\n'
+        "        </div>\n"
+        '        <div class="field">\n'
+        '          <label for="fb-platform">Computer <span class="opt">(optional)</span></label>\n'
+        '          <select id="fb-platform" name="platform">\n'
+        '            <option value="">Not sure</option>\n'
+        f"{platforms}"
+        "          </select>\n"
+        "        </div>\n"
+        "      </div>\n"
+        '      <div class="trap" aria-hidden="true"><label>Leave this empty '
+        '<input name="leaveEmpty" type="text" tabindex="-1" autocomplete="off" /></label></div>\n'
+        '      <p class="problem" role="alert"></p>\n'
+        '      <div class="send"><button class="btn primary" type="submit">Send</button>'
+        f'<span class="note">{b["privacy"]}</span></div>\n'
+        "    </form>\n"
+        '    <div class="feedback-sent" tabindex="-1" hidden>\n'
+        "      <h2>Got it. Thanks for telling us.</h2>\n"
+        '      <p>Your reference is <code></code>. Keep it if you might want this deleted later.</p>\n'
+        '      <button class="btn" type="button">Send another</button>\n'
+        "    </div>\n"
+        "    <noscript><p class=\"lead\">The form needs JavaScript. These work without it.</p></noscript>\n"
+        f'    <p class="feedback-ways">{e(b["otherWaysLabel"])} {" ".join(ways)}</p>\n'
+    )
 
 
 def block_callout(b: dict, product: dict) -> str:
@@ -1198,6 +1317,7 @@ BLOCK_SCRIPTS = {
     "pluginCatalog": ("/assets/rororo-plugins.js", None),
     "pluginList": ("/assets/rororo-plugins.js", None),
     "gameFeed": ("/assets/game-feed.js", None),
+    "feedback": ("/assets/feedback.js", None),
 }
 
 
@@ -1244,6 +1364,7 @@ BLOCKS = {
     "reachMap": block_reach_map,
     "testers": block_testers,
     "roadmaps": block_roadmaps,
+    "feedback": block_feedback,
 }
 
 
@@ -1319,7 +1440,7 @@ def render_page(product: dict, slug: str, source: str = "products") -> str:
         + '\n<main class="wrap">\n\n'
         + "\n".join(parts)
         + "\n</main>\n\n"
-        + render_footer(spec)
+        + render_footer(spec, feedback_app(product, source))
         + "\n"
         + tail_scripts
         + GOATCOUNTER

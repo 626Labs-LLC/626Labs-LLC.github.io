@@ -555,9 +555,10 @@ def render_imprint():
     )
 
 
-def render_footer():
+def render_footer(app="website"):
+    # Same link render-product-pages.py writes: the form, opened on this plugin.
     return (
-        """
+        f"""
   <footer>
     <div class="container row">
       <div>626Labs LLC · MIT · 2026</div>
@@ -565,6 +566,7 @@ def render_footer():
       <div class="links">
         <a href="/plugins/">All plugins</a>
         <a href="https://github.com/estevanhernandez-stack-ed/vibe-plugins">Marketplace</a>
+        <a href="/feedback/?app={escape(app, quote=True)}">Give feedback</a>
       </div>
     </div>
 """
@@ -585,7 +587,7 @@ def render_page(p, family):
     parts.append(render_install(p))
     parts.append(render_family(p["id"], family))
     parts.append("\n  </main>\n")
-    parts.append(render_footer())
+    parts.append(render_footer(p["id"]))
     parts.append(COPY_SCRIPT)
     parts.append(GOATCOUNTER)
     parts.append("\n</body>\n</html>\n")

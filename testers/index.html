@@ -716,6 +716,41 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
 }
 .tester-links{ display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:6px; }
 @media (max-width:640px){ .testers{ grid-template-columns:1fr; } }
+
+/* ---------- Feedback form (/feedback/) ---------- */
+.feedback{ max-width:680px; margin-top:36px; display:flex; flex-direction:column; gap:22px; }
+.feedback[hidden], .feedback [hidden], .feedback-sent[hidden]{ display:none; }
+.feedback .field{ border:0; margin:0; padding:0; min-width:0; display:flex; flex-direction:column; gap:8px; }
+.feedback .field > label, .feedback legend{ font-size:15px; font-weight:600; color:var(--fg-1); padding:0; }
+.feedback legend{ margin-bottom:8px; }
+.feedback .opt{ font-weight:400; color:var(--fg-3); }
+.feedback select, .feedback textarea, .feedback input[type=text]{
+  width:100%; font:inherit; font-size:16px; line-height:1.5; color:var(--fg-1);
+  background:var(--bg-1); border:1px solid var(--fg-muted); border-radius:var(--r-sm); padding:10px 12px;
+  scroll-margin-top:110px; /* clear of the sticky nav when an error moves focus */
+}
+.feedback select, .feedback input[type=text]{ height:46px; }
+.feedback option, .feedback optgroup{ background:var(--bg-1); color:var(--fg-1); }
+.feedback textarea{ resize:vertical; }
+.feedback [aria-invalid=true]{ border-color:var(--magenta); }
+.feedback :focus-visible, .feedback-sent :focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
+.feedback .kinds{ display:flex; flex-wrap:wrap; gap:10px 24px; }
+.feedback .kinds label{ display:inline-flex; align-items:center; gap:8px; min-height:28px; font-size:15px; color:var(--fg-2); cursor:pointer; }
+.feedback input[type=radio]{ accent-color:var(--cyan); width:18px; height:18px; margin:0; }
+.feedback .pair{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.feedback .note{ margin:0; font-size:13.5px; line-height:1.6; color:var(--fg-3); }
+.feedback .err, .feedback .problem{ margin:0; font-size:14px; line-height:1.6; color:var(--magenta); }
+.feedback .err:empty, .feedback .problem:empty{ display:none; }
+.feedback .trap{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.feedback .send{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; }
+.feedback button, .feedback-sent button{ cursor:pointer; }
+.feedback button[disabled]{ opacity:.6; cursor:default; }
+.feedback-sent{ max-width:680px; margin-top:36px; scroll-margin-top:110px; outline:none; }
+.feedback-sent h2{ font-family:var(--font-display); font-size:24px; font-weight:600; margin:0 0 10px; }
+.feedback-sent p{ color:var(--fg-2); font-size:16px; line-height:1.7; margin:0 0 20px; }
+.feedback-sent code{ font-family:var(--font-mono); color:var(--fg-1); white-space:nowrap; }
+.feedback-ways{ display:flex; flex-wrap:wrap; gap:4px 16px; margin:36px 0 0; color:var(--fg-2); font-size:15px; line-height:1.9; }
+@media (max-width:640px){ .feedback .pair{ grid-template-columns:1fr; } }
 </style>
 <link rel="stylesheet" href="/assets/logos/signature.css">
 </head>
