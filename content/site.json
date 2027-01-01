@@ -4146,7 +4146,91 @@
   ],
   "pages": [
     {
+      "id": "feedback",
+      "title": "Feedback",
+      "feedbackApp": false,
+      "productPage": "/feedback/",
+      "pageSpec": {
+        "meta": {
+          "title": "Feedback: tell us what you think | 626Labs",
+          "description": "Send feedback, a bug or a feature request for any 626Labs app, plugin or game. No account needed.",
+          "ogTitle": "Tell us what you think",
+          "ogDescription": "Feedback, bugs and feature requests for any 626Labs app. No account needed.",
+          "ogImage": "/assets/brand/banner-1200x630.png"
+        },
+        "nav": [
+          {
+            "label": "The lab",
+            "href": "/"
+          },
+          {
+            "label": "Roadmap",
+            "href": "/roadmap.html",
+            "hideSm": true
+          },
+          {
+            "label": "Discord",
+            "href": "@community.discordInvite",
+            "external": true,
+            "cta": true
+          }
+        ],
+        "sections": [
+          {
+            "type": "hero",
+            "title": "Tell us what you think.",
+            "dek": "Pick an app and say what's on your mind. You don't need an account, and good or bad is fine."
+          },
+          {
+            "type": "section",
+            "id": "form",
+            "blocks": [
+              {
+                "type": "feedback",
+                "endpoint": "https://us-central1-project-626labs.cloudfunctions.net/api/feedback",
+                "extraApps": [
+                  {
+                    "id": "wsyatm",
+                    "title": "We See You At The Movies"
+                  }
+                ],
+                "note": "Leave out names, emails, passwords and account details. We can't reply here. If you want an answer, ask on Discord or email us.",
+                "privacy": "<a href=\"/privacy.html#feedback-form\">What we keep</a>",
+                "otherWaysLabel": "Other ways to reach us:",
+                "otherWays": [
+                  {
+                    "label": "Discord",
+                    "href": "@community.discordInvite",
+                    "external": true
+                  },
+                  {
+                    "label": "GitHub",
+                    "href": "https://github.com/626Labs-LLC",
+                    "external": true
+                  },
+                  {
+                    "label": "Email",
+                    "href": "mailto:estevan@626labs.dev"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "footer": {
+          "label": "626Labs · Feedback",
+          "links": [
+            {
+              "label": "Privacy",
+              "href": "/privacy.html"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "testers",
+      "feedbackApp": false,
       "title": "Testers wanted",
       "productPage": "/testers/",
       "pageSpec": {
@@ -4335,6 +4419,7 @@
     },
     {
       "id": "mod-launcher-games",
+      "feedbackApp": "mod-launcher",
       "title": "626 Mod Launcher",
       "repo": "estevanhernandez-stack-ed/626-mod-launcher",
       "productPage": "mod-launcher-games.html",
@@ -4481,6 +4566,7 @@
     },
     {
       "id": "rororo-plugins",
+      "feedbackApp": "rororo",
       "title": "RoRoRo",
       "repo": "estevanhernandez-stack-ed/ROROROblox",
       "productPage": "rororo-plugins.html",
@@ -4648,6 +4734,7 @@
     },
     {
       "id": "live",
+      "feedbackApp": "rororo",
       "title": "PS99 on autopilot, live",
       "productPage": "/live/",
       "pageSpec": {
@@ -4715,6 +4802,7 @@
     },
     {
       "id": "rororo-trailer",
+      "feedbackApp": "rororo",
       "title": "RoRoRo launch trailer",
       "productPage": "rororo-trailer.html",
       "pageSpec": {
@@ -4874,6 +4962,7 @@
     },
     {
       "id": "mod-launcher-trailer",
+      "feedbackApp": "mod-launcher",
       "title": "626 Mod Launcher trailer",
       "productPage": "mod-launcher-trailer.html",
       "pageSpec": {
@@ -4990,6 +5079,7 @@
     },
     {
       "id": "rbx15-trailer",
+      "feedbackApp": "rbx15-shirt-pants",
       "title": "RBX15 trailer",
       "productPage": "rbx15-trailer.html",
       "pageSpec": {
@@ -5108,6 +5198,7 @@
     },
     {
       "id": "sanduhr-windows",
+      "feedbackApp": "sanduhr",
       "title": "Sanduhr Desk",
       "repo": "estevanhernandez-stack-ed/Sanduhr_f-r_Claude",
       "productPage": "/sanduhr/windows/",
@@ -6092,6 +6183,11 @@
         "label": "maintainer",
         "value": "@estevanhernandez-stack-ed",
         "href": "https://github.com/estevanhernandez-stack-ed"
+      },
+      {
+        "label": "feedback",
+        "value": "Tell us what you think",
+        "href": "/feedback/"
       },
       {
         "label": "email",

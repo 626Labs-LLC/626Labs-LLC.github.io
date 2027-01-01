@@ -355,6 +355,16 @@ joins by gaining that section. Public roadmap copy carries no dates.
 `testers` block. Each app's Discord thread and GitHub issue come from
 `calls/index.json` in the `626Labs-LLC/testers` repo; a card with no way in
 or no report link fails the render. Promise no reply times there.
+**`/feedback/` is the site's one form** (`feedback` block +
+`assets/feedback.js`). It posts to the dashboard's `api` function
+(`Project-626Labs`, `functions/src/domains/siteFeedback/`), which owns the
+checks, the limits and the on/off switch at `dash.626labs.dev/site-feedback`.
+Its link, `/feedback/?app=<id>&type=<feedback|bug|feature>&v=<version>`, is
+inside shipped apps, so never change its shape or rename a product id without
+keeping the old one working. Products, plugins and games join the app list by
+being in site.json; a `pages` entry names its app in `feedbackApp` (`false`
+drops its "Give feedback" footer link). If what the form sends or how long we
+keep it changes, change `privacy.html#feedback-form` in the same PR.
 The page still needs its line in
 `content/page-archetypes.json` (`product`); five readers parse that file
 directly. Run it BEFORE `render-hub.py`: the sitemap is drawn from the page
