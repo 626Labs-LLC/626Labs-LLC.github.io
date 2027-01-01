@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="release-reviewed" content="estevanhernandez-stack-ed/626labs-terminal@v0.24.0" />
+<meta name="release-reviewed" content="estevanhernandez-stack-ed/626labs-terminal@v0.25.0" />
 <title>Terminal 626 · a Windows terminal for agents and streams · 626Labs</title>
 <meta name="description" content="Terminal 626 is a free, open source Windows terminal for running coding agents. See which tab needs you, read Markdown beside the shell, and go live with private text hidden and Claude Code shown as readable cards." />
 <link rel="canonical" href="https://626labs.dev/terminal-626/" />
@@ -783,7 +783,7 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
     <div class="strip">
       <div>
         <span class="k">Latest</span>
-        <span class="v">v0.24.0</span>
+        <span class="v">v0.25.0</span>
       </div>
       <div>
         <span class="k">Needs</span>
@@ -925,13 +925,13 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
 
     <ul class="stages">
       <li><b>1</b><strong>Run the installer.</strong> <a href="https://github.com/estevanhernandez-stack-ed/626labs-terminal/releases/latest/download/626Labs.Agent-win-Setup.exe">Download Setup</a> from the latest GitHub release. It's signed by 626Labs LLC and needs no admin rights.</li>
-      <li><b>2</b><strong>Open a folder.</strong> In File Explorer, right-click a folder and choose <b>Open in 626 Terminal</b>. Look under <b>App extensions</b> or <b>Show more options</b> if it isn't on the first menu.</li>
+      <li><b>2</b><strong>Open it from the Start menu.</strong> Choose <b>Terminal 626</b>. To start in a folder, right-click the folder in File Explorer and choose <b>Open in 626 Terminal</b>. Look under <b>App extensions</b> or <b>Show more options</b> if it isn't on the first menu.</li>
       <li><b>3</b><strong>Turn on the "needs you" mark.</strong> Add <code>"preferredNotifChannel": "terminal_bell"</code> to your Claude Code user settings, so Claude can tell the tab when it wants you.</li>
     </ul>
 
     <div class="callout">
       <span class="k">It installs two programs</span>
-      <p>Setup also installs the 626 Labs Agent, which sits in the tray, starts when you sign in and keeps both programs updated. The Start menu entry is the Agent's, so open the terminal from a folder. Without a 626Labs dashboard account, the title bar says "Agent not connected" and the terminal works as normal.</p>
+      <p>Setup also installs the 626 Labs Agent, which sits in the tray, starts when you sign in and keeps both programs updated. Each has its own Start menu entry, and the terminal's appears once the Agent has started. Without a 626Labs dashboard account, the title bar says "Agent not connected" and the terminal works as normal.</p>
     </div>
   </section>
 
