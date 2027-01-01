@@ -1906,7 +1906,7 @@
           "ogImage": "/assets/terminal-626/og-terminal-626.png"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/626labs-terminal@v0.24.0"
+          "estevanhernandez-stack-ed/626labs-terminal@v0.25.0"
         ],
         "nav": [
           {
@@ -1936,7 +1936,7 @@
             "strip": [
               {
                 "key": "Latest",
-                "value": "v0.24.0"
+                "value": "v0.25.0"
               },
               {
                 "key": "Needs",
@@ -2132,7 +2132,7 @@
                   },
                   {
                     "n": "2",
-                    "text": "<strong>Open a folder.</strong> In File Explorer, right-click a folder and choose <b>Open in 626 Terminal</b>. Look under <b>App extensions</b> or <b>Show more options</b> if it isn't on the first menu."
+                    "text": "<strong>Open it from the Start menu.</strong> Choose <b>Terminal 626</b>. To start in a folder, right-click the folder in File Explorer and choose <b>Open in 626 Terminal</b>. Look under <b>App extensions</b> or <b>Show more options</b> if it isn't on the first menu."
                   },
                   {
                     "n": "3",
@@ -2143,7 +2143,7 @@
               {
                 "type": "callout",
                 "label": "It installs two programs",
-                "text": "Setup also installs the 626 Labs Agent, which sits in the tray, starts when you sign in and keeps both programs updated. The Start menu entry is the Agent's, so open the terminal from a folder. Without a 626Labs dashboard account, the title bar says \"Agent not connected\" and the terminal works as normal."
+                "text": "Setup also installs the 626 Labs Agent, which sits in the tray, starts when you sign in and keeps both programs updated. Each has its own Start menu entry, and the terminal's appears once the Agent has started. Without a 626Labs dashboard account, the title bar says \"Agent not connected\" and the terminal works as normal."
               }
             ]
           },
