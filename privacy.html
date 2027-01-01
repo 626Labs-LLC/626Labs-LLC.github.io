@@ -160,13 +160,13 @@
   <div class="wrap page-hero-inner">
     <div class="eyebrow">
       <span class="pulse"></span>
-      <span>Legal · Effective 2026-12-31</span>
+      <span>Legal · Effective 2027-01-01</span>
     </div>
     <h1 class="page-title">Privacy <span class="accent">Policy</span></h1>
     <p class="page-meta">
       626Labs LLC <span class="sep">·</span>
       Fort Worth, Texas <span class="sep">·</span>
-      Last updated 2026-12-31
+      Last updated 2027-01-01
     </p>
   </div>
 </header>
@@ -285,7 +285,7 @@
 
     <h2 id="store-apps"><span class="num">05</span>Desktop and Microsoft Store apps</h2>
     <p>
-      626Labs ships desktop apps through the Microsoft Store, GitHub Releases and npm. They share one posture: they run on your device, they require no 626Labs account, they show no advertising, and none of them sends telemetry, analytics, or crash reports to 626Labs. One app, SnapSnip, keeps a diagnostic log that never leaves your machine; its subsection describes that log exactly. Uninstall behavior varies by app and install channel, so each subsection states what uninstall removes and what survives. Every app below answers the same five questions in the same order: what is collected, where data lives, what touches the network, which third parties are involved, and what removal looks like.
+      626Labs ships desktop apps through the Microsoft Store, GitHub Releases and npm. They share one posture: they run on your device, they require no 626Labs account, they show no advertising, and none of them sends telemetry, analytics, or crash reports to 626Labs. One app, Terminal 626, has extra features for people who choose to connect a 626Labs dashboard account; its subsection says what that sends. One app, SnapSnip, keeps a diagnostic log that never leaves your machine; its subsection describes that log exactly. Uninstall behavior varies by app and install channel, so each subsection states what uninstall removes and what survives. Every app below answers the same five questions in the same order: what is collected, where data lives, what touches the network, which third parties are involved, and what removal looks like.
     </p>
 
     <h3 id="privacy-rororo">RoRoRo (ROROROblox)</h3>
@@ -472,6 +472,23 @@
     </p>
     <p>
       <strong>Removal.</strong> Run <code>npm uninstall -g @626labs/code-wrap</code> if you installed it globally (a one-off <code>npx</code> run leaves only npm's own cache). Delete <code>~/.code-wrap/</code> and any events, report or export files you saved elsewhere. Nothing remains on any server, because nothing was sent to one.
+    </p>
+
+    <h3 id="privacy-terminal-626">Terminal 626</h3>
+    <p>
+      <strong>What is collected.</strong> Nothing is sent to 626Labs unless you connect the PC to a 626Labs dashboard account. There is no telemetry, analytics or crash reporting. Setup installs two programs: Terminal 626, and the 626 Labs Agent, which sits in the tray, starts when you sign in to Windows and keeps both up to date.
+    </p>
+    <p>
+      <strong>Where data lives.</strong> On your computer, under <code>%USERPROFILE%\.626labs\</code>: the window's place and size, your open tabs (each tab's folder, shell, name and role, and the Claude Code session ID of a tab with a role), your broadcast settings with the list of names to hide, and your picture folder. While broadcast mode is on, a hook writes Claude Code's messages there with private text already masked, and the Terminal deletes each one as it reads it. If you connect a dashboard account, the PC's key is kept in Windows Credential Manager.
+    </p>
+    <p>
+      <strong>What touches the network.</strong> The Agent asks GitHub for a new release shortly after it starts and every 6 hours after that. Programs you run in a tab make their own connections. If you connect a dashboard account, which is optional and not open to the public right now, the Agent also checks in with 626Labs every few seconds over an outbound connection. That connection carries requests to your PC, such as a command an AI agent proposes, along with your answers and the status of each request. A command's output is sent only for a recipe where you turned that on: its exit code and last 20 lines. "Put the wall up" in the tray menu stops that connection.
+    </p>
+    <p>
+      <strong>Third parties.</strong> GitHub, for updates. With a connected account, Google Cloud hosts the 626Labs service.
+    </p>
+    <p>
+      <strong>Removal.</strong> If you connected an account, open Status from the tray and press Reset enrollment first, which removes the PC's key. Then uninstall 626 Labs Agent from Windows Settings, which removes both programs and the File Explorer entry. Delete <code>%USERPROFILE%\.626labs\</code> to remove your settings, tabs and pictures.
     </p>
 
     <h2><span class="num">06</span>Children's privacy</h2>

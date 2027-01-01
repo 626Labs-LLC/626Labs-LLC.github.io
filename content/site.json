@@ -1866,6 +1866,354 @@
       }
     },
     {
+      "id": "terminal-626",
+      "title": "Terminal 626",
+      "tagline": "Run your agents. Put them on air.",
+      "description": "A Windows terminal for running coding agents and showing them on a stream. Tabs say which session is working and which one needs you. A Markdown panel opens beside the shell. Broadcast mode hides paths, addresses, keys and the names you list before they reach the screen, and the Stage turns a Claude Code session into cards a viewer can read. Free, open source and signed.",
+      "tags": [
+        {
+          "label": "Windows",
+          "tone": "cyan"
+        },
+        {
+          "label": "terminal",
+          "tone": "magenta"
+        },
+        {
+          "label": "streaming",
+          "tone": "cyan"
+        },
+        {
+          "label": "Live",
+          "tone": "live"
+        }
+      ],
+      "status": "live",
+      "repo": "estevanhernandez-stack-ed/626labs-terminal",
+      "npm": null,
+      "install": null,
+      "storeUrl": null,
+      "productPage": "/terminal-626/",
+      "banner": "assets/thumb-terminal-626.png",
+      "meta": "Windows 11 · signed installer · MIT",
+      "screenshots": [],
+      "pageSpec": {
+        "meta": {
+          "title": "Terminal 626 · a Windows terminal for agents and streams · 626Labs",
+          "description": "Terminal 626 is a free, open source Windows terminal for running coding agents. See which tab needs you, read Markdown beside the shell, and go live with private text hidden and Claude Code shown as readable cards.",
+          "ogTitle": "Terminal 626: run your agents, put them on air",
+          "ogDescription": "A free Windows terminal that shows which agent needs you, hides private text on a stream, and turns Claude Code sessions into cards viewers can read.",
+          "ogImage": "/assets/terminal-626/og-terminal-626.png"
+        },
+        "releaseReviewed": [
+          "estevanhernandez-stack-ed/626labs-terminal@v0.24.0"
+        ],
+        "nav": [
+          {
+            "label": "The lab",
+            "href": "/",
+            "hideSm": true
+          },
+          {
+            "label": "Source",
+            "href": "https://github.com/estevanhernandez-stack-ed/626labs-terminal",
+            "hideSm": true
+          },
+          {
+            "label": "Download",
+            "href": "#get-terminal-626",
+            "cta": true
+          }
+        ],
+        "sections": [
+          {
+            "type": "hero",
+            "eyebrow": "Windows 11 · free · open source",
+            "title": "Run your agents.",
+            "titleAccent": "Put them on air.",
+            "dek": "<b>Terminal 626</b> is a Windows terminal built around coding agents. Each tab shows whether its session is working, done or waiting on you. Flip one switch before a stream and it hides private text, then shows your Claude Code sessions as cards a viewer can read.",
+            "fine": "Runs PowerShell 7, Windows PowerShell and Command Prompt. No account needed for anything in the sections below, except where it says so.",
+            "strip": [
+              {
+                "key": "Latest",
+                "value": "v0.24.0"
+              },
+              {
+                "key": "Needs",
+                "value": "Windows 11"
+              },
+              {
+                "key": "License",
+                "value": "MIT"
+              },
+              {
+                "key": "Price",
+                "value": "Free"
+              }
+            ],
+            "get": {
+              "id": "get-terminal-626",
+              "label": "Get Terminal 626",
+              "links": [
+                {
+                  "label": "Download for Windows",
+                  "href": "https://github.com/estevanhernandez-stack-ed/626labs-terminal/releases/latest/download/626Labs.Agent-win-Setup.exe",
+                  "primary": true,
+                  "track": "terminal-626-download"
+                },
+                {
+                  "label": "Source on GitHub",
+                  "href": "https://github.com/estevanhernandez-stack-ed/626labs-terminal"
+                }
+              ]
+            }
+          },
+          {
+            "type": "section",
+            "blocks": [
+              {
+                "type": "showcase",
+                "wide": true,
+                "src": "/assets/terminal-626/stage.png",
+                "alt": "Terminal 626 on air: a WORKING badge with a clock, a row of shapes for the agent's tool calls, a release meter at 3 of 5, and two message cards, one from Builder and one from Host"
+              },
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "The Stage, on air. This is the real app playing a sample session. The project and the messages are made up."
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "eyebrow": "Every day",
+            "heading": "Know which tab needs you",
+            "blocks": [
+              {
+                "type": "features",
+                "columns": 3,
+                "items": [
+                  {
+                    "key": "TAB MARKS",
+                    "title": "Working, asking, done",
+                    "body": "A pulsing dot means the session is working. A magenta dot and bold text mean it wants an answer. A teal ring means it finished. If the window is behind another one, its taskbar button flashes once. No sounds."
+                  },
+                  {
+                    "key": "MARKDOWN",
+                    "title": "Read the plan beside the shell",
+                    "body": "Ctrl+click a Markdown path, or type <code>mdv plan.md</code>. It opens in a panel with tables and Mermaid diagrams, reloads when the file changes, and lets you edit and save."
+                  },
+                  {
+                    "key": "QUOTE TO TAB",
+                    "title": "Answer with the exact lines",
+                    "body": "Select text in the panel, add a comment, and send it to the tab's prompt. It never presses Enter for you."
+                  },
+                  {
+                    "key": "PASTE AND DROP",
+                    "title": "Screenshots and files",
+                    "body": "Ctrl+V gives Claude Code the screenshot on your clipboard. Drop a file on the window and its path lands in the tab, quoted when it needs to be."
+                  },
+                  {
+                    "key": "WINDOWS",
+                    "title": "Pull a tab out",
+                    "body": "Drag a tab out to its own window, or into another one. The shell keeps running and its text comes along. Up to 8 windows."
+                  },
+                  {
+                    "key": "RESTART",
+                    "title": "Your tabs come back",
+                    "body": "After an update, a crash or a close, up to 8 tabs from your first window reopen in the folders they started in, with the names you gave them."
+                  }
+                ]
+              },
+              {
+                "type": "gallery",
+                "items": [],
+                "wide": {
+                  "src": "/assets/terminal-626/markdown-panel.png",
+                  "alt": "Three tabs, one marked as asking for attention. The shell shows a git log and a passing test run; the panel beside it shows a release plan with a table and a flow diagram",
+                  "caption": "A plan open beside the shell, with the alerts tab asking for you"
+                }
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "id": "broadcast",
+            "eyebrow": "Broadcast mode",
+            "heading": "Hide it before it's drawn",
+            "blocks": [
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "Press <b>Ctrl+Shift+B</b> before you go live. From then on, every tab hides file paths, web and email addresses, IP addresses, long numbers and anything shaped like a key. Add names to a list and they show as dots, or as words you choose. If the filter fails, the output stays off the screen."
+                ]
+              },
+              {
+                "type": "gallery",
+                "items": [],
+                "wide": {
+                  "src": "/assets/terminal-626/broadcast-mask.png",
+                  "alt": "A tab on air marked NEEDS A HUMAN: the client, file path, server, dashboard address and API key are rows of dots, a real name reads Host, and the deploy question is still readable",
+                  "caption": "Made-up details, really masked. The name on the list shows as Host, and the question still reads"
+                }
+              },
+              {
+                "type": "callout",
+                "label": "Before you go live",
+                "text": "The list of names starts empty, so add yours first. Text already on the screen stays as it was, so clear the tab. A full-screen program can draw a word in pieces, and a name from your list can slip through that way. Do a test run and watch the picture your viewers get."
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "id": "stage",
+            "eyebrow": "The Stage",
+            "heading": "A session people can follow",
+            "blocks": [
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "Raw terminal text is hard to watch. On air, the Stage covers the tab with large cards: what the agent just said, what kind of work it's doing, and one word for where things stand. Working, waiting, done, or needs a human."
+                ]
+              },
+              {
+                "type": "features",
+                "columns": 3,
+                "items": [
+                  {
+                    "key": "ROLES",
+                    "title": "Give each tab a part",
+                    "body": "Make a tab the Host, the Driver or the Builder. Tabs with a role share one Stage, each with its own color and shape. One Host tab can speak for two named hosts."
+                  },
+                  {
+                    "key": "FIGURES",
+                    "title": "Charts from a single line",
+                    "body": "A Host writes <code>[meter: Release 3 of 5]</code> and the Stage draws it. Bars and big counts work the same way, and so do pictures from a folder you fill."
+                  },
+                  {
+                    "key": "YOUR LOOK",
+                    "title": "Your colors, your break screen",
+                    "body": "Set the Stage's colors, your hosts' names and faces, and the picture and words for Stand by. They live in one settings file and a pictures folder."
+                  }
+                ]
+              },
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "n": "1",
+                    "text": "<strong>Go on air.</strong> Press <b>Ctrl+Shift+B</b>, then open a new PowerShell tab."
+                  },
+                  {
+                    "n": "2",
+                    "text": "<strong>Give it a role.</strong> Shift+right-click in the tab, then pick <b>Role</b>."
+                  },
+                  {
+                    "n": "3",
+                    "text": "<strong>Start Claude Code.</strong> Type <code>claude</code>. Its next message shows up as a card. Press a key or click in the tab any time, and the Stage steps aside so you can work."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "id": "install",
+            "eyebrow": "Install",
+            "heading": "Up and running",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "n": "1",
+                    "text": "<strong>Run the installer.</strong> <a href=\"https://github.com/estevanhernandez-stack-ed/626labs-terminal/releases/latest/download/626Labs.Agent-win-Setup.exe\">Download Setup</a> from the latest GitHub release. It's signed by 626Labs LLC and needs no admin rights."
+                  },
+                  {
+                    "n": "2",
+                    "text": "<strong>Open a folder.</strong> In File Explorer, right-click a folder and choose <b>Open in 626 Terminal</b>. Look under <b>App extensions</b> or <b>Show more options</b> if it isn't on the first menu."
+                  },
+                  {
+                    "n": "3",
+                    "text": "<strong>Turn on the \"needs you\" mark.</strong> Add <code>\"preferredNotifChannel\": \"terminal_bell\"</code> to your Claude Code user settings, so Claude can tell the tab when it wants you."
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "label": "It installs two programs",
+                "text": "Setup also installs the 626 Labs Agent, which sits in the tray, starts when you sign in and keeps both programs updated. The Start menu entry is the Agent's, so open the terminal from a folder. Without a 626Labs dashboard account, the title bar says \"Agent not connected\" and the terminal works as normal."
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "eyebrow": "The fine print",
+            "heading": "What it does with your data",
+            "blocks": [
+              {
+                "type": "trust",
+                "rows": [
+                  {
+                    "label": "Local",
+                    "title": "Your shells stay on your PC",
+                    "body": "No telemetry and no open network port. Settings, tabs and pictures live in <code>.626labs</code> in your user folder."
+                  },
+                  {
+                    "label": "Updates",
+                    "title": "It checks GitHub",
+                    "body": "The Agent looks for a new release soon after it starts, then every 6 hours. An update closes every Terminal window, so install it while you're off air."
+                  },
+                  {
+                    "label": "Account",
+                    "title": "Lab features are opt-in",
+                    "body": "With a 626Labs dashboard account, an AI agent can ask to run a command on your PC, and it runs only after you approve it. Dashboard accounts aren't open to the public right now. Until you connect one, the Agent sends the Lab nothing."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "eyebrow": "Straight answers",
+            "heading": "What it doesn't do yet",
+            "blocks": [
+              {
+                "type": "lead",
+                "paragraphs": [
+                  "Terminal 626 is young and changes often. There are no split panes, no search in the scrollback, and no choice of font, size or color theme for the shell itself. The Stage reads Claude Code sessions only. There's no Mac download: the code builds on a Mac, but nothing there is signed yet."
+                ]
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "blocks": [
+              {
+                "type": "cta",
+                "text": "Trying it on a stream, or found something broken? Tell us in the 626Labs Discord.",
+                "label": "Join the Discord",
+                "href": "@community.discordInvite",
+                "external": true,
+                "track": "discord-join"
+              }
+            ]
+          }
+        ],
+        "footer": {
+          "label": "626Labs · Terminal 626",
+          "disclaimer": "\"Claude\" and \"Claude Code\" are trademarks of Anthropic PBC, and \"Windows\" and \"PowerShell\" are trademarks of Microsoft, used here to name what Terminal 626 works with. Terminal 626 is not affiliated with or endorsed by either.",
+          "links": [
+            {
+              "label": "Privacy",
+              "href": "/privacy.html#privacy-terminal-626"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "celestia-3",
       "title": "Celestia 3",
       "tagline": "NASA-grade astrology AI.",
