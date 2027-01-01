@@ -5,9 +5,18 @@
    the 2nd; a write-once archive month would then have failed January too.
 2. theme-watchdog.yml must fire AFTER the 1st, re-dispatch the rotation, and
    never commit.
+
+Also pins the second-run guard: tools/rotation-start and the late cron both
+start rotate-theme.yml, so a run that finds this month already rotated must
+end without an issue, a rotation or a commit.
 """
+import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 WF = Path(__file__).resolve().parent.parent / ".github" / "workflows"
@@ -55,3 +64,40 @@ def test_watchdog_runs_after_the_first_and_can_dispatch():
     assert data["permissions"].get("contents") in (None, "read")
     assert "gh workflow run rotate-theme.yml" in text
     assert "git push" not in text
+
+
+@pytest.mark.parametrize("queue, archived, expected", [
+    (["next"], False, "false"),
+    ([], False, "true"),
+    (["next"], True, "rotated"),
+    ([], True, "rotated"),
+])
+def test_registry_step_detects_a_finished_rotation(tmp_path, queue, archived, expected):
+    """Runs the step's own Python, so the workflow text is what gets tested."""
+    _, data, _ = _load("rotate-theme.yml")
+    step = next(s for s in data["jobs"]["rotate"]["steps"] if s.get("id") == "queue")
+    assert "steps.month.outputs.archive_month" in step["env"]["ARCHIVE"]
+    code = step["run"].split("<<'PY'", 1)[1].split("\n", 1)[1].rsplit("PY", 1)[0]
+    (tmp_path / "content").mkdir()
+    (tmp_path / "content" / "themes.json").write_text(
+        json.dumps({"active": "now", "queue": queue}), encoding="utf-8")
+    archive = tmp_path / "themes" / "archive" / "2027-01" / "index.html"
+    if archived:
+        archive.parent.mkdir(parents=True)
+        archive.write_text("x", encoding="utf-8")
+    out = subprocess.run(
+        [sys.executable, "-c", code], cwd=tmp_path, check=True, text=True,
+        capture_output=True,
+        env={**os.environ, "ARCHIVE": "themes/archive/2027-01/index.html"}).stdout
+    assert f"empty={expected}\n" in out
+
+
+def test_every_step_after_the_registry_is_skipped_when_already_rotated():
+    """A step with no `empty` condition would still run on a second run."""
+    _, data, _ = _load("rotate-theme.yml")
+    steps = data["jobs"]["rotate"]["steps"]
+    after = steps[next(i for i, s in enumerate(steps) if s.get("id") == "queue") + 1:]
+    assert after
+    for step in after:
+        cond = step.get("if", "")
+        assert "steps.queue.outputs.empty ==" in cond or cond.startswith("failure()"), step["name"]

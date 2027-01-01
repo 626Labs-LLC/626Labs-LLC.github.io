@@ -79,12 +79,26 @@ jobs:
 
       - name: Read the registry
         id: queue
+        # `empty` has three values. "rotated" means this month's rotation is
+        # already on main (its archive exists), so every step below is skipped
+        # and the run ends green. Two things start this workflow on the 1st:
+        # tools/rotation-start on Este's PC, and the cron above, hours late.
+        # Without this, the second one files a false "queue is empty" issue,
+        # or trips freeze()'s write-once check and files a false "rotation
+        # failed" one. A dry run rehearses the NEXT 1st, whose archive can't
+        # exist yet, so it never lands here.
+        env:
+          ARCHIVE: themes/archive/${{ steps.month.outputs.archive_month }}/index.html
         run: |
           set -euo pipefail
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
+          import os
           reg = json.loads(open("content/themes.json", encoding="utf-8").read())
-          print("empty=true" if not reg.get("queue") else "empty=false")
+          if os.path.exists(os.environ["ARCHIVE"]):
+              print("empty=rotated")
+          else:
+              print("empty=true" if not reg.get("queue") else "empty=false")
           # The theme that's still active RIGHT NOW, before rotation touches
           # the registry — capture_theme_screenshot(outgoing, ...) below
           # needs this slug explicitly; reading it fresh here (rather than
@@ -92,6 +106,10 @@ jobs:
           # order never depends on rotation order.
           print(f"outgoing={reg.get('active', '')}")
           PY
+
+      - name: Already rotated this month
+        if: steps.queue.outputs.empty == 'rotated'
+        run: echo "::notice::This month's rotation is already on main. Nothing to do."
 
       - name: 'Dry run: report empty queue (no issue filed)'
         if: steps.queue.outputs.empty == 'true' && inputs.dry_run == true
