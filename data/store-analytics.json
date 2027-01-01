@@ -1,17 +1,10 @@
 {
- "fetchedAt": "2026-12-31T14:56:46.333Z",
+ "fetchedAt": "2027-01-01T15:25:55.817Z",
  "windowDays": 30,
  "apps": {
   "9NMJCS390KWB": {
    "name": "RoRoRo",
    "usageDaily": {
-    "2026-12-01": {
-     "dailyActiveUsers": 462,
-     "dailyActiveDevices": 455,
-     "dailyNewUsers": 56,
-     "dailySessionCount": 938,
-     "engagementDurationMinutes": 1071.4
-    },
     "2026-12-02": {
      "dailyActiveUsers": 440,
      "dailyActiveDevices": 436,
@@ -214,12 +207,16 @@
      "dailyNewUsers": 131,
      "dailySessionCount": 2113,
      "engagementDurationMinutes": 2467.9
+    },
+    "2026-12-31": {
+     "dailyActiveUsers": 969,
+     "dailyActiveDevices": 949,
+     "dailyNewUsers": 120,
+     "dailySessionCount": 2170,
+     "engagementDurationMinutes": 2836.2
     }
    },
    "installsDaily": {
-    "2026-12-01": {
-     "successfulInstallCount": 117
-    },
     "2026-12-02": {
      "successfulInstallCount": 90
     },
@@ -309,9 +306,6 @@
     }
    },
    "acquisitionsDaily": {
-    "2026-12-01": {
-     "acquisitionQuantity": 52
-    },
     "2026-12-02": {
      "acquisitionQuantity": 51
     },
@@ -397,10 +391,13 @@
      "acquisitionQuantity": 142
     },
     "2026-12-30": {
-     "acquisitionQuantity": 5
+     "acquisitionQuantity": 133
     },
     "2026-12-31": {
-     "acquisitionQuantity": 69
+     "acquisitionQuantity": 2
+    },
+    "2027-01-01": {
+     "acquisitionQuantity": 59
     }
    },
    "installsByMarket": {
@@ -567,7 +564,7 @@
    },
    "campaignsWindow": {
     "site-product": {
-     "clicks": 56,
+     "clicks": 54,
      "conversions": 28
     },
     "github-readme": {
@@ -1305,33 +1302,26 @@
      "deviceCount": 5
     },
     {
-     "failureName": "APPLICATION_HANG_ENDTASK_HungThreadIsIdle_cfffffff_626LabsLLC.RoRoRoBlox_ROROROblox!unknown_error_in_application",
-     "failureHash": "bac8dbe3-eb0a-9cb0-8e8e-7158ff79b9bb",
-     "eventCount": 2,
-     "deviceCount": 2
-    },
-    {
      "failureName": "ACCESS_VIOLATION_c0000005_hostpolicy.dll!coreclr_t::create",
      "failureHash": "c89e29b7-4695-9130-229b-6972fd043d66",
+     "eventCount": 1,
+     "deviceCount": 1
+    },
+    {
+     "failureName": "APPLICATION_HANG_ENDTASK_HungThreadIsIdle_cfffffff_626LabsLLC.RoRoRoBlox_ROROROblox!unknown_error_in_application",
+     "failureHash": "bac8dbe3-eb0a-9cb0-8e8e-7158ff79b9bb",
      "eventCount": 1,
      "deviceCount": 1
     }
    ],
    "unclassifiedHits": {
-    "eventCount": 1001,
-    "deviceCount": 764
+    "eventCount": 1022,
+    "deviceCount": 782
    }
   },
   "9N53V6RRJK95": {
    "name": "626 Mod Launcher",
    "usageDaily": {
-    "2026-12-01": {
-     "dailyActiveUsers": 7,
-     "dailyActiveDevices": 7,
-     "dailyNewUsers": 5,
-     "dailySessionCount": 15,
-     "engagementDurationMinutes": 7.2
-    },
     "2026-12-02": {
      "dailyActiveUsers": 2,
      "dailyActiveDevices": 2,
@@ -1485,12 +1475,16 @@
      "dailyNewUsers": 1,
      "dailySessionCount": 6,
      "engagementDurationMinutes": 8.7
+    },
+    "2026-12-31": {
+     "dailyActiveUsers": 3,
+     "dailyActiveDevices": 3,
+     "dailyNewUsers": 2,
+     "dailySessionCount": 7,
+     "engagementDurationMinutes": 5.2
     }
    },
    "installsDaily": {
-    "2026-12-01": {
-     "successfulInstallCount": 7
-    },
     "2026-12-02": {
      "successfulInstallCount": 4
     },
@@ -1574,9 +1568,6 @@
     }
    },
    "acquisitionsDaily": {
-    "2026-12-01": {
-     "acquisitionQuantity": 3
-    },
     "2026-12-02": {
      "acquisitionQuantity": 3
     },
@@ -1652,8 +1643,11 @@
     "2026-12-29": {
      "acquisitionQuantity": 6
     },
-    "2026-12-31": {
-     "acquisitionQuantity": 2
+    "2026-12-30": {
+     "acquisitionQuantity": 1
+    },
+    "2027-01-01": {
+     "acquisitionQuantity": 4
     }
    },
    "installsByMarket": {
@@ -1822,13 +1816,6 @@
   "9PKKLK6R5WFL": {
    "name": "Right Click to PNG",
    "usageDaily": {
-    "2026-12-01": {
-     "dailyActiveUsers": 1,
-     "dailyActiveDevices": 1,
-     "dailyNewUsers": 1,
-     "dailySessionCount": 1,
-     "engagementDurationMinutes": 0.2
-    },
     "2026-12-05": {
      "dailyActiveUsers": 1,
      "dailyActiveDevices": 1,
@@ -1898,12 +1885,16 @@
      "dailyNewUsers": 1,
      "dailySessionCount": 1,
      "engagementDurationMinutes": 0.2
+    },
+    "2026-12-31": {
+     "dailyActiveUsers": 1,
+     "dailyActiveDevices": 1,
+     "dailyNewUsers": 0,
+     "dailySessionCount": 1,
+     "engagementDurationMinutes": 1.3
     }
    },
    "installsDaily": {
-    "2026-12-01": {
-     "successfulInstallCount": 5
-    },
     "2026-12-03": {
      "successfulInstallCount": 1
     },
@@ -1951,9 +1942,6 @@
     }
    },
    "acquisitionsDaily": {
-    "2026-12-01": {
-     "acquisitionQuantity": 2
-    },
     "2026-12-12": {
      "acquisitionQuantity": 1
     },
@@ -2037,13 +2025,6 @@
   "9MV9G4XFJ8S0": {
    "name": "RBX15 Classic Shirt and Pants Maker",
    "usageDaily": {
-    "2026-12-01": {
-     "dailyActiveUsers": 4,
-     "dailyActiveDevices": 4,
-     "dailyNewUsers": 2,
-     "dailySessionCount": 9,
-     "engagementDurationMinutes": 93.8
-    },
     "2026-12-02": {
      "dailyActiveUsers": 6,
      "dailyActiveDevices": 6,
@@ -2246,12 +2227,16 @@
      "dailyNewUsers": 4,
      "dailySessionCount": 51,
      "engagementDurationMinutes": 201.1
+    },
+    "2026-12-31": {
+     "dailyActiveUsers": 9,
+     "dailyActiveDevices": 9,
+     "dailyNewUsers": 5,
+     "dailySessionCount": 15,
+     "engagementDurationMinutes": 78.7
     }
    },
    "installsDaily": {
-    "2026-12-01": {
-     "successfulInstallCount": 4
-    },
     "2026-12-02": {
      "successfulInstallCount": 4
     },
@@ -2341,9 +2326,6 @@
     }
    },
    "acquisitionsDaily": {
-    "2026-12-01": {
-     "acquisitionQuantity": 4
-    },
     "2026-12-02": {
      "acquisitionQuantity": 3
     },
@@ -2422,8 +2404,8 @@
     "2026-12-29": {
      "acquisitionQuantity": 3
     },
-    "2026-12-31": {
-     "acquisitionQuantity": 2
+    "2026-12-30": {
+     "acquisitionQuantity": 7
     }
    },
    "installsByMarket": {
@@ -2581,13 +2563,6 @@
   "9NH3NK2RGCF5": {
    "name": "Sanduhr für Claude",
    "usageDaily": {
-    "2026-12-01": {
-     "dailyActiveUsers": 1,
-     "dailyActiveDevices": 1,
-     "dailyNewUsers": 0,
-     "dailySessionCount": 1,
-     "engagementDurationMinutes": 0.4
-    },
     "2026-12-03": {
      "dailyActiveUsers": 2,
      "dailyActiveDevices": 2,
