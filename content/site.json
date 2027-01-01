@@ -182,7 +182,7 @@
           "ogImage": "/assets/video/rororo/rororo-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/ROROROblox@v1.45.0.0"
+          "estevanhernandez-stack-ed/ROROROblox@v1.47.0.0"
         ],
         "clickTrack": {
           "prefix": "rororo-click/",
@@ -235,7 +235,7 @@
               },
               {
                 "key": "Latest · Windows",
-                "value": "v1.40",
+                "value": "v1.47",
                 "id": "win-latest"
               },
               {
@@ -361,7 +361,7 @@
                   {
                     "key": "01 · MULTI-INSTANCE",
                     "title": "One-click multi-instance",
-                    "body": "A tray toggle holds the Roblox singleton lock so multiple Roblox instances run side by side. The official client, unmodified — no injection, no DevTools, no registry edits. The tray ring reads at a glance: cyan on, slate off, magenta error."
+                    "body": "A tray toggle holds the Roblox singleton lock so multiple Roblox instances run side by side. The official client, unmodified — no injection, no DevTools, no registry edits. The tray ring reads at a glance: cyan on, slate off, magenta error. Since 1.47 on Windows, if a game is open and only one Roblox window can run, RoRoRo warns you before a launch takes that game over. It says why, and can close Roblox or turn multi-instance back on for you."
                   },
                   {
                     "key": "02 · VAULT",
@@ -401,7 +401,7 @@
                   {
                     "key": "09 · STREAMER MODE",
                     "title": "Stream without leaking your alts",
-                    "body": "One flip disguises the whole roster — stand-in names and hand-drawn avatars across every row, banner, modal, and Roblox window title. Private-server links hide behind a reveal-only pill. Disguises persist across restarts."
+                    "body": "One flip disguises the whole roster — stand-in names and hand-drawn avatars across every row, banner, modal, and Roblox window title. Private-server links hide behind a reveal-only pill. Disguises persist across restarts. Since 1.47, turning it on also hides names that were already on screen."
                   },
                   {
                     "key": "10 · FPS LIMITER",
@@ -426,7 +426,7 @@
                   {
                     "key": "14 · ALERTS",
                     "title": "Alerts wherever you are",
-                    "body": "Route any alert to the desktop, a Discord webhook you create, or your phone through Pushover or ntfy — in any mix per alert. Drops, memory warnings, recycle completions, and an every-two-hours all-good mark while your accounts run, so silence itself becomes the warning. You set how often each alert may repeat, and whether it sounds like the RoRoRo chime, the Windows default or nothing."
+                    "body": "Route any alert to the desktop, a Discord webhook you create, or your phone through Pushover or ntfy — in any mix per alert. Drops, memory warnings, recycle completions, and an every-two-hours all-good mark while your accounts run, so silence itself becomes the warning. Since 1.46, drops and human checks reach your desktop without any setup, unless you've chosen otherwise. You set how often each alert may repeat, and whether it sounds like the RoRoRo chime, the Windows default or nothing."
                   },
                   {
                     "key": "15 · HISTORY",
@@ -650,7 +650,7 @@
               {
                 "type": "panel",
                 "paragraphs": [
-                  "A plugin is a <b>separate, signed Windows app</b> — its own process, never loaded into RoRoRo. It connects over a per-user named pipe, declares every capability it wants up front, and shows you a <b>consent sheet</b> before it gets any of them. You install one by pasting a GitHub release URL into <b>RoRoRo → Plugins</b>; RoRoRo verifies the SHA-256 before it unpacks anything. A plugin crash can't take RoRoRo down — the wall is intentional, and it is what keeps RoRoRo itself eligible for the Microsoft Store. Since 1.35 the Plugins page says why a plugin stopped, and offers Restart only when restarting can help."
+                  "A plugin is a <b>separate, signed Windows app</b> — its own process, never loaded into RoRoRo. It connects over a per-user named pipe, declares every capability it wants up front, and shows you a <b>consent sheet</b> before it gets any of them. You install one by pasting a GitHub release URL into <b>RoRoRo → Plugins</b>; RoRoRo asks for your consent before it downloads the plugin, and verifies the SHA-256 before it unpacks anything. A plugin crash can't take RoRoRo down — the wall is intentional, and it is what keeps RoRoRo itself eligible for the Microsoft Store. Since 1.35 the Plugins page says why a plugin stopped, and offers Restart only when restarting can help."
                 ]
               },
               {
@@ -701,8 +701,8 @@
                     "steps": [
                       "Open <b>Plugins</b> from RoRoRo's main-window nav, or from the tray menu.",
                       "Paste the plugin's <b>GitHub release directory URL</b> into Install — the parent path that holds its <code>manifest.json</code>, <code>manifest.sha256</code>, and <code>plugin.zip</code>.",
-                      "RoRoRo fetches the manifest and <b>verifies the SHA-256</b> of the download against it — and refuses to extract on any mismatch.",
-                      "Review the <b>consent sheet</b>. Every capability the plugin declared is itemized; toggle each one before it gets access.",
+                      "RoRoRo reads the manifest and shows the <b>consent sheet</b>. Every capability the plugin declared is itemized; toggle each one before it gets access.",
+                      "Click <b>Install</b>. Only then does RoRoRo download the plugin. It <b>verifies the SHA-256</b> against the manifest and refuses to extract on any mismatch.",
                       "<b>Start it from Plugins.</b> A new plugin is not set to start with RoRoRo, so click <b>Launch</b> on its row."
                     ]
                   },
@@ -5045,7 +5045,7 @@
                       "Direct-download builds (v1.9+): open <b>Plugins</b> — the marketplace is built in. Pick a plugin, click <b>Install</b>, done.",
                       "With <b>Ur Plug</b> installed (RoRoRo 1.45+): pick a plugin from its list inside RoRoRo, on any edition that installs plugins by link. Ur Plug only asks. RoRoRo does the install.",
                       "On an older build, or to install anything by hand: click <b>Copy install URL</b> on a card here, then paste it into <b>Plugins → Install</b>.",
-                      "RoRoRo fetches the manifest and <b>verifies the SHA-256</b> before unpacking anything, then shows a <b>consent sheet</b> — every capability the plugin wants, itemized, each one yours to allow.",
+                      "RoRoRo reads the manifest and shows a <b>consent sheet</b>: every capability the plugin wants, itemized, each one yours to allow. It downloads the plugin only after you click <b>Install</b>, and <b>verifies the SHA-256</b> before unpacking anything.",
                       "<b>Start it from Plugins.</b> A new plugin is not set to start with RoRoRo, so click <b>Launch</b> on its row.",
                       "<b>Updates (1.45+):</b> about once a day, RoRoRo checks each plugin installed from a link for a newer version. An update shows its consent sheet before anything downloads. Capabilities you granted before arrive ticked, and new ones arrive unticked. One Settings switch, <b>Check installed plugins for updates</b>, turns it off."
                     ]
