@@ -51,52 +51,41 @@
 
   <style>
     /* ============================================================
-       Theme: solstice-countdown — product archetype, ELEMENT DRESS.
+       Theme: veil - product archetype, ELEMENT DRESS.
 
-       One product per page, on paper, with the brand as the ground at the
-       top. The masthead and the hero sit on ONE flat field of the brand
-       cyan (--sc-cyan) that runs full-bleed; the rest of the page reads on
-       white. That field is the page's one accent moment. The home shell
-       paints the same cyan as a sweep that fades to paper; a product page
-       is one screen tall at the top and has no room for the fade, so it
-       takes the sweep's second stop flat and stops.
+       One product per page on the ink-dark base. The masthead and the hero
+       open on --vl-field: the aurora held still, three soft masses of cyan,
+       magenta and violet over #05070F. The home shell's field moves; a product
+       page's does not. Below the hero the page reads on --bg-0.
 
-       ONE FACE. Archivo: the expanded black (font-stretch 125%, weight
-       900) on every head, the normal width at 400/500/700 for every line
-       of text. JetBrains Mono for code only: the install commands, the
-       slash commands, the terminal. No tracked uppercase eyebrows, no mono
-       folios, no mono small data. Section labels are plain 17px weight
-       500 sentence case, set on the heavy rule.
+       TWO FACES. Bricolage Grotesque, bold, on every head; Inter at
+       400/500/700 for every line of text. JetBrains Mono for code only: the
+       install commands, the slash commands, the terminal. Section labels are
+       plain 17px weight 500 sentence case, set on the heavy rule.
 
-       FLAT AND MATTE. No border-radius anywhere (the --r-* scale is zero),
-       no fills on cards, no glow, no texture, no gradient field: the
-       printer's color bar, the halftone screen, the pale mat, the grain
-       and the reversed folio tabs of the slate dress are all gone. Rows
-       are separated by hairlines (--sc-hair), section labels and the
-       footer sit on the heavy rule (--sc-heavy, 2px ink). Links are ink,
-       underlined; hover thickens the underline. Every call to action is a
-       link in that dress: the gradient-underline door is gone.
+       Rows are separated by hairlines (--vl-hair); section labels and the
+       footer sit on the heavy rule (--vl-heavy). Links are ink, underlined;
+       hover thickens the underline. Every call to action is a link in that
+       dress.
 
-       WHERE EACH INK MAY SIT. On the cyan field: --sc-ink and --sc-ink-2
-       only (9.39:1, 6.87:1); --sc-ink-3 is 3.05:1 there and the accent
-       inks are worse, so the hero's Validated tag, which slate set in
-       --ok, is --sc-ink here. On the screens (the terminal, the marks, the
-       listing thumbs): --sc-screen-ink, --sc-band-ink-2, --ink-0. On the
-       band (the brain section's callout; the thesis pull quote on
-       /plugins/), the one magenta surface on any page: --sc-band-ink and
-       --sc-band-ink-2. On paper: the whole ramp, plus --ok, --magenta and
-       --cyan as plain-text status inks.
+       WHERE EACH INK MAY SIT. On the wash (graded as --vl-wash-worst
+       #3D3765) and on the base, the whole ramp clears AA: --vl-ink 10.11,
+       --vl-ink-2 8.00, --vl-ink-3 6.52, --vl-ink-muted 5.39 on the wash. On
+       the screens (the terminal, the marks, the listing thumbs):
+       --vl-screen-ink, --vl-band-ink-2, --ink-0. On the band: --vl-band-ink
+       and --vl-band-ink-2. --ok, --magenta and --cyan are plain-text status
+       inks anywhere.
 
        The dress only. Its token vocabulary lives beside it in
        archetypes/product-tokens.css, which render-plugin-pages.py
        concatenates AFTER this file before inlining the pair into the 15
        generated product pages. After, not before, because the @import
        below has to stay the first rule in the combined sheet or the
-       browser drops it and the whole type stack falls back. Every --sc-*,
+       browser drops it and the whole type stack falls back. Every --vl-*,
        --fg-*, --bg-* and --font-* name this file reads resolves inside
-       that {product.css + product-tokens.css} group. --sc-hair and
-       --sc-heavy are BORDER SHORTHANDS, spent on border-* only; the color
-       is --sc-hair-color.
+       that {product.css + product-tokens.css} group. --vl-hair and
+       --vl-heavy are BORDER SHORTHANDS, spent on border-* only; the color
+       is --vl-hair-color.
 
        This file is deliberately NOT what the hand-authored product pages
        (conundrum.html, rororo.html, rororo-plugins.html,
@@ -121,11 +110,11 @@
          every shared name, so these are byte-for-byte the token file's
          values. Everything else the dress reads it reads from the token
          file and does not restate. */
-      --sc-ink:         #F1F5F9;
-      --sc-cyan:        #17D4FA;
-      --sc-band:        #1B1B26;
-      --sc-screen:      #060B16;
-      --sc-screen-ink:  #17D4FA;
+      --vl-ink:         #F4F7FB;
+      --vl-cyan:        #17D4FA;
+      --vl-band:        #0B0F1E;
+      --vl-screen:      #060B16;
+      --vl-screen-ink:  #17D4FA;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -133,8 +122,8 @@
     html, body { margin: 0; padding: 0; }
     body {
       background: var(--bg-0);
-      color: var(--sc-ink);
-      font-family: var(--sc-face);
+      color: var(--vl-ink);
+      font-family: var(--vl-face);
       font-size: 17px;
       line-height: 1.5;
       position: relative;
@@ -147,22 +136,22 @@
     p { margin: 0; }
     img, svg { max-width: 100%; }
     a {
-      color: var(--sc-ink);
+      color: var(--vl-ink);
       text-decoration: underline;
-      text-decoration-thickness: var(--sc-underline);
+      text-decoration-thickness: var(--vl-underline);
       text-underline-offset: .14em;
     }
-    a:hover, a:focus-visible { color: var(--sc-ink); text-decoration-thickness: var(--sc-underline-hover); }
-    a:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 3px; }
+    a:hover, a:focus-visible { color: var(--vl-ink); text-decoration-thickness: var(--vl-underline-hover); }
+    a:focus-visible { outline: 2px solid var(--vl-ink); outline-offset: 3px; }
 
     /* The skip link is a screen: navy, the caption in brand cyan. */
     .skip-link {
       position: absolute; left: -9999px; top: 8px; z-index: 200;
-      background: var(--sc-screen); color: var(--sc-screen-ink);
+      background: var(--vl-screen); color: var(--vl-screen-ink);
       padding: 8px 12px;
-      font-family: var(--sc-face); font-size: 15px; font-weight: 500;
+      font-family: var(--vl-face); font-size: 15px; font-weight: 500;
     }
-    .skip-link:focus { left: 8px; color: var(--sc-screen-ink); outline: 2px solid var(--sc-ink); outline-offset: 2px; }
+    .skip-link:focus { left: 8px; color: var(--vl-screen-ink); outline: 2px solid var(--vl-ink); outline-offset: 2px; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -173,25 +162,25 @@
       }
     }
 
-    .container { max-width: var(--sc-page); margin: 0 auto; padding: 0 var(--sc-gutter); min-width: 0; }
+    .container { max-width: var(--vl-page); margin: 0 auto; padding: 0 var(--vl-gutter); min-width: 0; }
 
     /* Section label: plain text, sentence case, weight 500. Not tracked,
        not uppercase, not mono. */
     .eyebrow {
-      font-family: var(--sc-face);
+      font-family: var(--vl-face);
       font-size: 17px;
       font-weight: 500;
       line-height: 1.35;
-      color: var(--sc-ink-2);
+      color: var(--vl-ink-2);
     }
 
-    /* Heads: the expanded black cut. */
+    /* Heads: Bricolage Grotesque, bold. */
     h1, h2, h3 {
       font-family: var(--font-display);
-      font-stretch: var(--sc-display-stretch);
-      font-weight: var(--sc-display-weight);
+      font-stretch: var(--vl-display-stretch);
+      font-weight: var(--vl-display-weight);
       letter-spacing: -0.015em;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
       margin: 0;
     }
     h1 {
@@ -216,14 +205,14 @@
       border: 0;
       border-radius: 0;
       background: transparent;
-      font-family: var(--sc-face);
+      font-family: var(--vl-face);
       font-size: 17px;
       font-weight: 500;
       line-height: 1.4;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
       cursor: pointer;
       text-decoration: underline;
-      text-decoration-thickness: var(--sc-underline);
+      text-decoration-thickness: var(--vl-underline);
       text-underline-offset: .14em;
     }
     .btn-primary,
@@ -232,26 +221,26 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: var(--sc-face);
+      font-family: var(--vl-face);
       font-size: 17px;
       font-weight: 500;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
       background: none;
       text-decoration: underline;
-      text-decoration-thickness: var(--sc-underline);
+      text-decoration-thickness: var(--vl-underline);
       text-underline-offset: .14em;
     }
     .btn-primary:hover,
     section.thesis .thesis-link a:hover,
-    section.thesis .artifact-links a:hover { color: var(--sc-ink); text-decoration-thickness: var(--sc-underline-hover); }
-    .btn-ghost { color: var(--sc-ink); border-bottom: 0; }
-    .btn-ghost:hover { color: var(--sc-ink); text-decoration-thickness: var(--sc-underline-hover); }
+    section.thesis .artifact-links a:hover { color: var(--vl-ink); text-decoration-thickness: var(--vl-underline-hover); }
+    .btn-ghost { color: var(--vl-ink); border-bottom: 0; }
+    .btn-ghost:hover { color: var(--vl-ink); text-decoration-thickness: var(--vl-underline-hover); }
 
     /* ================= MASTHEAD, on the field =================
        The wordmark at left with the plugin's name after it, the Install
        link at right, all on the brand cyan the hero continues. One row,
        no ear, no color bar, no rule: the field is the masthead's edge. */
-    nav.top { position: relative; background: var(--sc-top); border-bottom: 0; margin-bottom: 0; }
+    nav.top { position: relative; background: var(--vl-top); border-bottom: 0; margin-bottom: 0; }
     nav.top::after { content: none; }
     nav.top .row {
       display: flex;
@@ -268,29 +257,29 @@
     nav.top .row > .brand { padding: 0; }
     nav.top .brand {
       display: inline-flex; align-items: center; gap: 10px;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
       font-family: var(--font-display);
-      font-stretch: var(--sc-display-stretch);
-      font-weight: var(--sc-display-weight);
+      font-stretch: var(--vl-display-stretch);
+      font-weight: var(--vl-display-weight);
       font-size: 28px; letter-spacing: -0.015em; line-height: 1;
       text-decoration: none;
     }
-    nav.top .brand:hover { color: var(--sc-ink); text-decoration: underline; text-decoration-thickness: var(--sc-underline-hover); }
+    nav.top .brand:hover { color: var(--vl-ink); text-decoration: underline; text-decoration-thickness: var(--vl-underline-hover); }
     /* The mark is a raster: it sits on a screen, never on the cyan, where
        its own cyan would vanish into the field. */
-    nav.top .brand img { height: 30px; width: 30px; padding: 4px; background: var(--sc-screen); display: block; }
+    nav.top .brand img { height: 30px; width: 30px; padding: 4px; background: var(--vl-screen); display: block; }
     nav.top .brand .sig-wordmark { --sig-h: 32px; }
     nav.top .brand:hover .sig-wordmark { color: var(--cyan); }
-    nav.top .brand-sep { color: var(--sc-ink-2); font-family: var(--sc-face); font-size: 20px; font-weight: 400; }
+    nav.top .brand-sep { color: var(--vl-ink-2); font-family: var(--vl-face); font-size: 20px; font-weight: 400; }
     nav.top .brand-current {
       display: inline-flex; align-items: center; gap: 10px; min-width: 0;
-      font-family: var(--sc-face); font-size: 17px; font-weight: 500;
-      color: var(--sc-ink);
+      font-family: var(--vl-face); font-size: 17px; font-weight: 500;
+      color: var(--vl-ink);
     }
     nav.top .brand-current span { min-width: 0; overflow-wrap: anywhere; }
     nav.top .vibe-mark {
       width: 30px; height: 30px; flex-shrink: 0;
-      border: 0; background: var(--sc-screen);
+      border: 0; background: var(--vl-screen);
       display: inline-flex; align-items: center; justify-content: center;
     }
     nav.top .vibe-mark img { width: 20px; height: 20px; display: block; }
@@ -298,15 +287,15 @@
       padding: 0;
       border-left: 0;
       border-bottom: 0;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
     }
-    nav.top .row > .btn:hover { color: var(--sc-ink); }
+    nav.top .row > .btn:hover { color: var(--vl-ink); }
 
     /* ================= HERO: the field continues =================
        Flat brand cyan, full-bleed (the section spans the page; the
-       container holds the measure). Every string on it is --sc-ink or
-       --sc-ink-2. */
-    section.hero { padding: 64px 0 72px; background: var(--sc-field); }
+       container holds the measure). Every string on it is --vl-ink or
+       --vl-ink-2. */
+    section.hero { padding: 64px 0 72px; background: var(--vl-field); }
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -316,16 +305,16 @@
     .hero-grid.solo { grid-template-columns: 1fr; max-width: 820px; }
     .hero-left { min-width: 0; padding-right: 0; border-right: 0; }
     .hero-grid.solo .hero-left { padding-right: 0; border-right: 0; }
-    .hero-left .eyebrow { display: block; margin-bottom: 22px; color: var(--sc-ink); }
+    .hero-left .eyebrow { display: block; margin-bottom: 22px; color: var(--vl-ink); }
     .hero-subhead {
       margin: 24px 0 0;
       padding-bottom: 0;
       border-bottom: 0;
-      font-family: var(--sc-face);
+      font-family: var(--vl-face);
       font-style: normal;
       font-size: clamp(19px, 1.6vw, 23px);
       line-height: 1.45;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
       max-width: 30em;
       text-wrap: pretty;
     }
@@ -334,39 +323,39 @@
     .hero-meta {
       display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap;
       padding-top: 12px;
-      border-top: var(--sc-heavy);
-      font-family: var(--sc-face);
+      border-top: var(--vl-heavy);
+      font-family: var(--vl-face);
       font-size: 16px;
       font-weight: 500;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
       font-variant-numeric: tabular-nums;
     }
     /* The FIRST meta span is the version on every page (render_hero()
        overwrites heroMeta[0] with the live tag); it takes the bold weight,
        nothing more. */
     .hero-meta span:first-child { font-weight: 700; }
-    .hero-validated { margin-top: 14px; max-width: 34em; font-size: 16px; line-height: 1.45; color: var(--sc-ink); }
+    .hero-validated { margin-top: 14px; max-width: 34em; font-size: 16px; line-height: 1.45; color: var(--vl-ink); }
     .hero-validated .vtag {
-      font-family: var(--sc-face); font-size: 16px; font-weight: 700;
-      color: var(--sc-ink); margin-right: 8px;
+      font-family: var(--vl-face); font-size: 16px; font-weight: 700;
+      color: var(--vl-ink); margin-right: 8px;
     }
-    .hero-caps { margin-top: 12px; font-family: var(--sc-face); font-size: 16px; line-height: 1.45; color: var(--sc-ink-2); }
-    .hero-caps .captag { font-weight: 700; color: var(--sc-ink); margin-right: 8px; }
+    .hero-caps { margin-top: 12px; font-family: var(--vl-face); font-size: 16px; line-height: 1.45; color: var(--vl-ink-2); }
+    .hero-caps .captag { font-weight: 700; color: var(--vl-ink); margin-right: 8px; }
 
     /* The terminal is a screen: a flat navy block on the field, no mat, no
        border, no shadow. Its caption sits under it on the cyan in
-       --sc-ink-2. */
+       --vl-ink-2. */
     .hero-right { min-width: 0; }
     .hero-right::after {
       content: 'A session in Claude Code.';
       display: block;
       margin-top: 10px;
-      font-family: var(--sc-face);
+      font-family: var(--vl-face);
       font-size: 15px;
       font-weight: 400;
-      color: var(--sc-ink-2);
+      color: var(--vl-ink-2);
     }
-    .term { position: relative; border: 0; background: var(--sc-screen); overflow: hidden; }
+    .term { position: relative; border: 0; background: var(--vl-screen); overflow: hidden; }
     .term::before { content: none; }
     .term-bar, .term-body { position: relative; }
     .term-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--navy-line); }
@@ -374,16 +363,16 @@
     .term-dot.r { background: var(--navy-line); }
     .term-dot.y { background: var(--navy-line); }
     .term-dot.g { background: var(--navy-line); }
-    .term-label { margin-left: 10px; font-family: var(--sc-face); font-size: 14px; font-weight: 500; color: var(--sc-screen-ink); }
-    .term-body { padding: 20px; font-family: var(--sc-mono); font-size: 13px; line-height: 1.65; color: var(--sc-band-ink-2); max-height: 460px; overflow: hidden; }
-    .term-body .prompt, .term-body .agent { color: var(--sc-screen-ink); }
+    .term-label { margin-left: 10px; font-family: var(--vl-face); font-size: 14px; font-weight: 500; color: var(--vl-screen-ink); }
+    .term-body { padding: 20px; font-family: var(--vl-mono); font-size: 13px; line-height: 1.65; color: var(--vl-band-ink-2); max-height: 460px; overflow: hidden; }
+    .term-body .prompt, .term-body .agent { color: var(--vl-screen-ink); }
     .term-body .cmd { color: var(--ink-0); font-weight: 600; }
-    .term-body .path { color: var(--sc-screen-ink); }
+    .term-body .path { color: var(--vl-screen-ink); }
     .term-body .key { color: var(--ink-0); }
-    .term-body .ok { color: var(--sc-screen-ink); }
-    .term-body .muted { color: var(--sc-band-ink-2); opacity: .72; }
+    .term-body .ok { color: var(--vl-screen-ink); }
+    .term-body .muted { color: var(--vl-band-ink-2); opacity: .72; }
     /* The cursor: a flat block, no blink. */
-    .term-cursor { display: inline-block; width: 8px; height: 14px; background: var(--sc-screen-ink); vertical-align: -2px; }
+    .term-cursor { display: inline-block; width: 8px; height: 14px; background: var(--vl-screen-ink); vertical-align: -2px; }
 
     /* /plugins/ only: the family mark, on a screen. */
     .hero-mark { display: block; }
@@ -393,13 +382,13 @@
       height: auto;
       padding: 14%;
       border: 0;
-      background: var(--sc-screen);
+      background: var(--vl-screen);
     }
     .hero-mark::after { content: 'The family mark.'; }
 
-    /* ================= SECTIONS, on paper =================
+    /* ================= SECTIONS, on the base =================
        Every section opens on its label over the heavy rule, then the
-       headline in the expanded black, then the deck in --sc-ink-2. */
+       headline in the display face, then the deck in --vl-ink-2. */
     section.work, section.brain, section.install, section.family, section.thesis { padding: 64px 0 24px; }
     main > section + section { border-top: 0; }
     .section-head { margin-bottom: 32px; }
@@ -409,8 +398,8 @@
       gap: 16px;
       margin-bottom: 26px;
       padding-bottom: 10px;
-      border-bottom: var(--sc-heavy);
-      color: var(--sc-ink-2);
+      border-bottom: var(--vl-heavy);
+      color: var(--vl-ink-2);
     }
     .section-head h2 {
       position: relative;
@@ -420,10 +409,10 @@
     }
     .section-head h2::before { content: none; }
     .section-head .lead {
-      font-family: var(--sc-face);
+      font-family: var(--vl-face);
       font-size: 19px;
       line-height: 1.5;
-      color: var(--sc-ink-2);
+      color: var(--vl-ink-2);
       max-width: 38em;
       margin: 14px 0 0;
       text-wrap: pretty;
@@ -434,28 +423,28 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 48px;
-      border-top: var(--sc-hair);
+      border-top: var(--vl-hair);
     }
     .cards-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
     .card {
       padding: 22px 0 24px;
       margin-bottom: 0;
-      border-bottom: var(--sc-hair);
+      border-bottom: var(--vl-hair);
       min-width: 0;
     }
     .cards-grid .card:last-child { margin-bottom: 0; }
     .card .cmd {
       display: block;
       margin-bottom: 10px;
-      font-family: var(--sc-mono);
+      font-family: var(--vl-mono);
       font-size: 13px;
-      color: var(--sc-ink-2);
+      color: var(--vl-ink-2);
       overflow-wrap: anywhere;
     }
     .card h3 { margin: 0 0 10px; font-size: clamp(22px, 2vw, 28px); text-wrap: balance; }
-    .card .desc { font-family: var(--sc-face); font-size: 17px; line-height: 1.5; color: var(--sc-ink-2); margin: 0; text-wrap: pretty; }
-    .card .reach { margin: 12px 0 0; padding-top: 10px; border-top: var(--sc-hair); font-size: 15px; line-height: 1.45; color: var(--sc-ink-3); }
-    .card .reach em { color: var(--sc-ink); }
+    .card .desc { font-family: var(--vl-face); font-size: 17px; line-height: 1.5; color: var(--vl-ink-2); margin: 0; text-wrap: pretty; }
+    .card .reach { margin: 12px 0 0; padding-top: 10px; border-top: var(--vl-hair); font-size: 15px; line-height: 1.45; color: var(--vl-ink-3); }
+    .card .reach em { color: var(--vl-ink); }
 
     /* The sub-head is the section-title row: label left, the hint right,
        the heavy rule under. */
@@ -463,28 +452,28 @@
       margin: 56px 0 0;
       padding: 0 0 10px;
       border-top: 0;
-      border-bottom: var(--sc-heavy);
+      border-bottom: var(--vl-heavy);
       display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px;
     }
     .sub-head h3 {
       margin: 0;
-      font-family: var(--sc-face);
+      font-family: var(--vl-face);
       font-stretch: 100%;
       font-size: 17px;
       font-weight: 500;
       letter-spacing: 0;
       line-height: 1.35;
-      color: var(--sc-ink-2);
+      color: var(--vl-ink-2);
     }
     .sub-head .hint {
-      font-family: var(--sc-face); font-size: 17px; font-weight: 400;
-      color: var(--sc-ink-2);
+      font-family: var(--vl-face); font-size: 17px; font-weight: 400;
+      color: var(--vl-ink-2);
     }
     .mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
-    .mini { padding: 16px 0 18px; margin-bottom: 0; border-bottom: var(--sc-hair); min-width: 0; }
+    .mini { padding: 16px 0 18px; margin-bottom: 0; border-bottom: var(--vl-hair); min-width: 0; }
     .mini-grid .mini:last-child { margin-bottom: 0; }
-    .mini .name { display: block; margin-bottom: 6px; font-family: var(--sc-mono); font-size: 13px; font-weight: 600; color: var(--sc-ink); overflow-wrap: anywhere; }
-    .mini .desc { font-family: var(--sc-face); font-size: 16px; line-height: 1.45; color: var(--sc-ink-2); margin: 0; }
+    .mini .name { display: block; margin-bottom: 6px; font-family: var(--vl-mono); font-size: 13px; font-weight: 600; color: var(--vl-ink); overflow-wrap: anywhere; }
+    .mini .desc { font-family: var(--vl-face); font-size: 16px; line-height: 1.45; color: var(--vl-ink-2); margin: 0; }
 
     /* ================= BRAIN: the read, and the band =================
        The prose runs one column at a reading measure; the callout beside
@@ -500,12 +489,12 @@
     section.brain .section-head + div > div:first-child {
       min-width: 0;
       max-width: 38em;
-      font-family: var(--sc-face);
+      font-family: var(--vl-face);
       font-size: 18px;
       line-height: 1.55;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
     }
-    section.brain .section-head + div > div:first-child p { margin: 0 0 1em; color: var(--sc-ink); text-wrap: pretty; }
+    section.brain .section-head + div > div:first-child p { margin: 0 0 1em; color: var(--vl-ink); text-wrap: pretty; }
     /* No drop cap: one face, one size of body. */
     section.brain .section-head + div > div:first-child p:first-child::first-letter {
       float: none;
@@ -515,20 +504,20 @@
       font-weight: inherit;
       color: inherit;
     }
-    .brain-grid strong { color: var(--sc-ink); font-weight: 700; }
+    .brain-grid strong { color: var(--vl-ink); font-weight: 700; }
     .callout {
       margin: 0;
       padding: 30px 28px 34px;
       border: 0;
-      background: var(--sc-band);
+      background: var(--vl-band);
       font-family: var(--font-display);
-      font-stretch: var(--sc-display-stretch);
-      font-weight: var(--sc-display-weight);
+      font-stretch: var(--vl-display-stretch);
+      font-weight: var(--vl-display-weight);
       font-style: normal;
       font-size: clamp(22px, 2.1vw, 30px);
       line-height: 1.04;
       letter-spacing: -0.015em;
-      color: var(--sc-band-ink);
+      color: var(--vl-band-ink);
       overflow-wrap: break-word;
       text-wrap: pretty;
     }
@@ -536,28 +525,28 @@
     /* ================= INSTALL: the command on a tinted slip ================= */
     .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
     .install-grid.solo { grid-template-columns: 1fr; max-width: 680px; }
-    .card.install-card { border: 0; border-top: var(--sc-hair); padding: 22px 0 0; margin: 0; }
+    .card.install-card { border: 0; border-top: var(--vl-hair); padding: 22px 0 0; margin: 0; }
     .install-card h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 10px; font-size: 28px; }
     /* Status tags: plain text in a paper-safe accent ink, set off by a
        middle dot. Not chips. */
     .install-card .badge {
-      font-family: var(--sc-face); font-stretch: 100%; font-size: 17px; font-weight: 500; letter-spacing: 0;
+      font-family: var(--vl-face); font-stretch: 100%; font-size: 17px; font-weight: 500; letter-spacing: 0;
       line-height: 1.35;
       color: var(--cyan);
     }
-    .install-card .badge::before { content: "·"; margin-right: 10px; color: var(--sc-ink-3); }
+    .install-card .badge::before { content: "·"; margin-right: 10px; color: var(--vl-ink-3); }
     .install-card .badge.magenta { color: var(--magenta); }
-    .install-card .blurb { font-family: var(--sc-face); font-size: 17px; line-height: 1.5; color: var(--sc-ink-2); margin: 0 0 16px; }
+    .install-card .blurb { font-family: var(--vl-face); font-size: 17px; line-height: 1.5; color: var(--vl-ink-2); margin: 0 0 16px; }
     .codeblock {
       position: relative;
       margin: 0;
       padding: 14px 72px 14px 16px;
       background: var(--bg-1);
-      border: var(--sc-hair);
-      font-family: var(--sc-mono);
+      border: var(--vl-hair);
+      font-family: var(--vl-mono);
       font-size: 13px;
       line-height: 1.7;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
       overflow-x: auto;
     }
     .codeblock .copybtn {
@@ -566,19 +555,19 @@
       border: 0;
       padding: 0;
       cursor: pointer;
-      color: var(--sc-ink);
-      font-family: var(--sc-face); font-size: 15px; font-weight: 500;
+      color: var(--vl-ink);
+      font-family: var(--vl-face); font-size: 15px; font-weight: 500;
       text-decoration: underline;
-      text-decoration-thickness: var(--sc-underline);
+      text-decoration-thickness: var(--vl-underline);
       text-underline-offset: .14em;
     }
-    .codeblock .copybtn:hover { color: var(--sc-ink); text-decoration-thickness: var(--sc-underline-hover); }
+    .codeblock .copybtn:hover { color: var(--vl-ink); text-decoration-thickness: var(--vl-underline-hover); }
     .codeblock .copybtn.ok { color: var(--ok); text-decoration: none; }
-    .install-note { margin-top: 24px; font-size: 15px; line-height: 1.45; color: var(--sc-ink-3); }
+    .install-note { margin-top: 24px; font-size: 15px; line-height: 1.45; color: var(--vl-ink-3); }
 
     /* ================= FAMILY: rows, three up ================= */
-    .family-lead { font-family: var(--sc-face); font-size: 19px; line-height: 1.5; color: var(--sc-ink-2); margin: 0 0 28px; max-width: 38em; }
-    .family-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; border-top: var(--sc-hair); }
+    .family-lead { font-family: var(--vl-face); font-size: 19px; line-height: 1.5; color: var(--vl-ink-2); margin: 0 0 28px; max-width: 38em; }
+    .family-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; border-top: var(--vl-hair); }
     /* On a plugin page (the one with a "You are here" row) the strip is
        the rest of the section; on /plugins/ it IS the section and gets no
        label. */
@@ -587,47 +576,47 @@
       grid-column: 1 / -1;
       display: block;
       padding: 14px 0 12px;
-      border-bottom: var(--sc-hair);
-      font-family: var(--sc-face);
+      border-bottom: var(--vl-hair);
+      font-family: var(--vl-face);
       font-size: 17px;
       font-weight: 500;
-      color: var(--sc-ink-2);
+      color: var(--vl-ink-2);
     }
     .family-card {
       display: flex; gap: 16px; align-items: flex-start;
       padding: 18px 0 20px;
-      border-bottom: var(--sc-hair);
-      color: var(--sc-ink);
+      border-bottom: var(--vl-hair);
+      color: var(--vl-ink);
       text-decoration: none;
       min-width: 0;
     }
-    .family-grid .family-card:last-child { border-bottom: var(--sc-hair); }
+    .family-grid .family-card:last-child { border-bottom: var(--vl-hair); }
     .family-card:hover { text-decoration: none; }
-    .family-card:hover .name { color: var(--sc-ink); text-decoration: underline; text-decoration-thickness: var(--sc-underline-hover); text-underline-offset: .14em; }
+    .family-card:hover .name { color: var(--vl-ink); text-decoration: underline; text-decoration-thickness: var(--vl-underline-hover); text-underline-offset: .14em; }
     .family-card > div { min-width: 0; }
     /* The listing thumb: the icon on a flat screen. */
     .family-card .fc-mark {
       width: 44px; height: 44px; flex-shrink: 0;
-      border: 0; background: var(--sc-screen);
+      border: 0; background: var(--vl-screen);
       display: inline-flex; align-items: center; justify-content: center;
     }
     .family-card .fc-mark img { width: 30px; height: 30px; display: block; }
     .family-card .name {
       font-family: var(--font-display);
-      font-stretch: var(--sc-display-stretch);
-      font-weight: var(--sc-display-weight);
+      font-stretch: var(--vl-display-stretch);
+      font-weight: var(--vl-display-weight);
       font-size: 20px; letter-spacing: -0.015em; line-height: 1.02;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
       margin-bottom: 6px;
       overflow-wrap: anywhere;
     }
-    .family-card .role { font-family: var(--sc-face); font-size: 16px; line-height: 1.45; color: var(--sc-ink-2); }
-    .family-card .fc-caps { margin-top: 6px; font-family: var(--sc-face); font-size: 15px; font-weight: 500; color: var(--sc-ink-3); }
-    .family-card .fc-beat { margin-top: 8px; font-family: var(--sc-face); font-size: 16px; line-height: 1.45; color: var(--sc-ink-2); text-wrap: pretty; }
+    .family-card .role { font-family: var(--vl-face); font-size: 16px; line-height: 1.45; color: var(--vl-ink-2); }
+    .family-card .fc-caps { margin-top: 6px; font-family: var(--vl-face); font-size: 15px; font-weight: 500; color: var(--vl-ink-3); }
+    .family-card .fc-beat { margin-top: 8px; font-family: var(--vl-face); font-size: 16px; line-height: 1.45; color: var(--vl-ink-2); text-wrap: pretty; }
     .family-card .you {
       display: inline-block;
       margin-top: 8px;
-      font-family: var(--sc-face); font-size: 16px; font-weight: 500;
+      font-family: var(--vl-face); font-size: 16px; font-weight: 500;
       color: var(--cyan);
     }
 
@@ -636,26 +625,26 @@
       margin: 0 0 36px;
       padding: 34px 32px 38px;
       border: 0;
-      background: var(--sc-band);
+      background: var(--vl-band);
       font-family: var(--font-display);
-      font-stretch: var(--sc-display-stretch);
-      font-weight: var(--sc-display-weight);
+      font-stretch: var(--vl-display-stretch);
+      font-weight: var(--vl-display-weight);
       font-style: normal;
       font-size: clamp(26px, 3.4vw, 50px);
       line-height: 1;
       letter-spacing: -0.015em;
-      color: var(--sc-band-ink);
+      color: var(--vl-band-ink);
       max-width: none;
       overflow-wrap: break-word;
       text-wrap: balance;
     }
-    section.thesis blockquote::before { content: '\201C'; color: var(--sc-band-ink-2); margin-right: 2px; }
-    section.thesis blockquote::after { content: '\201D'; color: var(--sc-band-ink-2); margin-left: 2px; }
+    section.thesis blockquote::before { content: '\201C'; color: var(--vl-band-ink-2); margin-right: 2px; }
+    section.thesis blockquote::after { content: '\201D'; color: var(--vl-band-ink-2); margin-left: 2px; }
     section.thesis .container > p {
-      font-family: var(--sc-face);
+      font-family: var(--vl-face);
       font-size: 18px;
       line-height: 1.55;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
       max-width: 38em;
       margin: 0 0 1em;
       text-wrap: pretty;
@@ -669,13 +658,13 @@
       font-weight: inherit;
       color: inherit;
     }
-    section.thesis strong { color: var(--sc-ink); font-weight: 700; }
+    section.thesis strong { color: var(--vl-ink); font-weight: 700; }
     section.thesis .thesis-link { margin: 10px 0 40px; }
     section.thesis .thesis-link svg, section.thesis .artifact-links svg { width: 16px; height: 16px; }
     section.thesis .thesis-artifacts {
       margin-top: 16px;
       padding-top: 0;
-      border-top: var(--sc-heavy);
+      border-top: var(--vl-heavy);
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 48px;
@@ -683,31 +672,31 @@
     section.thesis .thesis-artifact { max-width: none; }
     section.thesis .artifact-eyebrow {
       margin-bottom: 10px;
-      font-family: var(--sc-face); font-size: 17px; font-weight: 500;
-      color: var(--sc-ink-2);
+      font-family: var(--vl-face); font-size: 17px; font-weight: 500;
+      color: var(--vl-ink-2);
     }
     section.thesis .artifact-title { margin: 0 0 10px; font-size: clamp(22px, 2vw, 28px); }
-    section.thesis .artifact-blurb { font-family: var(--sc-face); font-size: 17px; line-height: 1.5; color: var(--sc-ink-2); margin: 0 0 14px; }
+    section.thesis .artifact-blurb { font-family: var(--vl-face); font-size: 17px; line-height: 1.5; color: var(--vl-ink-2); margin: 0 0 14px; }
     section.thesis .artifact-links { display: flex; gap: 12px 28px; flex-wrap: wrap; }
 
     /* ================= FOOTER: the heavy rule and the imprint =================
        render-plugin-pages.py emits the row (entity, tagline, links) and
        the imprint line (the active theme's name and a real link to
        /themes.html); this dress only sets them. */
-    footer { margin-top: 72px; position: relative; border-top: var(--sc-heavy); }
+    footer { margin-top: 72px; position: relative; border-top: var(--vl-heavy); }
     footer::before { content: none; }
     footer .row {
       display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
       gap: 10px 32px;
       padding: 22px 0 14px;
-      font-family: var(--sc-face);
+      font-family: var(--vl-face);
       font-size: 17px;
-      color: var(--sc-ink);
+      color: var(--vl-ink);
     }
-    footer .tagline { font-family: var(--sc-face); font-style: normal; font-size: 17px; font-weight: 500; color: var(--sc-ink); }
+    footer .tagline { font-family: var(--vl-face); font-style: normal; font-size: 17px; font-weight: 500; color: var(--vl-ink); }
     footer .links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 28px; font-size: 17px; font-weight: 500; }
-    footer .links a { color: var(--sc-ink); }
-    footer .links a:hover { color: var(--sc-ink); }
+    footer .links a { color: var(--vl-ink); }
+    footer .links a:hover { color: var(--vl-ink); }
     footer .links::after { content: none; }
     footer .imprint {
       margin-top: 0;
@@ -715,16 +704,16 @@
       border-top: 0;
     }
     footer .imprint p {
-      font-family: var(--sc-face);
+      font-family: var(--vl-face);
       font-size: 17px;
       line-height: 1.5;
-      color: var(--sc-ink-2);
+      color: var(--vl-ink-2);
     }
     footer .imprint a {
-      color: var(--sc-ink);
+      color: var(--vl-ink);
       white-space: nowrap;
     }
-    footer .imprint a:hover { color: var(--sc-ink); }
+    footer .imprint a:hover { color: var(--vl-ink); }
 
     /* ================= 768 ================= */
     @media (max-width: 960px) {
@@ -756,7 +745,7 @@
       footer .imprint { padding: 0 0 44px; }
     }
 /* ============================================================
-   Theme: solstice-countdown — product archetype, TOKEN VOCABULARY.
+   Theme: veil - product archetype, TOKEN VOCABULARY.
 
    This file is custom-property definitions and nothing else. No element
    selectors, no class selectors, no media queries, no @import. That is a
@@ -769,34 +758,19 @@
    this file shares with product.css's own :root must carry the same values
    (tests/test_render_plugin_pages.py asserts it on the active theme).
 
-   COMPLETE against archetypes.REQUIRED_TOKENS (47 names), plus the --sc-*
+   COMPLETE against archetypes.REQUIRED_TOKENS (47 names), plus the --vl-*
    treatment block, both :root blocks copied verbatim from tokens.css.
 
-   AA CONTRAST, computed with scripts/theme-doctor.py's own WCAG 2.1 math
-   (the numbers the gate grades). The 4.5:1 floor applies to every pair.
+   AA CONTRAST: the full table, and the grading rule behind it, live in
+   ../tokens.css; the values here are identical. In short: every ink
+   clears 4.5:1 on --bg-0/-1/-2, on --vl-wash-worst #3D3765 (the head
+   wash, all three masses stacked) and, except --fg-muted, on
+   --vl-glass-worst #474C57. Tightest: --vl-magenta-ink 4.65 on the worst
+   glass. Reversed fills: --ink-950 #05070F on --cyan 11.34, on
+   --magenta 10.86.
 
-   ink / ground       --bg-0 #0A1426  --bg-1 #0E1A2E  --bg-2 #13223A  --sc-dusk #10263A
-   --fg-1 #F1F5F9          16.80:1         15.90:1         14.55:1         14.09:1
-   --fg-2 #C9D3DE          12.14:1         11.49:1         10.52:1         10.19:1
-   --fg-3 #A3B1C0           8.42:1          7.97:1          7.29:1          7.06:1
-   --fg-muted #97A5B6       7.34:1          6.94:1          6.36:1          6.16:1
-   --cyan #17D4FA          10.37:1          9.81:1          8.98:1          8.70:1
-   --cyan-pale #7FE6FC     12.82:1         12.13:1         11.10:1         10.75:1
-   --magenta #FF6FA8        7.09:1          6.71:1          6.14:1          5.95:1
-   --magenta-pale #FF9CC4   9.47:1          8.96:1          8.20:1          7.94:1
-   --ok #3DDC97            10.41:1          9.85:1          9.02:1          8.73:1
-   --warn #F3C77A          11.62:1         11.00:1         10.06:1          9.75:1
-
-   The sweep's lightest text grounds: --sc-umber #3B2817 (--sc-ink 12.76,
-   --sc-ink-2 9.23, --sc-ink-3 6.40) and glass over dusk (#273B4C: ink
-   10.55, ink-2 7.63, ink-3 5.29, muted 4.61). The flagship --sc-flag
-   #0F3042: ink 12.60, ink-2 9.11, cyan 7.78, magenta 5.32. Reversed fills:
-   --ink-950 #04060D on --cyan 11.41, on --magenta 7.80. The band #1B1B26:
-   band-ink 15.57, band-ink-2 11.25. The screen #060B16: screen-ink 11.09.
-
-   NEVER TEXT: --sc-magenta #F22F89 (light only: aurora, bulbs, sparks,
-   rules), and --magenta is never set on glass over the umber ground
-   (4.28:1). --sc-hair and --sc-heavy are BORDER SHORTHANDS.
+   NEVER TEXT: --vl-magenta #F22F89 (light only: the field, rims, pips).
+   --vl-hair and --vl-heavy are BORDER SHORTHANDS.
    ============================================================ */
 :root {
   /* Brand constants. The navy trio and --ink-0 are the 626Labs field
@@ -809,36 +783,36 @@
 
   /* The accents: on a dark ground the brand cyan is itself a type ink.
      The magenta a page may set type in is the lifted #FF6FA8; the brand
-     #F22F89 is light only (--sc-magenta). --ink-950 is the type that sits
+     #F22F89 is light only (--vl-magenta). --ink-950 is the type that sits
      on an accent fill: deep space. */
-  --cyan:      var(--sc-cyan);
-  --cyan-pale: var(--sc-cyan-ink-hover);
-  --cyan-dim:  var(--sc-cyan-ink-hover);
-  --magenta:   var(--sc-magenta-ink);
-  --magenta-pale: var(--sc-magenta-ink-hover);
-  --ink-950:   var(--sc-space-0);
-  --ok:        #3ddc97;
+  --cyan:      var(--vl-cyan);
+  --cyan-pale: var(--vl-cyan-ink-hover);
+  --cyan-dim:  var(--vl-cyan-ink-hover);
+  --magenta:   var(--vl-magenta-ink);
+  --magenta-pale: var(--vl-magenta-ink-hover);
+  --ink-950:   var(--vl-space-0);
+  --ok:        #7cefc2;
   --warn:      #f3c77a;
 
-  /* The ink ramp: starlight, cooling as it steps down. */
-  --text:      #F1F5F9;
-  --text-sec:  #C9D3DE;
-  --text-dim:  #A3B1C0;
-  --text-mute: #97A5B6;
+  /* The ink ramp: lifted so every step clears AA on the worst glass. */
+  --text:      #F4F7FB;
+  --text-sec:  #D5DEEA;
+  --text-dim:  #BCCADA;
+  --text-mute: #A9B8CC;
 
-  /* The night ground, and two lifted steps for mats and rails. */
-  --bg-0: var(--sc-ground);
-  --bg-1: #0E1A2E;
-  --bg-2: #13223A;
+  /* The ink-dark base, and two smoked steps for mats and rails. */
+  --bg-0: var(--vl-ground);
+  --bg-1: #0B0F1E;
+  --bg-2: #121830;
   --fg-1: var(--text);
   --fg-2: var(--text-sec);
   --fg-3: var(--text-dim);
   --fg-muted: var(--text-mute);
 
-  /* Rules are starlight at low alpha. */
-  --border-1: var(--sc-hair-color);
-  --border-2: var(--sc-card-line);
-  --border-strong: rgba(241,245,249,.5);
+  /* Rules are white at low alpha. */
+  --border-1: var(--vl-hair-color);
+  --border-2: var(--vl-card-line);
+  --border-strong: rgba(244,247,251,.5);
   --border-accent: rgba(23,212,250,.45);
 
   --brand-gradient: linear-gradient(135deg, #17d4fa 0%, #f22f89 100%);
@@ -855,94 +829,97 @@
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
   --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
 
-  /* Soft corners, from the sheet: glass cards round at 14px. */
+  /* Soft corners, from the sheet: glass panels round at 18px. */
   --r-xs: 4px; --r-sm: 8px; --r-md: 14px; --r-lg: 18px; --r-xl: 24px;
   --r-pill: 999px;
 
-  /* One face. Archivo on every head and every line of text; the mono for
-     code only. Archivo is self-hosted in /fonts/fonts.css. */
-  --font-display: 'Archivo', 'Arial Black', Arial, sans-serif;
-  --font-body:    'Archivo', Arial, Helvetica, sans-serif;
+  /* Two faces. Bricolage Grotesque on heads, Inter on every line of text,
+     the mono for code only. All self-hosted in /fonts/fonts.css. */
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 /* ============================================================
-   Solstice Countdown â€” treatment layer (--sc-*).
-   The sky, the horizon, the ground, the glass. Read by the archetype
+   Veil - treatment layer (--vl-*).
+   The base, the wash, the glass, the inks. Read by the archetype
    dresses; defined again in each token file so every resolution group
    resolves on its own.
    ============================================================ */
 :root {
-  /* The night and the inks. --sc-ground is the ONLY place the reading
+  /* The base and the inks. --vl-ground is the ONLY place the reading
      ground is declared; --bg-0 reads it. */
-  --sc-ground:      #0A1426;
-  --sc-ink:         #F1F5F9;   /* primary ink: heads, body, links */
-  --sc-ink-2:       #C9D3DE;   /* secondary ink: decks, descriptions */
-  --sc-ink-3:       #A3B1C0;   /* caption ink */
-  --sc-ink-muted:   #97A5B6;   /* the fourth step --fg-muted needs */
+  --vl-ground:      #05070F;
+  /* Veil additions: the opaque worst grounds (graded, never painted; see
+     the AA table in ../tokens.css) and the aurora's green ink. */
+  --vl-glass-worst: #474C57;   /* the 4-way mass overlap under the .72 glass */
+  --vl-wash-worst:  #3D3765;   /* the inside pages' head wash, all three masses stacked */
+  --vl-ink:         #F4F7FB;   /* primary ink: heads, body, links */
+  --vl-ink-2:       #D5DEEA;   /* secondary ink: decks, descriptions */
+  --vl-ink-3:       #BCCADA;   /* caption ink */
+  --vl-ink-muted:   #A9B8CC;   /* the fourth step --fg-muted needs */
 
-  /* The sweep's stops, top to bottom: deep space, high sky, dusk, the
-     horizon, then the ground. Home paints them as one body gradient over
-     the whole page; the inside pages open on --sc-field. */
-  --sc-space-0:     #04060D;
-  --sc-space-1:     #08101F;
-  --sc-space-2:     #0C1A30;
-  --sc-dusk:        #10263A;
-  --sc-founding:    #1B1B26;
-  --sc-loam:        #2A1C13;
-  --sc-umber:       #3B2817;
-  --sc-deep:        #1D130C;
-  --sc-top:         var(--sc-space-0);
-  --sc-sweep:       linear-gradient(180deg, var(--sc-space-0) 0%, var(--sc-space-1) 14%, var(--sc-space-2) 30%, var(--sc-dusk) 42%, var(--sc-founding) 54%, var(--sc-loam) 66%, var(--sc-umber) 84%, var(--sc-deep) 100%);
-  /* The inside pages' head: space down to dusk, ending on the horizon. */
-  --sc-field:       linear-gradient(180deg, var(--sc-space-0) 0%, var(--sc-space-2) 70%, var(--sc-dusk) 100%);
+  /* The smoked steps. Solstice's sweep names kept so the copied dresses
+     resolve, now all ink-dark: Veil has no horizon and no ground. Home
+     paints the live field (archetypes/home.html); the inside pages open
+     on --vl-field, a still wash of the same light. */
+  --vl-space-0:     #05070F;
+  --vl-space-1:     #080B17;
+  --vl-space-2:     #0B0F1E;
+  --vl-dusk:        #121830;
+  --vl-founding:    #0B0F1E;
+  --vl-loam:        #0B0F1E;
+  --vl-umber:       #121830;
+  --vl-deep:        #05070F;
+  --vl-top:         var(--vl-space-0);
+  --vl-sweep:       var(--vl-field);
+  /* The inside pages' head: the aurora as a still wash, graded as --vl-wash-worst. */
+  --vl-field:       radial-gradient(60% 120% at 12% 0%, rgba(23,212,250,.20), transparent 70%), radial-gradient(50% 110% at 88% 10%, rgba(242,47,137,.14), transparent 70%), radial-gradient(70% 120% at 55% 100%, rgba(139,92,246,.18), transparent 72%), #05070F;
 
-  /* The brand pair as light. --sc-cyan doubles as a type ink (it clears
-     AA on every ground here); --sc-magenta is light only, never type. */
-  --sc-cyan:            #17D4FA;
-  --sc-magenta:         #F22F89;
-  --sc-cyan-ink-hover:  #7FE6FC;
-  --sc-magenta-ink:     #FF6FA8;
-  --sc-magenta-ink-hover: #FF9CC4;
-  --sc-gold:            #F3C77A;  /* the one warm accent: dates, the countdown's rule */
-  --sc-horizon-glow:    radial-gradient(60% 100% at 50% 100%, rgba(23,212,250,.62) 0%, rgba(23,212,250,.22) 38%, rgba(242,47,137,.08) 62%, transparent 78%);
-  --sc-horizon-line:    linear-gradient(90deg, transparent, #17D4FA 30%, #FFFFFF 50%, #17D4FA 70%, transparent);
+  /* The brand pair as light. --vl-cyan doubles as a type ink (it clears
+     AA on every ground here); --vl-magenta is light only, never type. */
+  --vl-cyan:            #17D4FA;
+  --vl-magenta:         #F22F89;
+  --vl-cyan-ink-hover:  #6FE2FF;
+  --vl-magenta-ink:     #FFA3C9;
+  --vl-magenta-ink-hover: #FFC4DC;
+  --vl-green-ink:            #7CEFC2;  /* aurora green as type: dates, numbers */
 
-  /* Glass: the sheet's cards, starlight over whatever band is behind. */
-  --sc-card:        rgba(255,255,255,.08);
-  --sc-card-line:   rgba(255,255,255,.16);
-  --sc-radius:      14px;
-  --sc-flag:        #0F3042;   /* the flagship's own fill, framed in cyan */
+  /* Glass: the sheet's panel tint (.72) and its rim. */
+  --vl-card:        rgba(7,10,22,.72);
+  --vl-card-line:   rgba(255,255,255,.16);
+  --vl-radius:      18px;
+  --vl-flag:        #0E1530;   /* an opaque smoked fill for set-apart tiles */
 
   /* The band: a quiet surface for the one set-apart section a page has
-     (the founding on home sits on the horizon instead and paints none). */
-  --sc-band:        #1B1B26;
-  --sc-band-ink:    #F1F5F9;
-  --sc-band-ink-2:  #C9D3DE;
+     (on home every section is its own glass panel, so it paints none). */
+  --vl-band:        #0B0F1E;
+  --vl-band-ink:    #F4F7FB;
+  --vl-band-ink-2:  #D5DEEA;
 
   /* The screens: the dark rasters (thumbs, previews, the star map, the
      terminal) and the caption printed inside one. */
-  --sc-screen:      #060B16;
-  --sc-screen-ink:  #17D4FA;
+  --vl-screen:      #060B16;
+  --vl-screen-ink:  #17D4FA;
 
-  /* Rule colors: starlight at low alpha. Decorative, never text. */
-  --sc-hair-color:  rgba(255,255,255,.16);
+  /* Rule colors: white at low alpha. Decorative, never text. */
+  --vl-hair-color:  rgba(255,255,255,.16);
 
   /* BORDER SHORTHANDS: spend on border-* and column-rule only. */
-  --sc-hair:        1px solid var(--sc-hair-color);
-  --sc-heavy:       2px solid rgba(241,245,249,.55);
+  --vl-hair:        1px solid var(--vl-hair-color);
+  --vl-heavy:       2px solid rgba(244,247,251,.55);
 
   /* Links: ink, underlined; hover thickens the underline. */
-  --sc-underline:   1.5px;
-  --sc-underline-hover: 3px;
+  --vl-underline:   1.5px;
+  --vl-underline-hover: 3px;
 
-  --sc-page:        1240px;
-  --sc-gutter:      32px;
+  --vl-page:        1240px;
+  --vl-gutter:      32px;
 
-  --sc-face:        var(--font-body);
-  --sc-mono:        var(--font-mono);
-  --sc-display-stretch: 125%;
-  --sc-display-weight:  900;
+  --vl-face:        var(--font-body);
+  --vl-mono:        var(--font-mono);
+  --vl-display-stretch: 100%;
+  --vl-display-weight:  700;
 }
   </style>
   <link rel="stylesheet" href="/repo-meter/meter.css" />
@@ -1254,7 +1231,7 @@
       </div>
     </div>
     <div class="container imprint">
-      <p>Theme: Solstice Countdown · this site changes monthly · <a href="/themes.html">see all themes</a></p>
+      <p>Theme: Veil · this site changes monthly · <a href="/themes.html">see all themes</a></p>
     </div>
     <a class="site-signature" href="/" aria-label="626Labs, home"></a>
   </footer>
