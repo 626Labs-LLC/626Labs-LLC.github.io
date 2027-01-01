@@ -27,6 +27,7 @@ ANCHORS = [
     "privacy-snapsnip",
     "privacy-mod-launcher",
     "privacy-code-wrap",
+    "privacy-terminal-626",
 ]
 
 
