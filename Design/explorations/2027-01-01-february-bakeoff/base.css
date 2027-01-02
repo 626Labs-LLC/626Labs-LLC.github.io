@@ -1,0 +1,18 @@
+/* Shared by all three samples: take Veil's glass off, so each look starts clean. */
+.masthead .top,.wayfinding,.hero .lead,.section-head,article.product,.products>.bench,section.thinking>.wrap,.field-note,.field-notes-subscribe,.field-notes-more>summary,section.lab-runs>.wrap,.play-game-card,.manifesto-inner,.starmap,.principles,section.lab,.backpage section.support,.backpage section.contact,footer.footer{-webkit-backdrop-filter:none;backdrop-filter:none}
+.masthead .top::after,.wayfinding::after,.hero .lead::after,.section-head::after,article.product::after,.products>.bench::after,section.thinking>.wrap::after,.field-note::after,section.lab-runs>.wrap::after,.play-game-card::after,.manifesto-inner::after,.starmap::after,.principles::after,section.lab::after,.backpage section.support::after,.backpage section.contact::after,footer.footer::after{content:none}
+html>body{isolation:auto;overflow-x:clip}
+.masthead{padding-top:0;position:relative;z-index:2}
+.masthead .top,.wayfinding,.hero .lead,.section-head,.field-note,section.thinking>.wrap,footer.footer{background:none;border:0;border-radius:0}
+.masthead .wrap{display:flex;flex-direction:column}
+.wayfinding{order:-1;margin:0;padding:10px 0;font-size:14px}
+.masthead .top{padding:14px 0}
+.hero{padding:0}.hero .lead{padding:0}
+.section-head{padding:0 0 18px}
+.field-notes-grid{gap:0}
+.field-note{padding:24px 0;border-bottom:1px solid var(--vl-card-line)}
+footer.footer{width:auto;margin:0;padding:28px 0 36px}
+footer.footer .footer-inner,.imprint{max-width:var(--vl-page);padding-left:var(--vl-gutter);padding-right:var(--vl-gutter)}
+main section.thinking{padding:0}
+.section{padding-top:clamp(56px,8vw,96px)}
+.backpage{padding:clamp(56px,8vw,96px) 0}

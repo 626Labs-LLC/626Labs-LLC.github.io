@@ -1,0 +1,432 @@
+/* ============================================================
+   Adventure - utility archetype (February 2027).
+
+   A bright country where nearly everything is almost a character. Sky,
+   grass, sun and bubblegum, held together by one dark ink outline. Display
+   face Bagel Fat One (one weight), text face Nunito. Original characters
+   only. Design source:
+   Design/explorations/2027-01-01-february-bakeoff/ (signed off 2027-01-01).
+   ============================================================ */
+@import url('/fonts/fonts.css');
+
+:root {
+  --navy-deep: #0f1f31;
+  --navy-mid:  #192e44;
+  --navy-hi:   #223a54;
+  --navy-line: #2a3a5c;
+  --ink-0:     #ffffff;
+
+  --cyan:      #087088;
+  --cyan-pale: #055466;
+  --cyan-dim:  #055466;
+  --magenta:   #A8145A;
+  --magenta-pale: #8F124C;
+  --ink-950:   #FFFFFF;
+  --ok:        #146B36;
+  --warn:      #8A4300;
+
+  --text:      #231A4D;
+  --text-sec:  #3B3168;
+  --text-dim:  #4E4479;
+  --text-mute: #4E4479;
+
+  --bg-0: var(--ad-ground);
+  --bg-1: #FFFFFF;
+  --bg-2: #FFF0B0;
+  --fg-1: var(--text);
+  --fg-2: var(--text-sec);
+  --fg-3: var(--text-dim);
+  --fg-muted: var(--text-mute);
+
+  --border-1: var(--ad-hair-color);
+  --border-2: var(--ad-card-line);
+  --border-strong: rgba(35,26,77,.6);
+  --border-accent: rgba(8,112,136,.5);
+
+  --brand-gradient: linear-gradient(135deg, #087088 0%, #A8145A 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(23,212,250,.18) 0%, rgba(242,47,137,.18) 100%);
+  --inner-stroke: 0 0 0 2px #231A4D, 0 6px 0 1px #231A4D;
+
+  --shadow-2: 0 4px 0 rgba(35,26,77,.16);
+  --shadow-3: 0 8px 0 rgba(35,26,77,.18);
+
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --dur-fast: 120ms;
+  --dur-med: 220ms;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+
+  --r-xs: 4px; --r-sm: 8px; --r-md: 16px; --r-lg: 22px; --r-xl: 28px;
+  --r-pill: 999px;
+
+  --font-display: 'Bagel Fat One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-body:    'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+:root {
+  --ad-ground:      #FFF6CF;  --ad-sky:         #7FE0FF;
+  --ad-sky-low:     #BDF0FF;
+  --ad-grass:       #A8E84A;
+  --ad-sun:         #FFD83D;
+  --ad-pink:        #FFB3D6;
+  --ad-lilac:       #E4D8FF;
+  --ad-pool:        #9CEBFF;
+
+  --ad-ink:         #231A4D;
+  --ad-ink-2:       #3B3168;
+  --ad-ink-3:       #4E4479;
+  --ad-ink-muted:   #4E4479;
+
+  --ad-cyan:            #087088;
+  --ad-cyan-ink:        #5B2FC0;
+  --ad-cyan-ink-hover:  #055466;
+  --ad-magenta:         #F22F89;
+  --ad-magenta-ink:     #A8145A;
+  --ad-magenta-ink-hover: #8F124C;
+  --ad-green-ink:       #A8145A;
+
+  --ad-top:         var(--ad-sky);
+  --ad-field:       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 30' preserveAspectRatio='none'%3E%3Cpath d='M0 31V15Q40-12 80 15T160 15V31z' fill='%23FFF6CF'/%3E%3C/svg%3E") 0 100% / 160px 26px repeat-x, linear-gradient(#7FE0FF, #BDF0FF);
+
+  --ad-card:        #FFFFFF;
+  --ad-card-line:   #231A4D;
+  --ad-radius:      26px;
+  --ad-gap:         26px;
+  --ad-line:        4px solid #231A4D;
+  --ad-drop:        0 8px 0 #231A4D;
+
+  --ad-band:        #33287A;
+  --ad-band-ink:    #FFFFFF;
+  --ad-band-ink-2:  #E4D8FF;
+  --ad-screen:      #231A4D;
+  --ad-screen-ink:  #7FE3FA;
+
+  --ad-hair-color:  rgba(35,26,77,.28);
+  --ad-hair:        2px dashed var(--ad-hair-color);
+  --ad-heavy:       4px solid #231A4D;
+
+  --ad-underline:   2px;
+  --ad-underline-hover: 4px;
+  --ad-page:        1240px;
+  --ad-gutter:      32px;
+
+  --page-scrim:       rgba(255,255,255,.92);
+  --page-ghost-line:  rgba(35,26,77,.6);
+  --page-logo-plate:  #231A4D;
+  --ad-face:        var(--font-body);
+  --ad-mono:        var(--font-mono);
+  --ad-display-stretch: 100%;
+  --ad-display-weight:  400;
+}
+
+:root {
+  --pb-field: var(--ad-screen);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg-0); }
+body {
+  margin: 0;
+  padding: 0;
+  position: relative;
+  background: var(--bg-0);
+  color: var(--ad-ink);
+  font-family: var(--ad-face);
+  font-size: 17px;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern", "liga";
+}
+body::before { content: none; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ad-ink);
+}
+p { color: inherit; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--ad-ink); outline-offset: 2px; }
+img, svg { max-width: 100%; }
+.ic { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+a.inline-link {
+  color: var(--ad-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ad-ink);
+  text-decoration-thickness: var(--ad-underline);
+  text-underline-offset: .14em;
+}
+a.inline-link:hover, a.inline-link:focus-visible {
+  color: var(--ad-ink);
+  text-decoration-thickness: var(--ad-underline-hover);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--ad-page);
+  margin: 0 auto;
+  padding: 0 var(--ad-gutter);
+  min-width: 0;
+}
+.wrap p, .wrap li { max-width: 68ch; }
+
+nav.nav {
+  position: relative;
+  background: var(--ad-top);
+  color: var(--ad-ink);
+}
+nav.nav::after { content: none; }
+.nav-inner {
+  width: 100%;
+  max-width: var(--ad-page);
+  margin: 0 auto;
+  padding: 26px var(--ad-gutter) 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+.nav-brand {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-stretch: var(--ad-display-stretch);
+  font-weight: var(--ad-display-weight);
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--ad-ink);
+  text-decoration: none;
+}
+.nav-brand svg { display: none; }
+.nav-brand:hover, .nav-brand:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: var(--ad-underline-hover);
+  text-underline-offset: .14em;
+}
+.nav-brand .brand-626 { font-weight: inherit; color: var(--ad-ink); }
+.nav-brand .brand-labs { font-weight: inherit; color: var(--ad-ink); margin-left: 0.24em; }
+.nav-brand .sig-wordmark { --sig-h: 32px; align-self: center; }
+.nav-brand:hover .sig-wordmark, .nav-brand:focus-visible .sig-wordmark { color: var(--cyan); }
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 28px;
+  margin-left: auto;
+}
+.nav-links a {
+  position: relative;
+  display: inline-block;
+  font-family: var(--ad-face);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ad-ink);
+  text-decoration: none;
+}
+.nav-links a + a::before { content: none; }
+.nav-links a:hover, .nav-links a:focus-visible {
+  color: var(--ad-ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--ad-underline-hover);
+  text-underline-offset: .14em;
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--ad-face);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ad-ink);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-decoration: none;
+}
+.nav-cta .ic { align-self: center; }
+.nav-cta:hover, .nav-cta:focus-visible {
+  color: var(--ad-ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--ad-underline-hover);
+  text-underline-offset: .14em;
+}
+
+header.page-hero {
+  position: relative;
+  background: var(--ad-field);
+  color: var(--ad-ink);
+  padding: 64px 0 40px;
+}
+header.page-hero::after { content: none; }
+.page-hero-bg { display: none; }
+.page-hero-inner { position: relative; }
+.eyebrow {
+  display: block;
+  margin: 0 0 22px;
+  font-family: var(--ad-face);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ad-ink-2);
+}
+.eyebrow .pulse { display: none; }
+h1.page-title {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-stretch: var(--ad-display-stretch);
+  font-weight: var(--ad-display-weight);
+  font-size: clamp(40px, 6vw, 88px);
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  color: var(--ad-ink);
+  max-width: 12em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h1.page-title::before { content: none; }
+h1.page-title .accent {
+  font-family: inherit;
+  font-stretch: inherit;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ad-ink);
+  background: none;
+}
+.page-lead {
+  margin: 0 0 28px;
+  font-family: var(--ad-face);
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
+  color: var(--ad-ink-2);
+  max-width: 36em;
+  text-wrap: pretty;
+}
+.page-lead::first-letter { float: none; font-size: inherit; color: inherit; }
+.page-meta {
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: var(--ad-hair);
+  font-family: var(--ad-face);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ad-ink-2);
+  max-width: none;
+}
+.page-meta .sep { margin: 0 8px; color: var(--ad-ink-2); }
+
+main {
+  display: block;
+  font-family: var(--ad-face);
+  color: var(--ad-ink);
+}
+main h2 {
+  font-family: var(--font-display);
+  font-stretch: var(--ad-display-stretch);
+  font-weight: var(--ad-display-weight);
+  letter-spacing: -0.015em;
+  padding-bottom: 10px;
+  border-bottom: var(--ad-hair);
+  text-wrap: balance;
+}
+
+footer {
+  position: relative;
+  margin-top: 24px;
+  background: var(--bg-0);
+  color: var(--ad-ink);
+  border-top: var(--ad-heavy);
+}
+footer::before { content: none; }
+.footer-inner {
+  width: 100%;
+  max-width: var(--ad-page);
+  margin: 0 auto;
+  padding: 28px var(--ad-gutter) 44px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+.footer-meta {
+  font-family: var(--ad-face);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ad-ink);
+  max-width: 44em;
+}
+.footer-meta .brand-tagline {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ad-ink);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+}
+.footer-links a {
+  position: relative;
+  display: inline-block;
+  font-family: var(--ad-face);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ad-ink);
+  text-decoration: none;
+}
+.footer-links a:first-child { padding-left: 0; }
+.footer-links a + a::before { content: none; }
+.footer-links a:hover, .footer-links a:focus-visible {
+  color: var(--ad-ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--ad-underline-hover);
+  text-underline-offset: .14em;
+}
+.footer-links::after { content: none; }
+.footer-inner::after {
+  content: "Theme: Adventure \00B7  this site changes monthly \00B7  see all themes";
+  flex-basis: 100%;
+  padding-top: 14px;
+  border-top: var(--ad-hair);
+  font-family: var(--ad-face);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ad-ink-2);
+}
+
+@media (max-width: 960px) {
+  .nav-links { margin-left: 0; flex-basis: 100%; }
+  header.page-hero { padding-top: 48px; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 20px; }
+  .nav-inner { padding: 20px 20px 0; gap: 8px 20px; }
+  .nav-links { gap: 2px 20px; }
+  header.page-hero { padding: 40px 0 32px; }
+  .footer-inner { padding: 24px 20px 36px; }
+  .footer-links { gap: 4px 18px; }
+}
+
+/* ---------- Adventure: the sky needs room for its foot ---------- */
+header.page-hero { padding-bottom: 72px; }

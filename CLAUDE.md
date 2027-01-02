@@ -568,6 +568,13 @@ Each of these cost real measurement time to find, and would again.
   reorder, done right, came out at 63 insertions and 62 deletions. Move text
   blocks verbatim, and gate any single block you re-serialize on a byte-exact
   round-trip first. `site.py set-status` already edits this way; copy it.
+- **Adventure (2027-02) is the first LIGHT theme, and the pages were written for
+  dark ones.** A hardcoded near-black panel renders dark ink on dark, and
+  `theme-doctor` does not see it. The hand-written pages now read
+  `--page-scrim` (bars and panels), `--page-ghost-line` and `--page-logo-plate`,
+  each falling back to its old dark value, so a dark theme defines none of them
+  and a light theme must define all three. Before queueing a light theme, set it
+  active in a throwaway worktree, render, and look at every page type.
 - **Zone-marker order is not vertical order.** A theme decides where each
   `SITE_JSON` zone sits in its layout, and can nest one inside another. The
   Slate Broadsheet nests the whole stories zone inside the hero's `.rail`,

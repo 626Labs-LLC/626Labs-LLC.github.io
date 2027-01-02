@@ -73,8 +73,8 @@
     }
     .btn-primary { background: var(--brand-gradient); color: var(--ink-950); }
     .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 0 24px rgba(23,212,250,.35); }
-    .btn-ghost { color: var(--text); border: 1px solid rgba(255,255,255,.16); }
-    .btn-ghost:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.32); }
+    .btn-ghost { color: var(--text); border: 1px solid var(--page-ghost-line, rgba(255,255,255,.16)); }
+    .btn-ghost:hover { background: rgba(255,255,255,.06); border-color: var(--page-ghost-line, rgba(255,255,255,.32)); }
     @media (prefers-reduced-motion: reduce) {
       * { transition-duration: 0.01ms !important; }
     }
