@@ -41,7 +41,9 @@ jobs:
         # hide a real outage.
         # npmjs.com answers every automated request with 403 (2026-12-15,
         # @626labs/code-wrap, which npm view finds), so it is excluded like the
-        # Store.
+        # Store. findevil.devpost.com does the same (2026-12-21 and 2026-12-28);
+        # the page opens in a browser. YouTube's live player answers 404 whenever
+        # the channel is off air, which is most of the day.
         with:
           args: >-
             --cache
@@ -62,6 +64,8 @@ jobs:
             --exclude '^https?://apps\.microsoft\.com/'
             --exclude '^https?://medium\.com/@'
             --exclude '^https?://(www\.)?npmjs\.com/'
+            --exclude '^https?://www\.youtube-nocookie\.com/embed/live_stream'
+            --exclude '^https?://findevil\.devpost\.com/'
             --exclude '^https?://github\.com/.*/settings/?$'
             --exclude '^https?://(www\.)?themoviedb\.org/settings/'
             --exclude '^https?://www\.etsy\.com/'
