@@ -430,7 +430,8 @@ h1{ text-shadow: var(--page-bloom); }
    literal colors are --ink-950 and --bg-1 here). Each rule needs its
    block's class, so no other page moves. */
 .hero-side{ display:flex; flex-wrap:wrap; align-items:center; gap:20px 48px; }
-.hero-side .logo{ width:min(220px, 40vw); height:auto; }
+/* The Conundrum mark has white letters: a light theme sets the plate. */
+.hero-side .logo{ width:min(220px, 40vw); height:auto; border-radius:var(--r-lg); background:var(--page-logo-plate, transparent); }
 .hero-side > div{ flex:1 1 320px; min-width:0; }
 .merch-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:22px; margin:18px 0 8px;
   position:relative; z-index:61; }
