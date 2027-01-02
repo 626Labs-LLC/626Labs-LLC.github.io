@@ -58,7 +58,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--y-cyan),var(--y-m
 .pulse h2{font-size:15px;margin:2px 0 4px}
 .pulse .sum{font:500 11px var(--y-f-mono);color:var(--y-dim);line-height:1.5;margin:0 0 10px}
 .pulse .sum b{color:var(--y-fg);font-weight:500}
-.pgrid{position:relative;display:grid;grid-template-columns:26px repeat(7,1fr);grid-template-rows:repeat(var(--weeks),1fr);gap:2px;height:calc(100vh - 340px);min-height:440px}
+.pgrid{position:relative;display:grid;grid-template-columns:26px repeat(7,1fr);grid-template-rows:repeat(var(--weeks),1fr);gap:2px;height:calc(100vh - 385px);min-height:440px}
 .pgrid .ml{font:500 9px/1 var(--y-f-mono);color:var(--y-dim);align-self:center;white-space:nowrap}
 .pd{background:color-mix(in srgb,var(--y-line) 45%,var(--y-panel));cursor:pointer;min-width:0}
 .pd.l1{background:color-mix(in srgb,var(--y-cyan) 28%,var(--y-panel))}
@@ -82,6 +82,30 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--y-cyan),var(--y-m
   .pd{aspect-ratio:1}
 }
 .reach{margin-top:56px}
+.grow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.gr{margin:0;padding:12px 14px 8px;border:1px solid var(--y-line);background:var(--y-panel)}
+.gr figcaption{font:500 11px var(--y-f-mono);color:var(--y-dim)}
+.gr b{display:block;font:600 24px/1.25 var(--y-f-display);color:var(--y-fg);font-variant-numeric:tabular-nums}
+.gr b span{font:500 11px var(--y-f-mono);color:var(--y-dim)}
+.gr svg{display:block;width:100%;height:auto;margin-top:4px;touch-action:pan-y;cursor:crosshair;overflow:visible}
+.gr .ar{fill:color-mix(in srgb,var(--y-cyan) 14%,transparent)}
+.gr .ln{fill:none;stroke:var(--y-cyan);stroke-width:2;stroke-linejoin:round}
+.gr .bs{stroke:var(--y-line)}
+.gr .cu{stroke:var(--y-fg);stroke-width:1}
+.gr .ms{fill:var(--y-cyan);stroke:var(--y-panel);stroke-width:2}
+.gr .nw{fill:var(--y-fg);stroke:var(--y-panel);stroke-width:2}
+.gr text{font:500 11px var(--y-f-mono);fill:var(--y-dim)}
+.when{display:flex;align-items:center;gap:12px;margin-top:12px;font:500 13px var(--y-f-mono)}
+.when button{font:inherit;color:var(--y-fg);background:var(--y-panel);border:1px solid var(--y-line);border-radius:999px;min-width:76px;min-height:44px;cursor:pointer}
+.when button:hover{border-color:var(--y-fg)}
+.when input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--y-cyan);cursor:pointer}
+.when output{min-width:92px;text-align:right;color:var(--y-fg)}
+.when button:focus-visible,.when input:focus-visible{outline:2px solid var(--y-cyan);outline-offset:2px}
+.pd.st{position:relative}
+.pd.st::after,.pleg .dot{content:"";width:4px;height:4px;border-radius:50%;background:var(--y-fg);box-shadow:0 0 0 1px var(--y-bg)}
+.pd.st::after{position:absolute;left:50%;top:50%;margin:-2px 0 0 -2px}
+.pleg .dot{display:inline-block;margin:0 5px 0 10px;vertical-align:2px;border:0}
+@media(prefers-reduced-motion:no-preference){.c{transition:fill .3s}}
 .reach h2{font-size:26px;margin-bottom:6px}
 .mapbox{margin-top:16px;border:1px solid var(--y-line);background:var(--y-panel)}
 .mapbox svg{display:block;width:100%;height:auto}
@@ -133,13 +157,15 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
       <div class="pgrid" id="pgrid"></div>
       <p class="pread" id="pread">Hover a day.</p>
       <div class="pleg" id="pleg"></div>
-      <p class="pnote">One cell per day, one row per week, Sunday to Saturday, through December 31. Bots and automatic config backups excluded. Outlined days carry a headline moment.</p>
+      <p class="pnote">One cell per day, one row per week, Sunday to Saturday, through December 31. Bots and automatic config backups excluded. Outlined days carry a headline moment, dotted days a Store milestone.</p>
     </aside>
   </div>
   <section class="reach">
-    <div class="eyebrow">Microsoft Store · snapshot 2027-01-01</div>
+    <div class="eyebrow">Microsoft Store · snapshots 2026-09-22 to 2027-01-01</div>
     <h2>Where the installs are</h2>
-    <p class="lede" style="margin:0">17,225 installs in 176 markets across the six Store apps, about four in five outside the US. The counts are running totals. On September 27 the same table read 3,864 installs in 165 markets.</p>
+    <p class="lede" style="margin:0">17,225 installs in 176 markets across the six Store apps, about four in five outside the US. The counts are running totals. Move the date or press play to watch them climb from 3,622 in 164 markets on September 22.</p>
+    <div class="grow" id="grow"></div>
+    <div class="when"><button type="button" id="play">Play</button><input type="range" id="when" min="0" max="15" value="15" step="1" aria-label="Snapshot date"><output id="wout" for="when"></output></div>
     <div class="mapbox"><svg id="wmap" viewBox="0 0 960 500" role="img" aria-label="World map shaded by Microsoft Store installs per market"></svg><p class="readout" id="readout"><span>Hover or tap a country. Small territories show as dots.</span></p></div>
     <div class="legend" id="legend"></div>
     <ol class="mk" id="top10"></ol>
@@ -196,6 +222,7 @@ const ACT=__ACT__;
   const start=new Date(Date.UTC(2025,6,20)), end=new Date(Date.UTC(2026,11,31));
   const weeks=Math.ceil(((end-start)/DAY+1)/7);
   const hl=new Set(D.events.filter(e=>e.headline&&e.date.length==10).map(e=>e.date));
+  const st=new Set(D.events.filter(e=>e.category=='store'&&e.date.length==10).map(e=>e.date));
   const lv=n=>n>=114?5:n>=68?4:n>=32?3:n>=8?2:n>=1?1:0;
   const g=document.getElementById('pgrid');g.style.setProperty('--weeks',weeks);
   let h='',prevM=-1;
@@ -207,16 +234,16 @@ const ACT=__ACT__;
     h+=`<div class="ml">${lab}</div>`;
     for(let i=0;i<7;i++){
       const d=new Date(wd.getTime()+i*DAY),k=ymd(d),n=ACT[k]||0;
-      h+=`<div class="pd l${lv(n)}${hl.has(k)?' hlday':''}${d>end?' off':''}" data-k="${k}" data-n="${n}"></div>`;
+      h+=`<div class="pd l${lv(n)}${hl.has(k)?' hlday':''}${st.has(k)?' st':''}${d>end?' off':''}" data-k="${k}" data-n="${n}"></div>`;
     }
   }
   g.innerHTML=h+'<div class="band" id="band" style="top:0;height:calc(100%/'+weeks+' - 2px)"></div>';
   const tot=Object.values(ACT).reduce((a,b)=>a+b,0),act=Object.keys(ACT).length,pk=Object.keys(ACT).sort((a,b)=>ACT[b]-ACT[a])[0];
   const f=k=>{const p=k.split('-');return `${MON[+p[1]-1]} ${+p[2]}, ${p[0]}`};
   document.getElementById('psum').innerHTML=`<b>${tot.toLocaleString()}</b> commits<br><b>${act}</b> active days<br>peak <b>${ACT[pk]}</b> on ${f(pk)}`;
-  document.getElementById('pleg').innerHTML='less '+[0,1,2,3,4,5].map(i=>`<i class="pd l${i}"></i>`).join('')+' more';
+  document.getElementById('pleg').innerHTML='less '+[0,1,2,3,4,5].map(i=>`<i class="pd l${i}"></i>`).join('')+' more<i class="dot"></i>Store milestone';
   const rd=document.getElementById('pread');
-  const info=k=>{const n=ACT[k]||0,ev=D.events.filter(e=>e.date==k).map(e=>e.title);rd.innerHTML=`<b>${f(k)}</b><br>${n} commit${n==1?'':'s'}${ev.length?'<br>'+esc(ev[0]):''}`};
+  const info=k=>{const n=ACT[k]||0,ev=D.events.filter(e=>e.date==k).sort((a,b)=>b.headline-a.headline||(b.category=='store')-(a.category=='store')).map(e=>e.title);rd.innerHTML=`<b>${f(k)}</b><br>${n} commit${n==1?'':'s'}${ev.slice(0,3).map(t=>'<br>'+esc(t)).join('')}`};
   g.addEventListener('pointerover',e=>{const c=e.target.closest('.pd');if(c&&!c.classList.contains('off'))info(c.dataset.k)});
   g.addEventListener('click',e=>{const c=e.target.closest('.pd');if(!c)return;info(c.dataset.k);
     const els=[...document.querySelectorAll('#tl .ev')];const el=els.find(x=>x.dataset.d>=c.dataset.k)||els[els.length-1];
@@ -232,26 +259,60 @@ const ACT=__ACT__;
   window.__spy=spy;spy();
 })();
 const M=__MAP__;
-const R=Object.fromEntries(M.rows.map(r=>[r.c,r]));
+const G=__GROWTH__;
+const NM=Object.fromEntries(M.rows.map(r=>[r.c,r.name])),LAST=G.t.length-1;
+const at=i=>Object.keys(G.f).map(c=>{const apps={};let n=0;for(const id in G.f[c]){const v=G.f[c][id][i];if(v){apps[id]=v;n+=v}}return {c,n,name:NM[c],apps}}).filter(r=>r.n).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name));
+let ROWS=at(LAST),R=Object.fromEntries(ROWS.map(r=>[r.c,r])),picked=null;
 const bk=n=>n>=500?5:n>=100?4:n>=20?3:n>=5?2:1;
 const cls=c=>'c'+(R[c]?' b'+bk(R[c].n):'')+(c=='AQ'?' aq':'');
 document.getElementById('wmap').innerHTML='<path class="sea" d="'+M.sphere+'"/>'+
   Object.keys(M.paths).map(c=>`<path class="${cls(c)}"${R[c]?` data-c="${c}"`:''} d="${M.paths[c]}"/>`).join('')+
   M.dots.map(o=>`<circle class="${cls(o.c)}" data-c="${o.c}" cx="${o.x}" cy="${o.y}" r="4.5"/>`).join('');
 const AN=M.appNames;
-const show=c=>{const r=R[c];if(!r)return;
+const show=c=>{const r=R[c];if(!r){if(NM[c]){picked=c;document.getElementById('readout').innerHTML=`<b>${esc(NM[c])}</b> <span>no installs yet</span>`}return}picked=c;
   const ap=Object.entries(r.apps).sort((a,b)=>b[1]-a[1]).map(([id,n])=>`${AN[id].replace(' Classic Shirt and Pants Maker','').replace(' für Claude','')} ${n}`).join(' · ');
-  document.getElementById('readout').innerHTML=`<b>${esc(r.name)}</b> ${r.n} install${r.n>1?'s':''} <span>${esc(ap)}</span>`;
+  document.getElementById('readout').innerHTML=`<b>${esc(r.name)}</b> ${r.n.toLocaleString()} install${r.n>1?'s':''} <span>${esc(ap)}</span>`;
   document.querySelectorAll('#wmap .sel').forEach(x=>x.classList.remove('sel'));
   document.querySelectorAll(`#wmap [data-c="${c}"]`).forEach(x=>x.classList.add('sel'))};
 const svg=document.getElementById('wmap');
 ['pointerover','click'].forEach(ev=>svg.addEventListener(ev,e=>{const el=e.target.closest('[data-c]');if(el)show(el.dataset.c)}));
 document.getElementById('legend').innerHTML=[['b1','1 to 4'],['b2','5 to 19'],['b3','20 to 99'],['b4','100 to 499'],['b5','500+']].map(([k,l])=>`<span><i class="${k}"></i>${l}</span>`).join('')+'<span>installs per market</span>';
-const li=r=>`<li><span>${esc(r.name)}</span><b>${r.n}</b></li>`;
-const head=M.rows.slice(0,10),mid=M.rows.slice(10).filter(r=>r.n>1),ones=M.rows.filter(r=>r.n==1);
-document.getElementById('top10').innerHTML=head.map(li).join('');
-document.getElementById('mid').innerHTML=mid.map(li).join('');
-document.getElementById('sum2').textContent=`${mid.length} more markets with 2 or more installs`;
-document.getElementById('ones').innerHTML=ones.map(li).join('');
-document.getElementById('sum1').textContent=`${ones.length} single-install markets, Antarctica included`;
+const li=r=>`<li><span>${esc(r.name)}</span><b>${r.n.toLocaleString()}</b></li>`;
+const lists=()=>{const head=ROWS.slice(0,10),mid=ROWS.slice(10).filter(r=>r.n>1),ones=ROWS.filter(r=>r.n==1);
+  document.getElementById('top10').innerHTML=head.map(li).join('');
+  document.getElementById('mid').innerHTML=mid.map(li).join('');
+  document.getElementById('sum2').textContent=`${mid.length} more markets with 2 or more installs`;
+  document.getElementById('ones').innerHTML=ones.map(li).join('');
+  document.getElementById('sum1').textContent=`${ones.length} single-install markets, Antarctica included`};
+(function(){
+  const DAY=86400000,d0=Date.parse(G.t[0]+'T00:00:00Z'),N=G.tot.length,W=400,H=96,T=18,X=i=>i/(N-1)*(W-8)+4;
+  const day=i=>new Date(d0+i*DAY).toISOString().slice(0,10),idx=k=>Math.round((Date.parse(k+'T00:00:00Z')-d0)/DAY);
+  const nice=k=>{const p=k.split('-');return `${MON[+p[1]-1]} ${+p[2]}, ${p[0]}`};
+  const back=(s,i)=>{while(i>0&&s[i]==null)i--;return i};
+  const slider=document.getElementById('when'),play=document.getElementById('play'),out=document.getElementById('wout');
+  const charts=[['Store installs, all six apps',G.tot,[5000,10000,15000]],['RoRoRo daily users',G.dau,[250,500,1000]]].map(([name,s,marks])=>{
+    const mx=Math.max(...s.filter(v=>v!=null)),Y=v=>H-v/mx*(H-T),pts=s.map((v,i)=>v==null?null:[X(i).toFixed(1),Y(v).toFixed(1)]).filter(Boolean);
+    const fig=document.createElement('figure');fig.className='gr';
+    fig.innerHTML=`<figcaption>${name}</figcaption><b></b><svg viewBox="0 0 ${W} ${H+18}" role="img" aria-label="${name}: ${s.find(v=>v!=null).toLocaleString()} on ${nice(day(0))}, ${s[back(s,N-1)].toLocaleString()} on ${nice(day(back(s,N-1)))}"><path class="ar" d="M${pts[0][0]},${H}L${pts.map(p=>p.join()).join('L')}L${pts[pts.length-1][0]},${H}Z"/><line class="bs" x1="0" x2="${W}" y1="${H}" y2="${H}"/><path class="ln" d="M${pts.map(p=>p.join()).join('L')}"/>`+
+      marks.map(m=>{const i=s.findIndex(v=>v>=m);return `<circle class="ms" cx="${X(i)}" cy="${Y(s[i])}" r="5"/><text x="${X(i)-9}" y="${Y(s[i])-5}" text-anchor="end">${m.toLocaleString()}</text>`}).join('')+
+      `<line class="cu" y1="${T-10}" y2="${H}"/><circle class="nw" r="5"/><text x="0" y="${H+14}">${MON[8]} 22</text><text x="${W}" y="${H+14}" text-anchor="end">${MON[0]} 1</text></svg>`;
+    document.getElementById('grow').append(fig);
+    const b=fig.querySelector('b'),cu=fig.querySelector('.cu'),nw=fig.querySelector('.nw'),svg=fig.querySelector('svg');
+    const put=i=>{i=back(s,i);b.innerHTML=`${s[i].toLocaleString()} <span>${nice(day(i))}</span>`;cu.setAttribute('x1',X(i));cu.setAttribute('x2',X(i));nw.setAttribute('cx',X(i));nw.setAttribute('cy',Y(s[i]))};
+    const from=e=>{const r=svg.getBoundingClientRect();return Math.max(0,Math.min(N-1,Math.round(((e.clientX-r.left)/r.width*W-4)/(W-8)*(N-1))))};
+    svg.addEventListener('pointermove',e=>put(from(e)));
+    svg.addEventListener('pointerleave',()=>put(idx(G.t[slider.value])));
+    svg.addEventListener('click',e=>{const k=from(e);stop();go(G.t.reduce((a,d,i)=>Math.abs(idx(d)-k)<Math.abs(idx(G.t[a])-k)?i:a,0))});
+    return put});
+  let timer=null;
+  const stop=()=>{clearInterval(timer);timer=null;play.textContent='Play'};
+  const go=i=>{slider.value=i;ROWS=at(i);R=Object.fromEntries(ROWS.map(r=>[r.c,r]));
+    document.querySelectorAll('#wmap [data-c]').forEach(x=>{const s=x.classList.contains('sel');x.setAttribute('class',cls(x.dataset.c)+(s?' sel':''))});
+    lists();if(picked)show(picked);charts.forEach(put=>put(idx(G.t[i])));
+    out.textContent=nice(G.t[i]);slider.setAttribute('aria-valuetext',`${nice(G.t[i])}: ${G.tot[idx(G.t[i])].toLocaleString()} installs in ${ROWS.length} markets`)};
+  slider.addEventListener('input',()=>{stop();go(+slider.value)});
+  play.addEventListener('click',()=>{if(timer)return stop();if(+slider.value==LAST)go(0);play.textContent='Pause';
+    timer=setInterval(()=>{go(+slider.value+1);if(+slider.value>=LAST)stop()},650)});
+  go(LAST);
+})();
 </script>

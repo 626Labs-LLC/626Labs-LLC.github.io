@@ -1,14 +1,15 @@
 # 626 Labs year in review
 
-An interactive timeline of the estate, July 2025 to 2026-12-31: 118 dated events in seven eras, an estate-wide commit heatmap, and a Microsoft Store install map. It was built as a private page first; nothing here links from the site.
+An interactive timeline of the estate, July 2025 to 2026-12-31: 132 dated events in seven eras, an estate-wide commit heatmap, and a Microsoft Store install map. It was built as a private page first; nothing here links from the site.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `page.tpl.html` | Layout, styles and script. Placeholders `__DATA__`, `__MAP__`, `__ACT__`. |
+| `page.tpl.html` | Layout, styles and script. Placeholders `__DATA__`, `__MAP__`, `__ACT__`, `__GROWTH__`. |
 | `page-data.json` | The events shown on the page, plus the header stats. |
 | `map.json` | Country geometry (Natural Earth, 110m) and Store installs per market, from `data/store-analytics.json` as of 2027-01-01. |
+| `growth.json` | 16 weekly Store snapshots per app and market, plus daily install totals and RoRoRo daily users, from the git history of `data/store-analytics.json`. Drives the date slider and the two small charts. |
 | `activity.json` | Commits per day across the estate's local clones, bots excluded, plus the Galaxy Genesis history. |
 | `build-map.mjs` | How `map.json` was made. Needs `world-atlas`, `topojson-client`, `d3-geo`, `i18n-iso-countries`. |
 | `build.py` | Inlines the data into one page. `build.py out.html` is standalone; `build.py out.html --theme <slug>` is the hosted build (see Theming). |
