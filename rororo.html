@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="release-reviewed" content="estevanhernandez-stack-ed/ROROROblox@v1.45.0.0" />
+<meta name="release-reviewed" content="estevanhernandez-stack-ed/ROROROblox@v1.47.0.0" />
 <title>RoRoRo: run multiple Roblox instances at once | 626Labs</title>
 <meta name="description" content="Run multiple Roblox instances at once, each signed in to a different saved account. Free, for Windows and macOS, with plugins. An independent third-party tool — not affiliated with Roblox Corporation." />
 <link rel="canonical" href="https://626labs.dev/rororo.html" />
@@ -798,7 +798,7 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
       </div>
       <div>
         <span class="k">Latest · Windows</span>
-        <span class="v" id="win-latest">v1.40</span>
+        <span class="v" id="win-latest">v1.47</span>
       </div>
       <div>
         <span class="k">Plugin host</span>
@@ -904,7 +904,7 @@ brew install --cask rororo</code>
       <div class="feature">
         <div class="key">01 · MULTI-INSTANCE</div>
         <h3>One-click multi-instance</h3>
-        <p>A tray toggle holds the Roblox singleton lock so multiple Roblox instances run side by side. The official client, unmodified — no injection, no DevTools, no registry edits. The tray ring reads at a glance: cyan on, slate off, magenta error.</p>
+        <p>A tray toggle holds the Roblox singleton lock so multiple Roblox instances run side by side. The official client, unmodified — no injection, no DevTools, no registry edits. The tray ring reads at a glance: cyan on, slate off, magenta error. Since 1.47 on Windows, if a game is open and only one Roblox window can run, RoRoRo warns you before a launch takes that game over. It says why, and can close Roblox or turn multi-instance back on for you.</p>
       </div>
       <div class="feature">
         <div class="key">02 · VAULT</div>
@@ -944,7 +944,7 @@ brew install --cask rororo</code>
       <div class="feature">
         <div class="key">09 · STREAMER MODE</div>
         <h3>Stream without leaking your alts</h3>
-        <p>One flip disguises the whole roster — stand-in names and hand-drawn avatars across every row, banner, modal, and Roblox window title. Private-server links hide behind a reveal-only pill. Disguises persist across restarts.</p>
+        <p>One flip disguises the whole roster — stand-in names and hand-drawn avatars across every row, banner, modal, and Roblox window title. Private-server links hide behind a reveal-only pill. Disguises persist across restarts. Since 1.47, turning it on also hides names that were already on screen.</p>
       </div>
       <div class="feature">
         <div class="key">10 · FPS LIMITER</div>
@@ -969,7 +969,7 @@ brew install --cask rororo</code>
       <div class="feature">
         <div class="key">14 · ALERTS</div>
         <h3>Alerts wherever you are</h3>
-        <p>Route any alert to the desktop, a Discord webhook you create, or your phone through Pushover or ntfy — in any mix per alert. Drops, memory warnings, recycle completions, and an every-two-hours all-good mark while your accounts run, so silence itself becomes the warning. You set how often each alert may repeat, and whether it sounds like the RoRoRo chime, the Windows default or nothing.</p>
+        <p>Route any alert to the desktop, a Discord webhook you create, or your phone through Pushover or ntfy — in any mix per alert. Drops, memory warnings, recycle completions, and an every-two-hours all-good mark while your accounts run, so silence itself becomes the warning. Since 1.46, drops and human checks reach your desktop without any setup, unless you've chosen otherwise. You set how often each alert may repeat, and whether it sounds like the RoRoRo chime, the Windows default or nothing.</p>
       </div>
       <div class="feature">
         <div class="key">15 · HISTORY</div>
@@ -1151,7 +1151,7 @@ brew install --cask rororo</code>
     </div>
 
     <div class="panel">
-      <p>A plugin is a <b>separate, signed Windows app</b> — its own process, never loaded into RoRoRo. It connects over a per-user named pipe, declares every capability it wants up front, and shows you a <b>consent sheet</b> before it gets any of them. You install one by pasting a GitHub release URL into <b>RoRoRo → Plugins</b>; RoRoRo verifies the SHA-256 before it unpacks anything. A plugin crash can't take RoRoRo down — the wall is intentional, and it is what keeps RoRoRo itself eligible for the Microsoft Store. Since 1.35 the Plugins page says why a plugin stopped, and offers Restart only when restarting can help.</p>
+      <p>A plugin is a <b>separate, signed Windows app</b> — its own process, never loaded into RoRoRo. It connects over a per-user named pipe, declares every capability it wants up front, and shows you a <b>consent sheet</b> before it gets any of them. You install one by pasting a GitHub release URL into <b>RoRoRo → Plugins</b>; RoRoRo asks for your consent before it downloads the plugin, and verifies the SHA-256 before it unpacks anything. A plugin crash can't take RoRoRo down — the wall is intentional, and it is what keeps RoRoRo itself eligible for the Microsoft Store. Since 1.35 the Plugins page says why a plugin stopped, and offers Restart only when restarting can help.</p>
     </div>
 
     <div class="plugin-list">
@@ -1195,8 +1195,8 @@ brew install --cask rororo</code>
         <ol class="steps">
           <li>Open <b>Plugins</b> from RoRoRo's main-window nav, or from the tray menu.</li>
           <li>Paste the plugin's <b>GitHub release directory URL</b> into Install — the parent path that holds its <code>manifest.json</code>, <code>manifest.sha256</code>, and <code>plugin.zip</code>.</li>
-          <li>RoRoRo fetches the manifest and <b>verifies the SHA-256</b> of the download against it — and refuses to extract on any mismatch.</li>
-          <li>Review the <b>consent sheet</b>. Every capability the plugin declared is itemized; toggle each one before it gets access.</li>
+          <li>RoRoRo reads the manifest and shows the <b>consent sheet</b>. Every capability the plugin declared is itemized; toggle each one before it gets access.</li>
+          <li>Click <b>Install</b>. Only then does RoRoRo download the plugin. It <b>verifies the SHA-256</b> against the manifest and refuses to extract on any mismatch.</li>
           <li><b>Start it from Plugins.</b> A new plugin is not set to start with RoRoRo, so click <b>Launch</b> on its row.</li>
         </ol>
       </div>

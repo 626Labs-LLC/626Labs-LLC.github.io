@@ -835,7 +835,7 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
           <li>Direct-download builds (v1.9+): open <b>Plugins</b> — the marketplace is built in. Pick a plugin, click <b>Install</b>, done.</li>
           <li>With <b>Ur Plug</b> installed (RoRoRo 1.45+): pick a plugin from its list inside RoRoRo, on any edition that installs plugins by link. Ur Plug only asks. RoRoRo does the install.</li>
           <li>On an older build, or to install anything by hand: click <b>Copy install URL</b> on a card here, then paste it into <b>Plugins → Install</b>.</li>
-          <li>RoRoRo fetches the manifest and <b>verifies the SHA-256</b> before unpacking anything, then shows a <b>consent sheet</b> — every capability the plugin wants, itemized, each one yours to allow.</li>
+          <li>RoRoRo reads the manifest and shows a <b>consent sheet</b>: every capability the plugin wants, itemized, each one yours to allow. It downloads the plugin only after you click <b>Install</b>, and <b>verifies the SHA-256</b> before unpacking anything.</li>
           <li><b>Start it from Plugins.</b> A new plugin is not set to start with RoRoRo, so click <b>Launch</b> on its row.</li>
           <li><b>Updates (1.45+):</b> about once a day, RoRoRo checks each plugin installed from a link for a newer version. An update shows its consent sheet before anything downloads. Capabilities you granted before arrive ticked, and new ones arrive unticked. One Settings switch, <b>Check installed plugins for updates</b>, turns it off.</li>
         </ol>
