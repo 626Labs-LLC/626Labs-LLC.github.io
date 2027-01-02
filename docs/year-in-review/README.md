@@ -8,7 +8,7 @@ An interactive timeline of the estate, July 2025 to 2026-09-29: 90 dated events 
 |---|---|
 | `page.tpl.html` | Layout, styles and script. Placeholders `__DATA__`, `__MAP__`, `__ACT__`. |
 | `page-data.json` | The events shown on the page, plus the header stats. |
-| `map.json` | Country geometry (Natural Earth, 110m) and Store installs per market, from `data/store-analytics.json` as of 2026-09-27. |
+| `map.json` | Country geometry (Natural Earth, 110m) and Store installs per market, from `data/store-analytics.json` as of 2027-01-01. |
 | `activity.json` | Commits per day across the estate's local clones, bots excluded, plus the Galaxy Genesis history. |
 | `build-map.mjs` | How `map.json` was made. Needs `world-atlas`, `topojson-client`, `d3-geo`, `i18n-iso-countries`. |
 | `build.py` | Inlines the data into one page. `build.py out.html` is standalone; `build.py out.html --theme <slug>` is the hosted build (see Theming). |
@@ -22,7 +22,8 @@ Store publish dates come from Partner Center `firstPublishedDate`. The Droplet's
 ## Two traps in the numbers
 
 - **GitHub release downloads are not an audience.** About 99% of ROROROblox's counter is installed apps polling manifests. See `scripts/asset-kind.mjs`. The page uses Store installs and daily users instead.
-- **The Store market table has no documented time window.** Read its counts as relative sizes, not as 30-day figures.
+- **The Store market table is a running total.** Microsoft does not document its window, but its growth from 2026-09-27 to 2027-01-01 (3,864 to 17,225) matches the daily installs over the same dates within about 2%. Do not quote it as a 30-day figure.
+- **The totals and the map move apart from the timeline.** They were refreshed on 2027-01-01. The events and the commit grid stop at 2026-09-29.
 
 ## Theming
 
