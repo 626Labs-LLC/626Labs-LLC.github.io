@@ -127,6 +127,11 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--y-cyan),var(--y-m
 .mk{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 18px;font:500 12px var(--y-f-mono);font-variant-numeric:tabular-nums}
 .mk li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--y-line);padding:3px 0;min-width:0}
 .mk li b{font-weight:500;color:var(--y-cyan)}
+.newm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px;margin-top:22px}
+.newm h3{font:600 16px var(--y-f-display);margin:0}
+.newm .mk{grid-template-columns:1fr;margin:8px 0 14px}
+.newm .mk b{color:var(--y-dim);white-space:nowrap}
+.newm .mk i{font-style:normal;color:var(--y-dim)}
 details.mkd{margin-top:14px;border:1px solid var(--y-line);background:var(--y-panel)}
 details.mkd summary{cursor:pointer;padding:10px 14px;font:500 13px var(--y-f-mono)}
 details.mkd summary:focus-visible{outline:2px solid var(--y-cyan);outline-offset:-2px}
@@ -169,6 +174,7 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
     <div class="mapbox"><svg id="wmap" viewBox="0 0 960 500" role="img" aria-label="World map shaded by Microsoft Store installs per market"></svg><p class="readout" id="readout"><span>Hover or tap a country. Small territories show as dots.</span></p></div>
     <div class="legend" id="legend"></div>
     <ol class="mk" id="top10"></ol>
+    <div class="newm"><div><h3>Newest markets</h3><ol class="mk" id="newlab"></ol></div><div><h3>New to one app</h3><ol class="mk" id="newapp"></ol></div></div>
     <details class="mkd"><summary id="sum2"></summary><ol class="mk" id="mid"></ol></details>
     <details class="mkd"><summary id="sum1"></summary><ol class="mk" id="ones"></ol></details>
     <div class="aq"><b>Antarctica is real.</b> The market table has one install tagged AQ, a RoRoRo download, alongside single installs in places like Tonga, Monaco, Yemen and the British Indian Ocean Territory.</div>
@@ -284,6 +290,8 @@ const lists=()=>{const head=ROWS.slice(0,10),mid=ROWS.slice(10).filter(r=>r.n>1)
   document.getElementById('sum2').textContent=`${mid.length} more markets with 2 or more installs`;
   document.getElementById('ones').innerHTML=ones.map(li).join('');
   document.getElementById('sum1').textContent=`${ones.length} single-install markets, Antarctica included`};
+const newest=k=>{for(const [id,f] of [['newlab',1],['newapp',0]]){const v=G.new.filter(n=>n[3]==f&&n[0]<=k).slice(-6).reverse();
+  document.getElementById(id).innerHTML=v.map(([d,c,a])=>`<li><span>${esc(NM[c])} <i>${esc(M.appNames[a])}</i></span><b>${MON[+d.slice(5,7)-1]} ${+d.slice(8)}</b></li>`).join('')||'<li><span><i>Counting starts September 22</i></span></li>'}};
 (function(){
   const DAY=86400000,d0=Date.parse(G.t[0]+'T00:00:00Z'),N=G.tot.length,W=400,H=96,T=18,X=i=>i/(N-1)*(W-8)+4;
   const day=i=>new Date(d0+i*DAY).toISOString().slice(0,10),idx=k=>Math.round((Date.parse(k+'T00:00:00Z')-d0)/DAY);
@@ -308,7 +316,7 @@ const lists=()=>{const head=ROWS.slice(0,10),mid=ROWS.slice(10).filter(r=>r.n>1)
   const stop=()=>{clearInterval(timer);timer=null;play.textContent='Play'};
   const go=i=>{slider.value=i;ROWS=at(i);R=Object.fromEntries(ROWS.map(r=>[r.c,r]));
     document.querySelectorAll('#wmap [data-c]').forEach(x=>{const s=x.classList.contains('sel');x.setAttribute('class',cls(x.dataset.c)+(s?' sel':''))});
-    lists();if(picked)show(picked);charts.forEach(put=>put(idx(G.t[i])));
+    lists();newest(G.t[i]);if(picked)show(picked);charts.forEach(put=>put(idx(G.t[i])));
     out.textContent=nice(G.t[i]);slider.setAttribute('aria-valuetext',`${nice(G.t[i])}: ${G.tot[idx(G.t[i])].toLocaleString()} installs in ${ROWS.length} markets`)};
   slider.addEventListener('input',()=>{stop();go(+slider.value)});
   play.addEventListener('click',()=>{if(timer)return stop();if(+slider.value==LAST)go(0);play.textContent='Pause';
