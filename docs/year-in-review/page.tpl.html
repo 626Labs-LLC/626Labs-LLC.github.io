@@ -119,9 +119,9 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateX(3px)}}
 </style>
 <div class="wrap">
-  <div class="eyebrow">626Labs LLC · through 2026-09-29</div>
-  <h1>From a Roblox game to <em>165 markets</em></h1>
-  <p class="lede">A Roblox game in July, a work tool on August 8, a cloud server a week later, a first commit in October. Eleven months on: a dashboard, fourteen plugins, six Store apps, a site that re-themes itself, and Claude driving Roblox behind consent gates.</p>
+  <div class="eyebrow">626Labs LLC · timeline through 2026-09-29 · totals as of 2027-01-01</div>
+  <h1>From a Roblox game to <em>176 markets</em></h1>
+  <p class="lede">A Roblox game in July, a work tool on August 8, a cloud server a week later, a first commit in October. Fourteen months on: a dashboard, eighteen plugins, six Store apps, a site that re-themes itself, and Claude driving Roblox behind consent gates.</p>
   <div class="stats" id="stats"></div>
   <div class="filters" id="filters" role="group" aria-label="Filter timeline"></div>
   <div class="cols">
@@ -133,21 +133,21 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
       <div class="pgrid" id="pgrid"></div>
       <p class="pread" id="pread">Hover a day.</p>
       <div class="pleg" id="pleg"></div>
-      <p class="pnote">One cell per day, one row per week, Sunday to Saturday. Bots excluded. Outlined days carry a headline moment.</p>
+      <p class="pnote">One cell per day, one row per week, Sunday to Saturday, through September 29. Bots excluded. Outlined days carry a headline moment.</p>
     </aside>
   </div>
   <section class="reach">
-    <div class="eyebrow">Microsoft Store · snapshot 2026-09-27</div>
+    <div class="eyebrow">Microsoft Store · snapshot 2027-01-01</div>
     <h2>Where the installs are</h2>
-    <p class="lede" style="margin:0">165 markets have a tracked install across the six Store apps, about three in four outside the US. The table does not say what period it covers, so read the counts as relative sizes.</p>
+    <p class="lede" style="margin:0">17,225 installs in 176 markets across the six Store apps, about four in five outside the US. The counts are running totals. On September 27 the same table read 3,864 installs in 165 markets.</p>
     <div class="mapbox"><svg id="wmap" viewBox="0 0 960 500" role="img" aria-label="World map shaded by Microsoft Store installs per market"></svg><p class="readout" id="readout"><span>Hover or tap a country. Small territories show as dots.</span></p></div>
     <div class="legend" id="legend"></div>
     <ol class="mk" id="top10"></ol>
     <details class="mkd"><summary id="sum2"></summary><ol class="mk" id="mid"></ol></details>
     <details class="mkd"><summary id="sum1"></summary><ol class="mk" id="ones"></ol></details>
-    <div class="aq"><b>Antarctica is real.</b> The market table has one install tagged AQ, a RoRoRo download, alongside single installs in places like Qatar, Yemen and the British Indian Ocean Territory.</div>
+    <div class="aq"><b>Antarctica is real.</b> The market table has one install tagged AQ, a RoRoRo download, alongside single installs in places like Tonga, Monaco, Yemen and the British Indian Ocean Territory.</div>
   </section>
-  <p class="foot">Sources: git history across the estate, 626 dashboard decisions, Partner Center first-publish dates, Medium and X article lists, Store analytics snapshot. Generated 2026-09-29.</p>
+  <p class="foot">Sources: git history across the estate, 626 dashboard decisions, Partner Center first-publish dates, Medium and X article lists, Store analytics snapshot of 2027-01-01. Timeline generated 2026-09-29, totals updated 2027-01-01.</p>
 </div>
 <script>
 const D=__DATA__;
@@ -165,7 +165,7 @@ const fmt=e=>{const p=e.date.split('-');return p.length==3?`${MON[+p[1]-1]} ${+p
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const S=D.stats;
 document.getElementById('stats').innerHTML=[
- [S.hubCommits.toLocaleString(),'hub commits'],[S.dashboardProjects,'dashboard projects'],[S.claudePlugins,'Claude plugins'],[S.storeApps,'Store apps'],[S.marketsCount,'Store markets'],[(3864).toLocaleString(),'Store installs'],[S.roroDau,'RoRoRo daily users']
+ [S.hubCommits.toLocaleString(),'hub commits, bots included'],[S.dashboardProjects,'dashboard projects'],[S.claudePlugins,'Claude plugins'],[S.storeApps,'Store apps'],[S.marketsCount,'Store markets'],[S.storeInstalls.toLocaleString(),'Store installs'],[S.roroDau,'RoRoRo daily users, 7-day average']
 ].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
 let cur='all',hlOnly=false;
 const F=document.getElementById('filters');
@@ -231,7 +231,7 @@ const ACT=__ACT__;
 })();
 const M=__MAP__;
 const R=Object.fromEntries(M.rows.map(r=>[r.c,r]));
-const bk=n=>n>=100?5:n>=20?4:n>=5?3:n>=2?2:1;
+const bk=n=>n>=500?5:n>=100?4:n>=20?3:n>=5?2:1;
 const cls=c=>'c'+(R[c]?' b'+bk(R[c].n):'')+(c=='AQ'?' aq':'');
 document.getElementById('wmap').innerHTML='<path class="sea" d="'+M.sphere+'"/>'+
   Object.keys(M.paths).map(c=>`<path class="${cls(c)}"${R[c]?` data-c="${c}"`:''} d="${M.paths[c]}"/>`).join('')+
@@ -244,7 +244,7 @@ const show=c=>{const r=R[c];if(!r)return;
   document.querySelectorAll(`#wmap [data-c="${c}"]`).forEach(x=>x.classList.add('sel'))};
 const svg=document.getElementById('wmap');
 ['pointerover','click'].forEach(ev=>svg.addEventListener(ev,e=>{const el=e.target.closest('[data-c]');if(el)show(el.dataset.c)}));
-document.getElementById('legend').innerHTML=[['b1','1'],['b2','2 to 4'],['b3','5 to 19'],['b4','20 to 99'],['b5','100+']].map(([k,l])=>`<span><i class="${k}"></i>${l}</span>`).join('')+'<span>installs per market</span>';
+document.getElementById('legend').innerHTML=[['b1','1 to 4'],['b2','5 to 19'],['b3','20 to 99'],['b4','100 to 499'],['b5','500+']].map(([k,l])=>`<span><i class="${k}"></i>${l}</span>`).join('')+'<span>installs per market</span>';
 const li=r=>`<li><span>${esc(r.name)}</span><b>${r.n}</b></li>`;
 const head=M.rows.slice(0,10),mid=M.rows.slice(10).filter(r=>r.n>1),ones=M.rows.filter(r=>r.n==1);
 document.getElementById('top10').innerHTML=head.map(li).join('');

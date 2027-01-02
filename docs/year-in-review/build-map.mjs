@@ -24,7 +24,7 @@ for(const [id,a] of Object.entries(sa.apps)){
   }
 }
 const rows=Object.entries(totals).map(([c,n])=>({c,n,name:iso.getName(c,'en')||names[c]||c,drawn:!!paths[c],apps:byApp[c]})).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name));
-const LL={SG:[1.35,103.82],HK:[22.3,114.17],BH:[26.07,50.55],VI:[18.34,-64.9],BB:[13.19,-59.54],MO:[22.2,113.54],MV:[3.2,73.22],MU:[-20.3,57.55],RE:[-21.1,55.5],VC:[12.98,-61.29],AS:[-14.3,-170.7],AG:[17.06,-61.8],AW:[12.5,-69.97],BM:[32.3,-64.75],IO:[-6.3,71.9],GD:[12.12,-61.68],GP:[16.25,-61.58],GU:[13.44,144.79],MT:[35.9,14.4],MQ:[14.64,-61.02],MP:[15.2,145.75],SM:[43.94,12.46]};
+const LL={SG:[1.35,103.82],HK:[22.3,114.17],BH:[26.07,50.55],VI:[18.34,-64.9],BB:[13.19,-59.54],MO:[22.2,113.54],MV:[3.2,73.22],MU:[-20.3,57.55],RE:[-21.1,55.5],VC:[12.98,-61.29],AS:[-14.3,-170.7],AG:[17.06,-61.8],AW:[12.5,-69.97],BM:[32.3,-64.75],IO:[-6.3,71.9],GD:[12.12,-61.68],GP:[16.25,-61.58],GU:[13.44,144.79],MT:[35.9,14.4],MQ:[14.64,-61.02],MP:[15.2,145.75],SM:[43.94,12.46],IM:[54.23,-4.55],TO:[-21.18,-175.2],MC:[43.74,7.42],GG:[49.45,-2.58]};
 const dots=rows.filter(r=>!r.drawn).map(r=>{const p=proj([LL[r.c][1],LL[r.c][0]]);return {c:r.c,x:+p[0].toFixed(1),y:+p[1].toFixed(1)}});
 fs.writeFileSync('map.json',JSON.stringify({paths,dots,rows,appNames,sphere:path({type:'Sphere'})}));
 console.log(rows.length,'markets', rows.filter(r=>!r.drawn).length,'undrawn:',rows.filter(r=>!r.drawn).map(r=>r.c+':'+r.n).join(' '));

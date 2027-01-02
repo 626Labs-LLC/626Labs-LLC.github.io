@@ -53,12 +53,12 @@ if theme:
     # (conundrum.html is the reference).
     tpl = tpl.replace(
         "<title>626 Labs Year One</title>",
-        '<title>The Year in Review · From a Roblox game to 165 markets · 626 Labs</title>\n'
+        '<title>The Year in Review · From a Roblox game to 176 markets · 626 Labs</title>\n'
         '<meta name="description" content="Where 626 Labs actually came from: a dated timeline '
-        'from the first Roblox game through Store reach in 165 markets, with a commit heatmap and '
+        'from the first Roblox game through Store reach in 176 markets, with a commit heatmap and '
         'an install map.">\n'
         '<meta property="og:title" content="626 Labs, the Year in Review">\n'
-        '<meta property="og:description" content="From a Roblox game to 165 markets '
+        '<meta property="og:description" content="From a Roblox game to 176 markets '
         '— the dated timeline.">\n'
         '<meta property="og:type" content="website">\n'
         '<meta property="og:url" content="https://626labs.dev/year-in-review.html">\n'
