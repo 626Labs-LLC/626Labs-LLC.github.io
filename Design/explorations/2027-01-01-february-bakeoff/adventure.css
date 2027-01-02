@@ -18,7 +18,9 @@ html>body{font-weight:600}
 .hero-actions{align-items:center}.hero-actions .btn{color:#231A4D;font-weight:800}
 .hero-actions .btn-primary{background:#FFD83D;border:4px solid #231A4D;border-radius:99px;padding:11px 24px;text-decoration:none;box-shadow:0 6px 0 #231A4D}
 .hero-actions .btn-primary:hover{transform:translateY(3px);box-shadow:0 3px 0 #231A4D}
-.scene{height:clamp(330px,44vw,660px);margin-top:-10px}.scene svg{display:block;width:100%;height:100%;max-width:none}
+/* The art is 1440x640 and never cropped on top: past the cap it stays centered
+   and its hills run on past both edges. On phones the sides run off instead. */
+.scene{height:clamp(330px,44.45vw,720px);overflow:hidden}.scene svg{display:block;position:relative;left:50%;transform:translateX(-50%);height:100%;width:auto;aspect-ratio:1440/640;max-width:none;overflow:visible}
 .scene .pal{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
 .scene .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}.scene .bob{animation:bob 7s ease-in-out infinite alternate}
 .scene .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame .9s ease-in-out infinite alternate}.scene .pal.hop{animation:hop .6s ease-out}
