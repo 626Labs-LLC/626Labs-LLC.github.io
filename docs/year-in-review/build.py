@@ -30,7 +30,7 @@ if theme:
 out = args[0] if args else "year-one.html"
 
 tpl = (here / "page.tpl.html").read_text(encoding="utf-8")
-for key, name in (("__DATA__", "page-data.json"), ("__MAP__", "map.json"), ("__ACT__", "activity.json")):
+for key, name in (("__DATA__", "page-data.json"), ("__MAP__", "map.json"), ("__ACT__", "activity.json"), ("__GROWTH__", "growth.json")):
     tpl = tpl.replace(key, (here / name).read_text(encoding="utf-8"))
 
 if theme:
