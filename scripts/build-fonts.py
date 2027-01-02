@@ -65,6 +65,14 @@ ARCHIVO_ITALIC_TTF = FONTS / "Archivo-Italic-Variable.ttf"
 BRICOLAGE_URL = "https://github.com/google/fonts/raw/main/ofl/bricolagegrotesque/BricolageGrotesque%5Bopsz%2Cwdth%2Cwght%5D.ttf"
 BRICOLAGE_TTF = FONTS / "BricolageGrotesque-Variable.ttf"
 
+# Nunito (The Nunito Project, SIL OFL), the Adventure's text face (2027-02),
+# roman and italic, wght 200-1000. Its display face, Bagel Fat One, is static
+# and shipped as a hand-made Latin subset, so it is not in this script.
+NUNITO_ROMAN_URL = "https://github.com/google/fonts/raw/main/ofl/nunito/Nunito%5Bwght%5D.ttf"
+NUNITO_ITALIC_URL = "https://github.com/google/fonts/raw/main/ofl/nunito/Nunito-Italic%5Bwght%5D.ttf"
+NUNITO_ROMAN_TTF = FONTS / "Nunito-Variable.ttf"
+NUNITO_ITALIC_TTF = FONTS / "Nunito-Italic-Variable.ttf"
+
 # (upstream URL, local TTF) — fetched once, then treated like any vendored
 # source. Each is sanity-checked for a wght axis before it is trusted.
 UPSTREAM = [
@@ -74,6 +82,8 @@ UPSTREAM = [
     (ARCHIVO_ROMAN_URL, ARCHIVO_ROMAN_TTF),
     (ARCHIVO_ITALIC_URL, ARCHIVO_ITALIC_TTF),
     (BRICOLAGE_URL, BRICOLAGE_TTF),
+    (NUNITO_ROMAN_URL, NUNITO_ROMAN_TTF),
+    (NUNITO_ITALIC_URL, NUNITO_ITALIC_TTF),
 ]
 
 # (source TTF, output woff2) — every source must carry the full weight range
@@ -88,6 +98,8 @@ JOBS = [
     ("Archivo-Variable.ttf", "Archivo-Variable.woff2"),
     ("Archivo-Italic-Variable.ttf", "Archivo-Italic-Variable.woff2"),
     ("BricolageGrotesque-Variable.ttf", "BricolageGrotesque-Variable.woff2"),
+    ("Nunito-Variable.ttf", "Nunito-Variable.woff2"),
+    ("Nunito-Italic-Variable.ttf", "Nunito-Italic-Variable.woff2"),
 ]
 
 

@@ -89,6 +89,33 @@
   src: url('/fonts/BricolageGrotesque-Variable.woff2') format('woff2');
 }
 
+/* Bagel Fat One (The Bagel Fat Project, SIL OFL) and Nunito (The Nunito
+   Project, SIL OFL): the Adventure's two faces (2027-02). Bagel Fat One has one
+   weight; the range below is declared so a bold head uses it as drawn instead
+   of a browser-smeared fake bold. Its woff2 is a Latin subset (the full face
+   carries Hangul), so scripts/build-fonts.py does not rebuild it. */
+@font-face {
+  font-family: 'Bagel Fat One';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/BagelFatOne-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/Nunito-Variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/Nunito-Italic-Variable.woff2') format('woff2');
+}
+
 /* EsteFont Pro: Este's own handwriting (626Labs LLC, not OFL; used here by
    its owner). Static Regular + Bold, shipped as built woff2 from the 3.000
    release (2026-10-06), so scripts/build-fonts.py does not touch it.
