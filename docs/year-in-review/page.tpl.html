@@ -58,7 +58,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--y-cyan),var(--y-m
 .pulse h2{font-size:15px;margin:2px 0 4px}
 .pulse .sum{font:500 11px var(--y-f-mono);color:var(--y-dim);line-height:1.5;margin:0 0 10px}
 .pulse .sum b{color:var(--y-fg);font-weight:500}
-.pgrid{position:relative;display:grid;grid-template-columns:26px repeat(7,1fr);grid-template-rows:repeat(var(--weeks),1fr);gap:2px;height:calc(100vh - 210px);min-height:440px}
+.pgrid{position:relative;display:grid;grid-template-columns:26px repeat(7,1fr);grid-template-rows:repeat(var(--weeks),1fr);gap:2px;height:calc(100vh - 340px);min-height:440px}
 .pgrid .ml{font:500 9px/1 var(--y-f-mono);color:var(--y-dim);align-self:center;white-space:nowrap}
 .pd{background:color-mix(in srgb,var(--y-line) 45%,var(--y-panel));cursor:pointer;min-width:0}
 .pd.l1{background:color-mix(in srgb,var(--y-cyan) 28%,var(--y-panel))}
@@ -119,7 +119,7 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateX(3px)}}
 </style>
 <div class="wrap">
-  <div class="eyebrow">626Labs LLC · timeline through 2026-09-29 · totals as of 2027-01-01</div>
+  <div class="eyebrow">626Labs LLC · through 2026-12-31 · Store totals as of 2027-01-01</div>
   <h1>From a Roblox game to <em>176 markets</em></h1>
   <p class="lede">A Roblox game in July, a work tool on August 8, a cloud server a week later, a first commit in October. Fourteen months on: a dashboard, eighteen plugins, six Store apps, a site that re-themes itself, and Claude driving Roblox behind consent gates.</p>
   <div class="stats" id="stats"></div>
@@ -133,7 +133,7 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
       <div class="pgrid" id="pgrid"></div>
       <p class="pread" id="pread">Hover a day.</p>
       <div class="pleg" id="pleg"></div>
-      <p class="pnote">One cell per day, one row per week, Sunday to Saturday, through September 29. Bots excluded. Outlined days carry a headline moment.</p>
+      <p class="pnote">One cell per day, one row per week, Sunday to Saturday, through December 31. Bots and automatic config backups excluded. Outlined days carry a headline moment.</p>
     </aside>
   </div>
   <section class="reach">
@@ -147,7 +147,7 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
     <details class="mkd"><summary id="sum1"></summary><ol class="mk" id="ones"></ol></details>
     <div class="aq"><b>Antarctica is real.</b> The market table has one install tagged AQ, a RoRoRo download, alongside single installs in places like Tonga, Monaco, Yemen and the British Indian Ocean Territory.</div>
   </section>
-  <p class="foot">Sources: git history across the estate, 626 dashboard decisions, Partner Center first-publish dates, Medium and X article lists, Store analytics snapshot of 2027-01-01. Timeline generated 2026-09-29, totals updated 2027-01-01.</p>
+  <p class="foot">Sources: git history across the estate, 626 dashboard decisions, Partner Center first-publish dates, Medium and X article lists, Store analytics snapshot of 2027-01-01. Updated 2027-01-01.</p>
 </div>
 <script>
 const D=__DATA__;
@@ -159,7 +159,9 @@ const ERAS=[
  ['2026-01','Platform','Jan to mid Apr 2026','Agent OS, the dashboard agent that reaches every project, brings Cloud Functions and the MCP server, and the plugin family starts.'],
  ['2026-04-17','Surface','mid Apr to May 2026','626labs.dev, the design system, the admin, the first Store apps.'],
  ['2026-06','Voice and reach','Jun to Aug 2026','626 Day, Discord, launch copy, theme rotation, Claude at the controls.'],
- ['2026-09','Production','Sep 2026','Trailers in six languages, Store analytics, and Containment for Frontier AI.']];
+ ['2026-09','Production','Sep 2026','Trailers in six languages, Store analytics, and Containment for Frontier AI.'],
+ ['2026-10','On the desk','Oct to Nov 2026','Sanduhr moves onto the desktop, four more plugins arrive, and the site changes its own clothes for the first time.'],
+ ['2026-12','Doors open','Dec 2026','A public Discord, Code-Wrap, Terminal 626, a testers program, and 1,000 people a day in RoRoRo.']];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmt=e=>{const p=e.date.split('-');return p.length==3?`${MON[+p[1]-1]} ${+p[2]}, ${p[0]}`:p.length==2?`${MON[+p[1]-1]} ${p[0]}`:p[0]};
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -191,7 +193,7 @@ render();
 const ACT=__ACT__;
 (function(){
   const DAY=86400000, ymd=d=>d.toISOString().slice(0,10);
-  const start=new Date(Date.UTC(2025,6,20)), end=new Date(Date.UTC(2026,8,29));
+  const start=new Date(Date.UTC(2025,6,20)), end=new Date(Date.UTC(2026,11,31));
   const weeks=Math.ceil(((end-start)/DAY+1)/7);
   const hl=new Set(D.events.filter(e=>e.headline&&e.date.length==10).map(e=>e.date));
   const lv=n=>n>=114?5:n>=68?4:n>=32?3:n>=8?2:n>=1?1:0;
@@ -200,7 +202,7 @@ const ACT=__ACT__;
   for(let w=0;w<weeks;w++){
     const wd=new Date(start.getTime()+w*7*DAY);
     let lab='';
-    for(let i=0;i<7;i++){const d=new Date(wd.getTime()+i*DAY);if(d.getUTCDate()<=7&&i==0||d.getUTCDate()==1){const m=d.getUTCMonth();if(m!=prevM){prevM=m;lab=MON[m]+(m==0||w==0?" '"+String(d.getUTCFullYear()).slice(2):'')}}}
+    for(let i=0;i<7;i++){const d=new Date(wd.getTime()+i*DAY);if(d<=end&&(d.getUTCDate()<=7&&i==0||d.getUTCDate()==1)){const m=d.getUTCMonth();if(m!=prevM){prevM=m;lab=MON[m]+(m==0||w==0?" '"+String(d.getUTCFullYear()).slice(2):'')}}}
     if(w==0&&!lab){lab=MON[wd.getUTCMonth()]+" '"+String(wd.getUTCFullYear()).slice(2);prevM=wd.getUTCMonth()}
     h+=`<div class="ml">${lab}</div>`;
     for(let i=0;i<7;i++){
