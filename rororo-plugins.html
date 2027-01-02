@@ -843,7 +843,7 @@ ol.steps li::before{ content:counter(step); position:absolute; left:0; top:-1px;
       <div class="howto-col">
         <div class="howto-key">Why the Store build sends you here</div>
         <p>The Microsoft Store edition can't ship the in-app marketplace (Store policy draws the line at downloadable code), so <b>this page is its marketplace</b> — same catalog, same plugins.</p>
-        <p>Store users: plugins install the same way — <b>Copy install URL</b> here, paste into <b>Plugins → Install</b> in the app. The SHA-256 check and the consent sheet work identically on every edition.</p>
+        <p>Store users: plugins install the same way — <b>Copy install URL</b> here, paste into <b>Plugins → Install</b> in the app. The SHA-256 check and the consent sheet work identically on every edition. Since 1.48, the Store edition's Plugins page links straight here.</p>
         <p>Ur Plug does not change that. It is a plugin you install by link, like any other on this page, not a feature of the Store build. Once it is in, you can pick plugins from its list, and RoRoRo still does every install through its own consent sheet.</p>
         <p>Building your own? A plugin is a separate signed Windows app on the gRPC contract — ship <code>manifest.json</code> + <code>manifest.sha256</code> + <code>plugin.zip</code> as a GitHub release. Start at the <a href="https://github.com/estevanhernandez-stack-ed/ROROROblox/blob/main/docs/plugins/AUTHOR_GUIDE.md">plugin author guide</a>.</p>
       </div>

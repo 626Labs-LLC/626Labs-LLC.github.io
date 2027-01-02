@@ -182,7 +182,7 @@
           "ogImage": "/assets/video/rororo/rororo-launch-poster.jpg"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/ROROROblox@v1.47.0.0"
+          "estevanhernandez-stack-ed/ROROROblox@v1.48.0.0"
         ],
         "clickTrack": {
           "prefix": "rororo-click/",
@@ -235,7 +235,7 @@
               },
               {
                 "key": "Latest · Windows",
-                "value": "v1.47",
+                "value": "v1.48",
                 "id": "win-latest"
               },
               {
@@ -411,7 +411,7 @@
                   {
                     "key": "11 · PLUGINS",
                     "title": "Consent-gated plugins",
-                    "body": "Extend RoRoRo with out-of-process plugins — separate signed apps behind a per-capability consent sheet, SHA-verified at install. The Ur family (Task, OCR, AFK, Score, MCP and Plug) is live on the <a href=\"rororo-plugins.html\">marketplace</a>."
+                    "body": "Extend RoRoRo with out-of-process plugins — separate signed apps behind a per-capability consent sheet, SHA-verified at install. The Ur family (Task, OCR, AFK, Score, MCP and Plug) is live on the <a href=\"rororo-plugins.html\">marketplace</a>. Since 1.48, the Plugins page in the Microsoft Store edition links there too."
                   },
                   {
                     "key": "12 · UPDATES",
@@ -752,7 +752,7 @@
                   {
                     "tag": "In progress",
                     "title": "Help when Roblox breaks something",
-                    "body": "An FAQ built from what people actually write in, issue forms that say what to include and what never to paste, and a way to get support through the 626Labs Discord without a GitHub account."
+                    "body": "An FAQ built from what people actually write in, issue forms that say what to include and what never to paste, and a way to get support through the 626Labs Discord without a GitHub account. Since 1.48 on Windows, the About page links to the Discord, a video walkthrough of Ur Task and a short feedback form."
                   },
                   {
                     "tag": "Planned",
@@ -1906,7 +1906,7 @@
           "ogImage": "/assets/terminal-626/og-terminal-626.png"
         },
         "releaseReviewed": [
-          "estevanhernandez-stack-ed/626labs-terminal@v0.25.0"
+          "estevanhernandez-stack-ed/626labs-terminal@v0.26.0"
         ],
         "nav": [
           {
@@ -1936,7 +1936,7 @@
             "strip": [
               {
                 "key": "Latest",
-                "value": "v0.25.0"
+                "value": "v0.26.0"
               },
               {
                 "key": "Needs",
@@ -2022,7 +2022,7 @@
                   {
                     "key": "RESTART",
                     "title": "Your tabs come back",
-                    "body": "After an update, a crash or a close, up to 8 tabs from your first window reopen in the folders they started in, with the names you gave them."
+                    "body": "After an update, a crash or a close, up to 8 tabs from your first window reopen with the names you gave them, each in the folder its shell was last in. A tab with a Claude Code session reopens in the folder it started in."
                   }
                 ]
               },
@@ -2094,7 +2094,7 @@
                   {
                     "key": "YOUR LOOK",
                     "title": "Your colors, your break screen",
-                    "body": "Set the Stage's colors, your hosts' names and faces, and the picture and words for Stand by. They live in one settings file and a pictures folder."
+                    "body": "Pick one of six looks by name, two of them light, or set the Stage's colors yourself. Add your hosts' names and faces, and the picture and words for Stand by. It all lives in one settings file and a pictures folder."
                   }
                 ]
               },
@@ -5054,7 +5054,7 @@
                     "key": "Why the Store build sends you here",
                     "paragraphs": [
                       "The Microsoft Store edition can't ship the in-app marketplace (Store policy draws the line at downloadable code), so <b>this page is its marketplace</b> — same catalog, same plugins.",
-                      "Store users: plugins install the same way — <b>Copy install URL</b> here, paste into <b>Plugins → Install</b> in the app. The SHA-256 check and the consent sheet work identically on every edition.",
+                      "Store users: plugins install the same way — <b>Copy install URL</b> here, paste into <b>Plugins → Install</b> in the app. The SHA-256 check and the consent sheet work identically on every edition. Since 1.48, the Store edition's Plugins page links straight here.",
                       "Ur Plug does not change that. It is a plugin you install by link, like any other on this page, not a feature of the Store build. Once it is in, you can pick plugins from its list, and RoRoRo still does every install through its own consent sheet.",
                       "Building your own? A plugin is a separate signed Windows app on the gRPC contract — ship <code>manifest.json</code> + <code>manifest.sha256</code> + <code>plugin.zip</code> as a GitHub release. Start at the <a href=\"https://github.com/estevanhernandez-stack-ed/ROROROblox/blob/main/docs/plugins/AUTHOR_GUIDE.md\">plugin author guide</a>."
                     ]
