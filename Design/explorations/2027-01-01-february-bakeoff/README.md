@@ -11,5 +11,10 @@ Three full home pages with the real content, for choosing the February theme. No
 Build: `python build.py <out>` dresses the current `index.html`. `python bundle.py <out>` then makes
 one self-contained file per sample. Keep `<out>` outside the repo.
 
-These samples are not themes yet. The winner still needs the eleven theme files, self-hosted
-fonts, a `theme-doctor --browser` pass and a place in the queue. Keep all three sheets.
+**Adventure was picked on 2027-01-01** and is now `themes/adventure/`. Dawn and Polar stay here as
+candidates for a later month.
+
+Between the sample and the theme, the traffic cone and the toast were replaced by six of the lab's
+own apps, drawn by `party.py`. Their look (eyes, gloves, sneakers, pose angles) is the character
+kit from Este's SpriteSheet app. Their manners (walk, rest, dodge twice, tire, nap, always
+clickable) are Sanduhr's Desk Launcher spec, sections 6 and 7.

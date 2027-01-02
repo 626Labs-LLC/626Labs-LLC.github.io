@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Theme: adventure - utility archetype (February 2027).
+     The copy target for this archetype; see docs/theme-archetypes.md for who
+     reads it. The dress lives in the sibling stylesheets. -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{{UTILITY:HEAD}}
+<link rel="icon" type="image/png" href="/favicon-626.png" />
+
+<!-- Theme treatment layer — the utility archetype's chrome CSS lives
+     in the sibling utility.css (not embedded here), same file
+     press.html/privacy.html actually link. -->
+<link rel="stylesheet" href="/themes/adventure/archetypes/utility.css">
+<link rel="stylesheet" href="/assets/logos/signature.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html#top">
+      <span class="sig-wordmark" role="img" aria-label="626Labs"></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#work">Work</a>
+      <a href="plugins/#thesis">Thinking</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <a href="index.html#contact" class="nav-cta">
+      Get in touch
+      <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="page-hero-bg">
+    <div class="grid"></div>
+    <div class="glow"></div>
+  </div>
+  <div class="wrap page-hero-inner">
+    <div class="eyebrow">
+      <span class="pulse"></span>
+      <span>{{UTILITY:EYEBROW}}</span>
+    </div>
+    <h1 class="page-title">{{UTILITY:PAGE_TITLE}}</h1>
+{{UTILITY:PAGE_LEAD}}
+    <p class="page-meta">
+{{UTILITY:PAGE_META}}
+    </p>
+  </div>
+</header>
+
+{{UTILITY:BODY}}
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-meta">
+      &copy; 2026 626Labs LLC &middot; <span class="brand-tagline">Imagine Something Else.</span><br/>
+      &ldquo;Claude&rdquo; and &ldquo;claude.ai&rdquo; are trademarks of Anthropic PBC, used nominatively.
+    </div>
+    <div class="footer-links">
+{{UTILITY:FOOTER_LINKS}}
+      <a href="https://github.com/626Labs-LLC" target="_blank" rel="noopener">GitHub &#8599;</a>
+    </div>
+  </div>
+  <a class="site-signature" href="/" aria-label="626Labs, home"></a>
+</footer>
+
+<!-- GoatCounter — privacy-friendly, cookieless analytics. See goatcounter.com. -->
+<script data-goatcounter="https://626labs.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+</body>
+</html>

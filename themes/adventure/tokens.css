@@ -1,0 +1,143 @@
+/* ============================================================
+   Adventure - base tokens (February 2027).
+
+   A bright country where nearly everything is almost a character. Sky,
+   grass, sun and bubblegum, held together by one dark ink outline. Display
+   face Bagel Fat One (one weight), text face Nunito. Original characters
+   only. Design source:
+   Design/explorations/2027-01-01-february-bakeoff/ (signed off 2027-01-01).
+
+   Ink sits on every colored ground (sky, grass, sun, pink, lilac, pool,
+   cream, white); theme.json's contrastPairs grades each pair at 4.5:1 or
+   better. --ad-magenta #F22F89 is a fill, never type. --ink-950 is the
+   type on an accent fill, so here it is white.
+   ============================================================ */
+:root {
+  --navy-deep: #0f1f31;
+  --navy-mid:  #192e44;
+  --navy-hi:   #223a54;
+  --navy-line: #2a3a5c;
+  --ink-0:     #ffffff;
+
+  --cyan:      #087088;
+  --cyan-pale: #055466;
+  --cyan-dim:  #055466;
+  --magenta:   #A8145A;
+  --magenta-pale: #8F124C;
+  --ink-950:   #FFFFFF;
+  --ok:        #146B36;
+  --warn:      #8A4300;
+
+  --text:      #231A4D;
+  --text-sec:  #3B3168;
+  --text-dim:  #4E4479;
+  --text-mute: #4E4479;
+
+  --bg-0: var(--ad-ground);
+  --bg-1: #FFFFFF;
+  --bg-2: #FFF0B0;
+  --fg-1: var(--text);
+  --fg-2: var(--text-sec);
+  --fg-3: var(--text-dim);
+  --fg-muted: var(--text-mute);
+
+  --border-1: var(--ad-hair-color);
+  --border-2: var(--ad-card-line);
+  --border-strong: rgba(35,26,77,.6);
+  --border-accent: rgba(8,112,136,.5);
+
+  --brand-gradient: linear-gradient(135deg, #087088 0%, #A8145A 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(23,212,250,.18) 0%, rgba(242,47,137,.18) 100%);
+  --inner-stroke: 0 0 0 2px #231A4D, 0 6px 0 1px #231A4D;
+
+  --shadow-2: 0 4px 0 rgba(35,26,77,.16);
+  --shadow-3: 0 8px 0 rgba(35,26,77,.18);
+
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --dur-fast: 120ms;
+  --dur-med: 220ms;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+
+  --r-xs: 4px; --r-sm: 8px; --r-md: 16px; --r-lg: 22px; --r-xl: 28px;
+  --r-pill: 999px;
+
+  --font-display: 'Bagel Fat One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-body:    'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+:root {
+  /* The country. Each is a ground text may sit on, and each is graded in
+     theme.json's contrastPairs. */
+  --ad-ground:      #FFF6CF;   /* morning cream: the reading ground */
+  --ad-sky:         #7FE0FF;
+  --ad-sky-low:     #BDF0FF;
+  --ad-grass:       #A8E84A;
+  --ad-sun:         #FFD83D;
+  --ad-pink:        #FFB3D6;
+  --ad-lilac:       #E4D8FF;
+  --ad-pool:        #9CEBFF;
+
+  /* One ink outline holds every color together. */
+  --ad-ink:         #231A4D;
+  --ad-ink-2:       #3B3168;
+  --ad-ink-3:       #4E4479;
+  --ad-ink-muted:   #4E4479;
+
+  /* Accents dark enough to be type. --ad-cyan is the link and meter ink;
+     --ad-magenta is a fill and a pip, never type. */
+  --ad-cyan:            #087088;
+  --ad-cyan-ink:        #5B2FC0;
+  --ad-cyan-ink-hover:  #055466;
+  --ad-magenta:         #F22F89;
+  --ad-magenta-ink:     #A8145A;
+  --ad-magenta-ink-hover: #8F124C;
+  --ad-green-ink:       #A8145A;
+
+  /* Inside pages open under the sky; the cream laps at its foot. */
+  --ad-top:         var(--ad-sky);
+  --ad-field:       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 30' preserveAspectRatio='none'%3E%3Cpath d='M0 31V15Q40-12 80 15T160 15V31z' fill='%23FFF6CF'/%3E%3C/svg%3E") 0 100% / 160px 26px repeat-x, linear-gradient(#7FE0FF, #BDF0FF);
+
+  /* Cards: white, outlined, standing on their own shadow. */
+  --ad-card:        #FFFFFF;
+  --ad-card-line:   #231A4D;
+  --ad-radius:      26px;
+  --ad-gap:         26px;
+  --ad-line:        4px solid #231A4D;
+  --ad-drop:        0 8px 0 #231A4D;
+
+  /* The band: the night the country keeps for quotes and code. */
+  --ad-band:        #33287A;
+  --ad-band-ink:    #FFFFFF;
+  --ad-band-ink-2:  #E4D8FF;
+  --ad-screen:      #231A4D;
+  --ad-screen-ink:  #7FE3FA;
+
+  /* Rules. --ad-hair and --ad-heavy are BORDER SHORTHANDS. */
+  --ad-hair-color:  rgba(35,26,77,.28);
+  --ad-hair:        2px dashed var(--ad-hair-color);
+  --ad-heavy:       4px solid #231A4D;
+
+  --ad-underline:   2px;
+  --ad-underline-hover: 4px;
+  --ad-page:        1240px;
+  --ad-gutter:      32px;
+
+  /* The hand-written pages lay a near-black scrim behind bars and panels.
+     This is the first light ground to ask for a light one. */
+  --page-scrim:       rgba(255,255,255,.92);
+  --page-ghost-line:  rgba(35,26,77,.6);
+  --page-logo-plate:  #231A4D;
+  --ad-face:        var(--font-body);
+  --ad-mono:        var(--font-mono);
+  --ad-display-stretch: 100%;
+  --ad-display-weight:  400;
+}
+
+/* Base pins: Design/colors_and_type.css paints heads white for the dark site. */
+html { background: var(--bg-0); }
+body { background: var(--bg-0); color: var(--fg-1); font-family: var(--font-body); }
+h1, h2, h3, h4, h5, h6, p { color: var(--fg-1); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }

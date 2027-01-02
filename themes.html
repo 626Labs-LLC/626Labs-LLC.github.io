@@ -100,7 +100,7 @@
       z-index: 50;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      background: rgba(0,0,0, 0.72);
+      background: var(--page-scrim, rgba(0,0,0, 0.72));
       border-bottom: 1px solid var(--border-1);
     }
     .nav-inner {
@@ -418,6 +418,15 @@
   <h3 class="theme-name">Veil</h3>
   <p class="theme-thesis">Aurora as a material: a slow iridescent field behind smoked glass.</p>
 </a>
+
+<div class="theme-card queued">
+  <div class="theme-card-head">
+    <span class="theme-status queued">Queued</span>
+    <span class="theme-month">February 2027</span>
+  </div>
+  <h3 class="theme-name">Adventure</h3>
+  <p class="theme-thesis">A bright country where nearly everything is almost a character, the lab's own apps included.</p>
+</div>
 
 <a class="theme-card archived" href="/themes/archive/2026-12/">
   <img class="theme-thumb" src="/assets/themes/solstice-countdown.png" alt="Solstice Countdown thumbnail" loading="lazy" width="1440" height="900">
