@@ -781,3 +781,27 @@ def test_every_theme_home_links_testers():
     assert 'href="/testers/"' in _read("index.html")
     for shell in (ROOT / "themes").glob("*/archetypes/home.html"):
         assert 'href="/testers/"' in shell.read_text(encoding="utf-8"), shell
+
+
+def test_nested_pages_have_no_dead_relative_links():
+    """/live/ linked "privacy.html", which a browser reads as
+    /live/privacy.html: three dead links, found 2027-01-01."""
+    import html
+    import subprocess
+    import sys
+    root = Path(__file__).resolve().parents[1]
+    out = subprocess.run(
+        [sys.executable, str(root / "scripts" / "render-product-pages.py"), "--list-outputs"],
+        capture_output=True, text=True, check=True, cwd=root).stdout.split()
+    nested = [p.replace("\\", "/") for p in out if "/" in p.replace("\\", "/")]
+    assert "live/index.html" in nested
+    dead = []
+    for page in nested:
+        text = (root / page).read_text(encoding="utf-8")
+        for url in re.findall(r'\b(?:href|src|poster)="([^"]+)"', text):
+            if re.match(r"(?:[a-z][a-z0-9+.-]*:|/|#|\?)", url, re.I):
+                continue
+            path = re.split(r"[?#]", html.unescape(url))[0]
+            if not ((root / page).parent / path).exists():
+                dead.append(f"{page}: {url}")
+    assert dead == []
