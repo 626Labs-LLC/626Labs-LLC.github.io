@@ -71,7 +71,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--y-cyan),var(--y-m
 .pulse h2{font-size:15px;margin:2px 0 4px}
 .pulse .sum{font:500 11px var(--y-f-mono);color:var(--y-dim);line-height:1.5;margin:0 0 10px}
 .pulse .sum b{color:var(--y-fg);font-weight:500}
-.pgrid{position:relative;display:grid;grid-template-columns:26px repeat(7,1fr);grid-template-rows:repeat(var(--weeks),1fr);gap:2px;height:calc(100vh - 210px);min-height:440px}
+.pgrid{position:relative;display:grid;grid-template-columns:26px repeat(7,1fr);grid-template-rows:repeat(var(--weeks),1fr);gap:2px;height:calc(100vh - 340px);min-height:440px}
 .pgrid .ml{font:500 9px/1 var(--y-f-mono);color:var(--y-dim);align-self:center;white-space:nowrap}
 .pd{background:color-mix(in srgb,var(--y-line) 45%,var(--y-panel));cursor:pointer;min-width:0}
 .pd.l1{background:color-mix(in srgb,var(--y-cyan) 28%,var(--y-panel))}
@@ -147,7 +147,7 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">626Labs LLC · timeline through 2026-09-29 · totals as of 2027-01-01</div>
+  <div class="eyebrow">626Labs LLC · through 2026-12-31 · Store totals as of 2027-01-01</div>
   <h1>From a Roblox game to <em>176 markets</em></h1>
   <p class="lede">A Roblox game in July, a work tool on August 8, a cloud server a week later, a first commit in October. Fourteen months on: a dashboard, eighteen plugins, six Store apps, a site that re-themes itself, and Claude driving Roblox behind consent gates.</p>
   <div class="stats" id="stats"></div>
@@ -160,7 +160,7 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
         <div class="eyebrow">Code-Wrap 2026 · run December 31</div>
         <h2 id="wrapped-h">2026, wrapped</h2>
         <p>Thirteen cards on what the year took, read from the machines that did the work: 2,175 hours with an agent running, 19,990 commits, 1,069 releases tagged, and a streak that started August 16 and never broke.</p>
-        <p>Agents only count from the day their logs begin: Gemini CLI from January 23, Claude Code from June 26, Codex from July 13, Antigravity from November 4. Decisions are counted through December 7. Everything else runs to midday on December 31. The totals at the top of this page and the Store map are from January 1, 2027. The timeline and the commit grid stop at September 29, 2026.</p>
+        <p>Agents only count from the day their logs begin: Gemini CLI from January 23, Claude Code from June 26, Codex from July 13, Antigravity from November 4. Decisions are counted through December 7. Everything else runs to midday on December 31. The commit grid below counts main branches only, so its total differs from the card. The Store map and the totals at the top are from January 1, 2027.</p>
         <p><a class="wrapped-cta" href="/code-wrap/">Make your own with Code-Wrap</a></p>
       </div>
     </div>
@@ -190,7 +190,7 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
       <div class="pgrid" id="pgrid"></div>
       <p class="pread" id="pread">Hover a day.</p>
       <div class="pleg" id="pleg"></div>
-      <p class="pnote">One cell per day, one row per week, Sunday to Saturday, through September 29. Bots excluded. Outlined days carry a headline moment.</p>
+      <p class="pnote">One cell per day, one row per week, Sunday to Saturday, through December 31. Bots and automatic config backups excluded. Outlined days carry a headline moment.</p>
     </aside>
   </div>
   <section class="reach">
@@ -204,7 +204,7 @@ details.mkd .mk{margin:0;padding:0 14px 12px}
     <details class="mkd"><summary id="sum1"></summary><ol class="mk" id="ones"></ol></details>
     <div class="aq"><b>Antarctica is real.</b> The market table has one install tagged AQ, a RoRoRo download, alongside single installs in places like Tonga, Monaco, Yemen and the British Indian Ocean Territory.</div>
   </section>
-  <p class="foot">Sources: git history across the estate, 626 dashboard decisions, Partner Center first-publish dates, Medium and X article lists, Store analytics snapshot of 2027-01-01. Timeline generated 2026-09-29, totals updated 2027-01-01.</p>
+  <p class="foot">Sources: git history across the estate, 626 dashboard decisions, Partner Center first-publish dates, Medium and X article lists, Store analytics snapshot of 2027-01-01. Updated 2027-01-01.</p>
 </div>
 <script>
 const D={
@@ -1075,6 +1075,258 @@ const D={
    "detail": "The macro-maker repo is built for the Pet Sim event-day loop.",
    "confidence": "verified",
    "headline": false
+  },
+  {
+   "date": "2026-10-02",
+   "precision": "day",
+   "title": "Sanduhr leaves its window and moves onto the Mac desktop",
+   "category": "product",
+   "headline": true,
+   "confidence": "verified",
+   "detail": "Version 2.1.0 adds the Desk: the time, Claude usage and the day's meetings, drawn under your windows and around the camera notch."
+  },
+  {
+   "date": "2026-10-03",
+   "precision": "day",
+   "title": "Four more plugins join the hub, which makes eighteen",
+   "category": "plugin",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "Vibe Access, Vibe Glow, Vibe Runbook and Vibe Recall."
+  },
+  {
+   "date": "2026-10-06",
+   "precision": "day",
+   "title": "EsteFont Pro puts Este's handwriting on the site",
+   "category": "design",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "The font sets Este's own words and nothing else."
+  },
+  {
+   "date": "2026-10-11",
+   "precision": "day",
+   "title": "Product pages start coming from data instead of by hand",
+   "category": "website",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "By October 17 every product page on the hub is generated from one file."
+  },
+  {
+   "date": "2026-10-16",
+   "precision": "day",
+   "title": "Vibe Cartographer 1.13 takes over a list and runs it overnight",
+   "category": "plugin",
+   "headline": true,
+   "confidence": "verified",
+   "detail": "The /take command accepts a backlog, a findings report or a one-line ask, drops what is already done and works through the rest."
+  },
+  {
+   "date": "2026-10-18",
+   "precision": "day",
+   "title": "Sanduhr for Mac gets its own page",
+   "category": "product",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "It becomes the address that GitHub, Homebrew and the hub all share."
+  },
+  {
+   "date": "2026-10-22",
+   "precision": "day",
+   "title": "Sanduhr widgets get a signed catalog",
+   "category": "product",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "Widget packs install from inside the app, and each one is checked against the catalog's signature."
+  },
+  {
+   "date": "2026-11-01",
+   "precision": "day",
+   "title": "The monthly theme rotation runs itself for the first time",
+   "category": "automation",
+   "headline": true,
+   "confidence": "verified",
+   "detail": "Cyan Fade goes live on schedule with nobody at the keyboard. October's scheduled run failed and had to be started by hand."
+  },
+  {
+   "date": "2026-11-03",
+   "precision": "day",
+   "title": "RBX15 5.0 drops Electron for a native rebuild",
+   "category": "store",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "The Store package goes from 141 MB to about 69 MB, and the app makes no network requests."
+  },
+  {
+   "date": "2026-11-03",
+   "precision": "day",
+   "title": "The RoRoRo trailer is recut in eight voices, and RBX15 gets its first",
+   "category": "video",
+   "headline": false,
+   "confidence": "verified",
+   "detail": ""
+  },
+  {
+   "date": "2026-11-05",
+   "precision": "day",
+   "title": "RoRoRo 1.36 turns Games into a Library",
+   "category": "product",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "Every game you have played, favorited or saved, in one place, with a pick of which account plays it."
+  },
+  {
+   "date": "2026-11-17",
+   "precision": "day",
+   "title": "The home page starts showing what is being built right now",
+   "category": "website",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "On the bench lists the public repos with the most commits in the last two weeks."
+  },
+  {
+   "date": "2026-11-26",
+   "precision": "day",
+   "title": "Installs across the six Store apps pass 10,000",
+   "category": "store",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "The Store's market table read 10,075 that morning."
+  },
+  {
+   "date": "2026-12-01",
+   "precision": "day",
+   "title": "GitHub skips the rotation, so the rotation gets a watchdog",
+   "category": "automation",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "Solstice Countdown was started by hand that evening. The watchdog checks on the 2nd and 3rd and starts the job if it never ran."
+  },
+  {
+   "date": "2026-12-05",
+   "precision": "day",
+   "title": "The 626Labs Discord opens to everyone",
+   "category": "community",
+   "headline": true,
+   "confidence": "verified",
+   "detail": ""
+  },
+  {
+   "date": "2026-12-06",
+   "precision": "day",
+   "title": "Ten thousand strangers took a chance",
+   "category": "publishing",
+   "headline": true,
+   "confidence": "verified",
+   "detail": "A Field Note on RoRoRo passing 10,000 installs, and the clan that took a chance on it first."
+  },
+  {
+   "date": "2026-12-06",
+   "precision": "day",
+   "title": "Sanduhr becomes Sanduhr Desk 5.0 on Windows",
+   "category": "product",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "It ships for x64 and for Arm PCs."
+  },
+  {
+   "date": "2026-12-08",
+   "precision": "day",
+   "title": "Code-Wrap goes public",
+   "category": "tool",
+   "headline": true,
+   "confidence": "verified",
+   "detail": "One command turns the agent logs and git history already on your machine into a year in review. The cards at the top of this page came from it."
+  },
+  {
+   "date": "2026-12-08",
+   "precision": "day",
+   "title": "RoRoRo speaks nine languages",
+   "category": "product",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "Version 1.43 adds Turkish and Indonesian."
+  },
+  {
+   "date": "2026-12-14",
+   "precision": "day",
+   "title": "A tray app lets the dashboard reach a PC, with the person in charge of it",
+   "category": "agent",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "Version 0.1.0 can show a notification, ask a question, open an allowed file or open a terminal. It grows into Terminal 626."
+  },
+  {
+   "date": "2026-12-15",
+   "precision": "day",
+   "title": "Ur Plug joins the RoRoRo plugins",
+   "category": "plugin",
+   "headline": false,
+   "confidence": "verified",
+   "detail": ""
+  },
+  {
+   "date": "2026-12-16",
+   "precision": "day",
+   "title": "626 Mod Launcher learns German, Russian and Chinese",
+   "category": "product",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "Every screen was measured in every language, and the language switches without a restart."
+  },
+  {
+   "date": "2026-12-22",
+   "precision": "day",
+   "title": "Testers get a page of their own",
+   "category": "community",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "It follows one roadmap page for every app, published the day before."
+  },
+  {
+   "date": "2026-12-25",
+   "precision": "day",
+   "title": "Christmas is RoRoRo's biggest day yet, with 332 installs",
+   "category": "store",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "September's record was 71."
+  },
+  {
+   "date": "2026-12-27",
+   "precision": "day",
+   "title": "The terminal takes its name: Terminal 626",
+   "category": "product",
+   "headline": true,
+   "confidence": "verified",
+   "detail": "Two days later it has broadcast mode, which hides private text on a stream, and the Stage, which turns a Claude Code session into cards a viewer can read."
+  },
+  {
+   "date": "2026-12-29",
+   "precision": "day",
+   "title": "RoRoRo's plugins get a live page",
+   "category": "video",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "Nine accounts play Pet Simulator 99 on a YouTube stream, with an AI commentator."
+  },
+  {
+   "date": "2026-12-30",
+   "precision": "day",
+   "title": "RoRoRo passes 1,000 people in one day",
+   "category": "store",
+   "headline": true,
+   "confidence": "verified",
+   "detail": "1,028 daily users, up from 167 in late September."
+  },
+  {
+   "date": "2026-12-31",
+   "precision": "day",
+   "title": "Three machines report in for the year",
+   "category": "tool",
+   "headline": false,
+   "confidence": "verified",
+   "detail": "Code-Wrap collects from two PCs and a Mac. Feedback opens on the site the same day."
   }
  ],
  "stats": {
@@ -1113,7 +1365,9 @@ const ERAS=[
  ['2026-01','Platform','Jan to mid Apr 2026','Agent OS, the dashboard agent that reaches every project, brings Cloud Functions and the MCP server, and the plugin family starts.'],
  ['2026-04-17','Surface','mid Apr to May 2026','626labs.dev, the design system, the admin, the first Store apps.'],
  ['2026-06','Voice and reach','Jun to Aug 2026','626 Day, Discord, launch copy, theme rotation, Claude at the controls.'],
- ['2026-09','Production','Sep 2026','Trailers in six languages, Store analytics, and Containment for Frontier AI.']];
+ ['2026-09','Production','Sep 2026','Trailers in six languages, Store analytics, and Containment for Frontier AI.'],
+ ['2026-10','On the desk','Oct to Nov 2026','Sanduhr moves onto the desktop, four more plugins arrive, and the site changes its own clothes for the first time.'],
+ ['2026-12','Doors open','Dec 2026','A public Discord, Code-Wrap, Terminal 626, a testers program, and 1,000 people a day in RoRoRo.']];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmt=e=>{const p=e.date.split('-');return p.length==3?`${MON[+p[1]-1]} ${+p[2]}, ${p[0]}`:p.length==2?`${MON[+p[1]-1]} ${p[0]}`:p[0]};
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -1142,10 +1396,10 @@ function render(){
 }
 render();
 
-const ACT={"2026-09-14": 184, "2026-09-13": 272, "2026-09-11": 58, "2026-09-05": 40, "2026-09-04": 133, "2026-09-03": 58, "2026-08-30": 52, "2026-08-20": 86, "2026-08-19": 28, "2026-08-18": 90, "2026-08-17": 17, "2026-08-16": 23, "2026-08-09": 102, "2026-08-05": 61, "2026-08-04": 196, "2026-08-03": 180, "2026-08-02": 112, "2026-07-24": 42, "2026-07-19": 48, "2026-07-08": 37, "2026-07-07": 59, "2026-07-03": 119, "2026-07-01": 76, "2026-06-26": 39, "2026-06-20": 66, "2026-06-19": 35, "2026-06-18": 65, "2026-06-17": 15, "2026-06-15": 90, "2026-06-14": 128, "2026-06-13": 94, "2026-06-12": 36, "2026-06-06": 81, "2026-06-03": 21, "2026-06-02": 110, "2026-05-31": 33, "2026-05-30": 88, "2026-05-29": 92, "2026-05-28": 205, "2026-05-27": 96, "2026-05-26": 150, "2026-05-25": 192, "2026-05-24": 202, "2026-05-23": 213, "2026-07-25": 28, "2026-04-28": 28, "2026-03-17": 9, "2026-09-28": 108, "2026-09-27": 83, "2026-09-21": 66, "2026-09-17": 17, "2026-09-15": 133, "2026-09-10": 47, "2026-09-09": 56, "2026-09-08": 78, "2026-09-02": 4, "2026-08-21": 68, "2026-08-12": 191, "2026-08-11": 154, "2026-07-12": 99, "2026-07-11": 148, "2026-07-10": 50, "2026-07-06": 138, "2026-07-04": 43, "2026-06-21": 57, "2026-06-09": 126, "2026-06-01": 111, "2026-05-22": 48, "2026-05-21": 109, "2026-05-20": 16, "2026-05-19": 35, "2026-05-18": 3, "2026-05-14": 36, "2026-05-11": 69, "2026-05-07": 105, "2026-05-05": 49, "2026-05-04": 59, "2026-04-30": 28, "2026-04-29": 41, "2026-04-27": 32, "2026-04-24": 10, "2026-04-23": 22, "2026-04-22": 30, "2026-04-21": 38, "2026-04-20": 74, "2026-04-19": 55, "2026-04-18": 24, "2026-04-17": 114, "2026-05-06": 48, "2026-09-24": 33, "2026-09-23": 81, "2026-09-16": 22, "2026-08-31": 1, "2026-08-23": 6, "2026-08-22": 13, "2026-08-13": 55, "2026-07-21": 29, "2026-07-20": 7, "2026-07-14": 8, "2026-03-13": 24, "2026-03-24": 3, "2026-04-14": 66, "2026-09-29": 50, "2026-09-22": 93, "2026-07-18": 64, "2026-07-17": 41, "2026-07-16": 36, "2026-07-15": 20, "2026-06-16": 7, "2026-06-08": 56, "2025-12-01": 1, "2025-11-29": 11, "2025-11-28": 21, "2025-11-25": 13, "2025-11-18": 24, "2025-11-17": 9, "2025-11-10": 1, "2025-11-09": 1, "2025-11-08": 11, "2025-11-07": 7, "2025-11-06": 20, "2025-11-05": 4, "2025-11-04": 4, "2026-02-26": 22, "2026-04-15": 114, "2026-04-05": 22, "2026-04-04": 23, "2026-03-05": 7, "2026-07-23": 38, "2026-07-22": 38, "2026-04-08": 77, "2026-04-01": 11, "2026-03-31": 5, "2026-03-28": 1, "2026-03-27": 36, "2026-03-26": 6, "2026-01-09": 1, "2026-09-12": 162, "2026-06-11": 6, "2026-06-10": 84, "2026-04-26": 98, "2026-04-25": 74, "2026-04-13": 54, "2026-04-12": 68, "2026-04-11": 102, "2026-04-10": 47, "2026-04-09": 45, "2026-04-07": 47, "2026-04-06": 18, "2026-03-25": 5, "2026-03-23": 16, "2026-03-16": 15, "2026-03-15": 9, "2026-03-14": 2, "2026-03-12": 5, "2026-03-11": 6, "2026-03-10": 2, "2026-03-09": 6, "2026-03-08": 1, "2026-03-07": 3, "2026-03-06": 4, "2026-03-04": 8, "2026-03-03": 19, "2026-03-02": 1, "2026-02-18": 4, "2026-02-17": 4, "2026-02-16": 10, "2026-02-14": 1, "2026-02-06": 9, "2026-02-05": 14, "2026-02-02": 4, "2026-01-30": 1, "2026-01-29": 7, "2025-12-18": 4, "2025-12-15": 10, "2025-12-14": 30, "2025-12-07": 60, "2025-12-06": 3, "2025-11-27": 3, "2025-11-26": 12, "2025-11-22": 30, "2025-11-21": 81, "2025-11-20": 54, "2025-11-19": 27, "2025-11-16": 14, "2025-11-15": 6, "2025-11-14": 9, "2025-11-12": 15, "2025-11-11": 21, "2025-10-30": 6, "2025-10-29": 6, "2025-10-28": 4, "2026-04-02": 32, "2026-09-20": 63, "2026-09-19": 11, "2026-09-07": 119, "2026-09-06": 77, "2026-08-10": 131, "2026-08-07": 1, "2026-08-01": 41, "2026-07-09": 115, "2026-07-02": 58, "2026-06-30": 14, "2026-06-29": 64, "2026-05-16": 27, "2026-05-15": 19, "2026-05-13": 16, "2026-05-12": 25, "2026-05-10": 80, "2026-05-09": 36, "2026-05-08": 69, "2026-05-03": 4, "2026-08-28": 1, "2026-08-26": 6, "2026-08-24": 3, "2026-08-06": 3, "2026-01-28": 5, "2026-07-26": 7, "2026-07-13": 34, "2026-06-25": 15, "2026-06-22": 48, "2026-04-16": 55, "2026-01-31": 2, "2026-08-14": 69, "2026-04-03": 19, "2026-02-19": 1, "2025-12-22": 1, "2025-12-11": 1, "2025-12-10": 5, "2025-12-09": 1, "2025-12-08": 1, "2026-05-01": 5, "2025-08-08": 1, "2025-08-07": 6};
+const ACT={"2026-12-31": 26, "2026-12-30": 13, "2026-12-29": 156, "2026-12-28": 41, "2026-12-27": 79, "2026-12-26": 11, "2026-12-25": 40, "2026-12-24": 47, "2026-12-23": 3, "2026-12-22": 40, "2026-12-21": 57, "2026-12-20": 27, "2026-12-19": 18, "2026-12-18": 47, "2026-12-17": 40, "2026-12-16": 74, "2026-12-15": 528, "2026-12-14": 255, "2026-12-13": 212, "2026-12-12": 64, "2026-12-11": 79, "2026-12-10": 43, "2026-12-09": 26, "2026-12-08": 73, "2026-12-07": 74, "2026-12-06": 129, "2026-12-05": 53, "2026-12-04": 4, "2026-12-03": 42, "2026-12-02": 52, "2026-12-01": 74, "2026-11-30": 11, "2026-11-29": 12, "2026-11-28": 12, "2026-11-27": 19, "2026-11-26": 33, "2026-11-25": 95, "2026-11-24": 25, "2026-11-23": 25, "2026-11-22": 12, "2026-11-21": 27, "2026-11-20": 62, "2026-11-19": 35, "2026-11-18": 52, "2026-11-17": 73, "2026-11-16": 93, "2026-11-15": 216, "2026-11-14": 124, "2026-11-13": 116, "2026-11-12": 60, "2026-11-11": 94, "2026-11-10": 64, "2026-11-09": 51, "2026-11-08": 68, "2026-11-07": 94, "2026-11-06": 39, "2026-11-05": 69, "2026-11-04": 38, "2026-11-03": 86, "2026-11-02": 69, "2026-11-01": 124, "2026-10-31": 68, "2026-10-30": 105, "2026-10-29": 29, "2026-10-28": 82, "2026-10-27": 85, "2026-10-26": 147, "2026-10-25": 279, "2026-10-24": 81, "2026-10-23": 60, "2026-10-22": 95, "2026-10-21": 222, "2026-10-20": 108, "2026-10-19": 197, "2026-10-18": 141, "2026-10-17": 109, "2026-10-16": 286, "2026-10-15": 33, "2026-10-14": 124, "2026-10-13": 77, "2026-10-12": 67, "2026-10-11": 280, "2026-10-10": 15, "2026-10-09": 16, "2026-10-08": 37, "2026-10-07": 144, "2026-10-06": 111, "2026-10-05": 128, "2026-10-04": 206, "2026-10-03": 241, "2026-10-02": 651, "2026-10-01": 147, "2026-09-30": 136, "2026-09-29": 89, "2026-09-28": 108, "2026-09-27": 83, "2026-09-24": 33, "2026-09-23": 81, "2026-09-22": 93, "2026-09-21": 66, "2026-09-20": 63, "2026-09-19": 11, "2026-09-17": 17, "2026-09-16": 22, "2026-09-15": 133, "2026-09-14": 184, "2026-09-13": 272, "2026-09-12": 162, "2026-09-11": 58, "2026-09-10": 47, "2026-09-09": 56, "2026-09-08": 78, "2026-09-07": 119, "2026-09-06": 77, "2026-09-05": 40, "2026-09-04": 133, "2026-09-03": 58, "2026-09-02": 4, "2026-08-31": 1, "2026-08-30": 52, "2026-08-28": 1, "2026-08-26": 6, "2026-08-24": 3, "2026-08-23": 6, "2026-08-22": 13, "2026-08-21": 68, "2026-08-20": 86, "2026-08-19": 28, "2026-08-18": 90, "2026-08-17": 17, "2026-08-16": 23, "2026-08-14": 69, "2026-08-13": 55, "2026-08-12": 191, "2026-08-11": 154, "2026-08-10": 131, "2026-08-09": 102, "2026-08-07": 1, "2026-08-06": 3, "2026-08-05": 61, "2026-08-04": 196, "2026-08-03": 180, "2026-08-02": 112, "2026-08-01": 41, "2026-07-26": 7, "2026-07-25": 28, "2026-07-24": 42, "2026-07-23": 38, "2026-07-22": 38, "2026-07-21": 29, "2026-07-20": 7, "2026-07-19": 48, "2026-07-18": 64, "2026-07-17": 41, "2026-07-16": 36, "2026-07-15": 20, "2026-07-14": 8, "2026-07-13": 34, "2026-07-12": 99, "2026-07-11": 148, "2026-07-10": 50, "2026-07-09": 115, "2026-07-08": 37, "2026-07-07": 59, "2026-07-06": 138, "2026-07-04": 43, "2026-07-03": 119, "2026-07-02": 58, "2026-07-01": 76, "2026-06-30": 14, "2026-06-29": 64, "2026-06-26": 39, "2026-06-25": 15, "2026-06-22": 48, "2026-06-21": 57, "2026-06-20": 66, "2026-06-19": 35, "2026-06-18": 65, "2026-06-17": 15, "2026-06-16": 7, "2026-06-15": 90, "2026-06-14": 128, "2026-06-13": 94, "2026-06-12": 36, "2026-06-11": 6, "2026-06-10": 84, "2026-06-09": 126, "2026-06-08": 56, "2026-06-06": 81, "2026-06-03": 21, "2026-06-02": 110, "2026-06-01": 111, "2026-05-31": 33, "2026-05-30": 88, "2026-05-29": 92, "2026-05-28": 205, "2026-05-27": 96, "2026-05-26": 150, "2026-05-25": 192, "2026-05-24": 202, "2026-05-23": 213, "2026-05-22": 48, "2026-05-21": 109, "2026-05-20": 16, "2026-05-19": 35, "2026-05-18": 3, "2026-05-16": 27, "2026-05-15": 19, "2026-05-14": 36, "2026-05-13": 16, "2026-05-12": 25, "2026-05-11": 69, "2026-05-10": 80, "2026-05-09": 36, "2026-05-08": 69, "2026-05-07": 105, "2026-05-06": 48, "2026-05-05": 49, "2026-05-04": 59, "2026-05-03": 4, "2026-05-01": 5, "2026-04-30": 28, "2026-04-29": 41, "2026-04-28": 28, "2026-04-27": 32, "2026-04-26": 98, "2026-04-25": 74, "2026-04-24": 10, "2026-04-23": 22, "2026-04-22": 30, "2026-04-21": 38, "2026-04-20": 74, "2026-04-19": 55, "2026-04-18": 24, "2026-04-17": 114, "2026-04-16": 55, "2026-04-15": 114, "2026-04-14": 66, "2026-04-13": 54, "2026-04-12": 68, "2026-04-11": 102, "2026-04-10": 47, "2026-04-09": 45, "2026-04-08": 77, "2026-04-07": 47, "2026-04-06": 18, "2026-04-05": 22, "2026-04-04": 23, "2026-04-03": 19, "2026-04-02": 32, "2026-04-01": 11, "2026-03-31": 5, "2026-03-28": 1, "2026-03-27": 36, "2026-03-26": 6, "2026-03-25": 5, "2026-03-24": 3, "2026-03-23": 16, "2026-03-17": 9, "2026-03-16": 15, "2026-03-15": 9, "2026-03-14": 2, "2026-03-13": 24, "2026-03-12": 5, "2026-03-11": 6, "2026-03-10": 2, "2026-03-09": 6, "2026-03-08": 1, "2026-03-07": 3, "2026-03-06": 4, "2026-03-05": 7, "2026-03-04": 8, "2026-03-03": 19, "2026-03-02": 1, "2026-02-26": 22, "2026-02-19": 1, "2026-02-18": 4, "2026-02-17": 4, "2026-02-16": 10, "2026-02-14": 1, "2026-02-06": 9, "2026-02-05": 14, "2026-02-02": 4, "2026-01-31": 2, "2026-01-30": 1, "2026-01-29": 7, "2026-01-28": 5, "2026-01-09": 1, "2025-12-22": 1, "2025-12-18": 4, "2025-12-15": 10, "2025-12-14": 30, "2025-12-11": 1, "2025-12-10": 5, "2025-12-09": 1, "2025-12-08": 1, "2025-12-07": 60, "2025-12-06": 3, "2025-12-01": 1, "2025-11-29": 11, "2025-11-28": 21, "2025-11-27": 3, "2025-11-26": 12, "2025-11-25": 13, "2025-11-22": 30, "2025-11-21": 81, "2025-11-20": 54, "2025-11-19": 27, "2025-11-18": 24, "2025-11-17": 9, "2025-11-16": 14, "2025-11-15": 6, "2025-11-14": 9, "2025-11-12": 15, "2025-11-11": 21, "2025-11-10": 1, "2025-11-09": 1, "2025-11-08": 11, "2025-11-07": 7, "2025-11-06": 20, "2025-11-05": 4, "2025-11-04": 4, "2025-10-30": 6, "2025-10-29": 6, "2025-10-28": 4, "2025-08-08": 1, "2025-08-07": 6};
 (function(){
   const DAY=86400000, ymd=d=>d.toISOString().slice(0,10);
-  const start=new Date(Date.UTC(2025,6,20)), end=new Date(Date.UTC(2026,8,29));
+  const start=new Date(Date.UTC(2025,6,20)), end=new Date(Date.UTC(2026,11,31));
   const weeks=Math.ceil(((end-start)/DAY+1)/7);
   const hl=new Set(D.events.filter(e=>e.headline&&e.date.length==10).map(e=>e.date));
   const lv=n=>n>=114?5:n>=68?4:n>=32?3:n>=8?2:n>=1?1:0;
@@ -1154,7 +1408,7 @@ const ACT={"2026-09-14": 184, "2026-09-13": 272, "2026-09-11": 58, "2026-09-05":
   for(let w=0;w<weeks;w++){
     const wd=new Date(start.getTime()+w*7*DAY);
     let lab='';
-    for(let i=0;i<7;i++){const d=new Date(wd.getTime()+i*DAY);if(d.getUTCDate()<=7&&i==0||d.getUTCDate()==1){const m=d.getUTCMonth();if(m!=prevM){prevM=m;lab=MON[m]+(m==0||w==0?" '"+String(d.getUTCFullYear()).slice(2):'')}}}
+    for(let i=0;i<7;i++){const d=new Date(wd.getTime()+i*DAY);if(d<=end&&(d.getUTCDate()<=7&&i==0||d.getUTCDate()==1)){const m=d.getUTCMonth();if(m!=prevM){prevM=m;lab=MON[m]+(m==0||w==0?" '"+String(d.getUTCFullYear()).slice(2):'')}}}
     if(w==0&&!lab){lab=MON[wd.getUTCMonth()]+" '"+String(wd.getUTCFullYear()).slice(2);prevM=wd.getUTCMonth()}
     h+=`<div class="ml">${lab}</div>`;
     for(let i=0;i<7;i++){

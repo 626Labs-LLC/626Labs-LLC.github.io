@@ -1,6 +1,6 @@
 # 626 Labs year in review
 
-An interactive timeline of the estate, July 2025 to 2026-09-29: 90 dated events in five eras, an estate-wide commit heatmap, and a Microsoft Store install map. It was built as a private page first; nothing here links from the site.
+An interactive timeline of the estate, July 2025 to 2026-12-31: 118 dated events in seven eras, an estate-wide commit heatmap, and a Microsoft Store install map. It was built as a private page first; nothing here links from the site.
 
 ## Files
 
@@ -23,7 +23,7 @@ Store publish dates come from Partner Center `firstPublishedDate`. The Droplet's
 
 - **GitHub release downloads are not an audience.** About 99% of ROROROblox's counter is installed apps polling manifests. See `scripts/asset-kind.mjs`. The page uses Store installs and daily users instead.
 - **The Store market table is a running total.** Microsoft does not document its window, but its growth from 2026-09-27 to 2027-01-01 (3,864 to 17,225) matches the daily installs over the same dates within about 2%. Do not quote it as a 30-day figure.
-- **The totals and the map move apart from the timeline.** They were refreshed on 2027-01-01. The events and the commit grid stop at 2026-09-29.
+- **The commit grid has two sources.** Days through 2026-09-28 come from the local clones. Later days count default-branch commits, merges included, across every owned repo on GitHub, without bots, seat-sync backups, automated Homebrew bumps and the employer config repo. Run over August and September, the base rule landed within 1.4% of the old total.
 
 ## Theming
 
