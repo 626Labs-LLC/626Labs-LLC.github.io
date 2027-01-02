@@ -24,6 +24,8 @@ for f in sorted(OUT.glob("sample-*.html")):
     name = f.stem[7:]; h = f.read_text(encoding="utf-8")
     h = re.sub(r'<link rel="(?:preload|canonical|icon|alternate)"[^>]*>\s*', "", h)
     h = re.sub(r'<link rel="stylesheet" href="(/[^"]+)"\s*/?>', lambda m: "<style>" + css((ROOT / m[1].lstrip("/")).read_text(encoding="utf-8")) + "</style>", h)
+    h = re.sub(r'<link[^>]*href="/fonts/fonts\.css"[^>]*>', "<style>@import url('/fonts/fonts.css');</style>", h)
+    h = re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m[1] + css(m[2]) + m[3], h, flags=re.S)
     data = {k: json.loads((ROOT / "data" / k).read_text(encoding="utf-8")) for k in ("bench.json", "repo-activity.json", "plugin-versions.json")}
     app = json.loads((ROOT / "data/store-analytics.json").read_text(encoding="utf-8")); data["store-analytics.json"] = app
     shim = "<script>addEventListener('error',function(e){if(e.target.tagName==='IMG')e.target.style.visibility='hidden'},true);(function(D){window.fetch=function(u){var k=String(u).split('?')[0].split('/').pop();return k in D?Promise.resolve(new Response(JSON.stringify(D[k]),{headers:{'Content-Type':'application/json'}})):Promise.reject(new Error('sample'))}})(" + json.dumps(data, separators=(",", ":")).replace("</", "<\\/") + ")</script>"
